@@ -1,2 +1,2 @@
 research/*.trace binary
-tools/singer_photos/grid.patch text eol=lf whitespace=-blank-at-eol,-blank-at-eof
+tools/singer_photos/*.patch text eol=lf whitespace=-blank-at-eol,-blank-at-eof

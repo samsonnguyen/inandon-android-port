@@ -1,0 +1,91 @@
+--- a/com/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/SingerBaseAdapter.smali
++++ b/com/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/SingerBaseAdapter.smali
+@@ -713,8 +713,18 @@
+     :cond_63
+     sget-boolean v3, Lcom/ktv/phone/vod/MyApplication;->KARAOKETYPEQM:Z
+ 
+-    if-eqz v3, :cond_ce
+-
++    if-nez v3, :qm_picture
++    iget-object v3, p0, Lcom/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/SingerBaseAdapter;->mPageItems:[Lcom/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/SingerBaseAdapter$ViewHold;
++    aget-object v3, v3, v2
++    iget-object v3, v3, Lcom/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/SingerBaseAdapter$ViewHold;->img:Landroid/widget/ImageView;
++    invoke-virtual {v4}, Lcom/ktv/phone/vod/entity/Ksinger;->getNationality()Ljava/lang/String;
++    move-result-object v5
++    invoke-virtual {p0, v5}, Lcom/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/SingerBaseAdapter;->getErrorId(Ljava/lang/String;)I
++    move-result v5
++    invoke-static {v3, v4, v5}, Lcom/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/CatalogPortrait;->bind(Landroid/widget/ImageView;Lcom/ktv/phone/vod/entity/Ksinger;I)V
++    goto :goto_ce
++
++    :qm_picture
+     .line 99
+     iget-object v3, p0, Lcom/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/SingerBaseAdapter;->mPageItems:[Lcom/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/SingerBaseAdapter$ViewHold;
+ 
+@@ -813,6 +823,12 @@
+     aget-object v3, v3, v2
+ 
+     iget-object v3, v3, Lcom/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/SingerBaseAdapter$ViewHold;->img:Landroid/widget/ImageView;
++
++    invoke-virtual {v3}, Landroid/view/View;->getContext()Landroid/content/Context;
++    move-result-object v4
++    invoke-static {v4}, Lcom/squareup/picasso/Picasso;->with(Landroid/content/Context;)Lcom/squareup/picasso/Picasso;
++    move-result-object v4
++    invoke-virtual {v4, v3}, Lcom/squareup/picasso/Picasso;->cancelRequest(Landroid/widget/ImageView;)V
+ 
+     const v4, 0x7f060263
+ 
+@@ -835,39 +851,5 @@
+ 
+     .line 118
+     :cond_d2
+-    sget-boolean v0, Lcom/ktv/phone/vod/MyApplication;->isKjb:Z
+-
+-    if-nez v0, :cond_f2
+-
+-    sget-boolean v0, Lcom/ktv/phone/vod/MyApplication;->KARAOKETYPEQM:Z
+-
+-    if-nez v0, :cond_f2
+-
+-    if-eqz p1, :cond_f2
+-
+-    .line 119
+-    invoke-interface {p1}, Ljava/util/List;->size()I
+-
+-    move-result v0
+-
+-    if-lez v0, :cond_f2
+-
+-    .line 120
+-    new-instance v0, Lcom/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/SingerBaseAdapter$LoadTask;
+-
+-    invoke-direct {v0, p0, p1}, Lcom/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/SingerBaseAdapter$LoadTask;-><init>(Lcom/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/SingerBaseAdapter;Ljava/util/List;)V
+-
+-    iput-object v0, p0, Lcom/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/SingerBaseAdapter;->mLoadTask:Lcom/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/SingerBaseAdapter$LoadTask;
+-
+-    const-string p1, ""
+-
+-    .line 121
+-    filled-new-array {p1}, [Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    invoke-virtual {v0, p1}, Lcom/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/SingerBaseAdapter$LoadTask;->execute([Ljava/lang/Object;)Landroid/os/AsyncTask;
+-
+-    :cond_f2
+-    return-void
+-.end method
++    return-void
++.end method
+--- a/com/squareup/picasso/Picasso.smali
++++ b/com/squareup/picasso/Picasso.smali
+@@ -208,6 +208,10 @@
+     invoke-interface {p4, p3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+ 
+     .line 189
++    new-instance p3, Lcom/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/CatalogPortrait;
++    invoke-direct {p3}, Lcom/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/CatalogPortrait;-><init>()V
++    invoke-interface {p4, p3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
++
+     new-instance p3, Lcom/squareup/picasso/AssetRequestHandler;
+ 
+     invoke-direct {p3, p1}, Lcom/squareup/picasso/AssetRequestHandler;-><init>(Landroid/content/Context;)V

@@ -48,11 +48,23 @@ Both song and singer count replies contain the total. Their query replies start 
 
 ### Singer photos
 
-On the tested player, `server:singer_query` returns a filename such as `500335.jpg` in the picture field. The WebSocket carries catalog metadata. For missing photos, the ordinary client uses a separate HTTP(S) request to its configured data host with the path `/picture/singer/<singerId>.jpg`. It processes these downloads one at a time and stores successful files in private app data under `KTV_VOD/singer/`. The grid looks up the catalog's picture filename on each bind. A player that supplies different IDs and filenames can therefore miss a downloaded file. The QM grid uses the picture URL and Picasso's HTTP caching instead.
+On the tested player the singer list and the portraits come from two different places. The player returns the singer ID, name and picture filename in its local WebSocket `server:singer_query` response. On a cache miss the ordinary 2.36 client sends an HTTPS GET to the data host configured in the app. For singer `901897`, that host returned a 25,311-byte JPEG whose SHA-256 matched the file saved by the released app in an earlier player session. [Example vendor portrait](https://android.978clouds.com/picture/singer/901897.jpg)
 
-The private portrait directory survives process restarts. On the Android 17 emulator it held 24 JPEGs (about 1.2 MiB) from prior sessions. In the ordinary loader we found no expiry, disk quota, or user-facing portrait cache control. Its default 50-item download queue limits pending work. Android's **Clear cache** targets a separate directory. **Clear storage** removes all app data, including the portraits and settings.
+```text
+GET /picture/singer/901897.jpg
+Host: android.978clouds.com
+```
 
-The `v2.36-arm64.1` grid tests asset URIs as filesystem paths and misses portraits already packaged in the APK. The development build indexes the APK's 347 filenames and lets Picasso read matching assets directly in the ordinary and KJB grids. A missing file displays the appropriate placeholder while the downloader runs. In an Android 17 test using the first eight recorded singer IDs, seven exact portrait bitmaps appeared in 475 ms in the final signed build with an empty portrait directory and downloads disabled. The released build displayed zero in the same offline scenario. With downloads enabled, a local HTTP fixture received only `GET /picture/singer/901897.jpg`. Rebinding the grid displayed all eight, including the downloaded file. The elapsed time measures an emulator run, and the HTTP fixture measures the request count. [Android regression probe](../tools/singer_photos/test/PortraitProbe.java)
+The filename-based grid can display one of 347 bundled portraits or a JPEG the app has already saved in its private `KTV_VOD/singer/` directory. Downloaded files survive process restarts. The emulator retained 24 JPEGs (about 1.2 MiB) from earlier sessions. The ordinary loader has no observed expiry, disk quota or user-facing portrait cache control. Android’s **Clear cache** targets a different directory. **Clear storage** removes the app’s portraits and settings. Firmware modes can use other sources. The QM grid loads the picture URL supplied in the catalog and the KJB grid has a signed-cloud-URL path.
+
+The released `v2.36-arm64.1` downloader fetches one image at a time into private storage. A tile showing a placeholder can stay that way until the app binds the page again. The development build binds each ordinary tile directly to Picasso, which coalesces identical in-flight requests and reassigns the target when the tile is reused. Its workers check the existing filename and ID-based caches, fetch missing portraits concurrently, and display each as soon as it is ready. Downloads are decoded and renamed into place in the portrait directory. The cache stores the original JPEG bytes.
+
+| Android 17 emulator test with eight initially uncached portraits | Released APK | Development APK |
+| --- | --- | --- |
+| Local HTTP fixture, 350 ms delay per image | Eight downloads finished in 3.04 s, zero portraits visible until the grid rebound | First portrait in 0.71 s, all eight in 1.10 s, four concurrent requests observed |
+| Live data host, eight singer IDs from the physical player | Eight downloads finished in 10.58 s, zero visible until rebind | First visible in 1.17 s, all eight in 1.65 s |
+
+The live runs were separate samples. One earlier attempt timed out, so CDN availability and elapsed time can vary. The live checks compared each displayed bitmap with the corresponding portrait previously saved by the stock app. The fixture also verified all eight after reversing tile order during in-flight requests and after restarting the app with downloads disabled. [Android regression probe](../tools/singer_photos/test/PortraitProbe.java) · [HTTP test fixture](../tools/singer_photos/test/remote_fixture.py) · [Remote portrait handler](../tools/singer_photos/CatalogPortrait.java)
 
 ### Handwritten title search
 
