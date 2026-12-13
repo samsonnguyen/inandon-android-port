@@ -1,0 +1,56 @@
+name: Publish Android APK
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  release-apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out the released commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Run port regression tests
+        run: python3 -m unittest discover -s tools -p 'test_*.py'
+
+      - name: Verify and stage the signed device build
+        shell: bash
+        run: |
+          set -euo pipefail
+          tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
+          apk=apks/InAndOn-2.36-arm64-test.apk
+          "$tools/zipalign" -c 4 "$apk"
+          "$tools/apksigner" verify --verbose --print-certs "$apk" | tee "$RUNNER_TEMP/signer.txt"
+          grep -Fx 'Signer #1 certificate SHA-256 digest: 71021596d0ac2e4d2d954f49d259bd7fa103ca5546af838e5ddaa2035e1729d5' "$RUNNER_TEMP/signer.txt"
+          mkdir dist
+          cp "$apk" dist/InAndOn-arm64.apk
+          cd dist
+          sha256sum InAndOn-arm64.apk > InAndOn-arm64.apk.sha256
+
+      - name: Attach verified assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        working-directory: dist
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release view "$RELEASE_TAG" --json assets > "$RUNNER_TEMP/assets.json"
+          for file in InAndOn-arm64.apk InAndOn-arm64.apk.sha256; do
+            digest=$(jq -r --arg name "$file" '.assets[] | select(.name == $name) | .digest' "$RUNNER_TEMP/assets.json")
+            if [[ -z "$digest" ]]; then
+              gh release upload "$RELEASE_TAG" "$file"
+            elif [[ "$digest" != "sha256:$(sha256sum "$file" | cut -d' ' -f1)" ]]; then
+              echo "Existing release asset differs: $file" >&2
+              exit 1
+            fi
+          done
