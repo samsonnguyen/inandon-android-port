@@ -52,7 +52,7 @@ Both song and singer count replies contain the total. Their query replies start 
 | --- | --- |
 | Append or priority add | `client:select_add:<songId>:0` appends. Mode `1` inserted the new song at the head of the pending queue while the current song stayed the same. The player pushed `select_change`. |
 | Read current state | `server:select_change:<pendingCount>:<playedCount>:<currentRow>:<pendingIds>`. Pending IDs are pipe-delimited catalog IDs. The instance ID in the current row identifies a queue entry and differs from its catalog ID. An idle example is `server:select_change:0:4::`. |
-| List pending songs or history | `client:select_query:<offset>:<limit>:<kind>`. The popup requested `0:7:1` for pending songs and `0:7:3` for history. The response is `server:select_query:<selectedRow>:...`, with no total before the rows. The player returned records even when the phone popup drew blank rows. Its now-playing label did update. Row deletion and row-level reordering remain unverified. |
+| List pending songs or history | `client:select_query:<offset>:<limit>:<kind>`. The popup requested `0:7:1` for pending songs and `0:7:3` for history. The response is `server:select_query:<selectedRow>:...`, with no total before the rows. The original physical-player session supplied pending and history records. The corrected popup displayed both in the emulator replay. Row actions used queue-entry IDs. |
 | Skip | `client:next` was followed by a transitional empty current song, an incremented played count, and a new current song. One change reached the new current row in about 66 ms. |
 | Pause and resume | Each press sent `client:pause`. The player reported `server:pause:0` for pause and `server:pause:1` for resume. It can also report `1` while idle. Use the current row for song identity. |
 | Mute and unmute | Each press sent `client:mute`. Responses included `server:mute:0:0` and `server:mute:1:50`. The stock handler uses the first value as the sound-enabled flag. |
@@ -71,11 +71,19 @@ server:select_change:1:1:1073741825|00008507|西海情歌-HD|刀郎|1|1|2:340136
 
 A queue row for 朋友别哭-HD contained the text `其他` in the type field. Treating the type or catalog ID as an integer would lose valid data. The stock selected-song parser accepts both.
 
-### Reproducing the blank queue rows
+### Queue rendering regression and fix
 
-Start with a current song and at least one pending selection. Open 已点 (selected songs), then switch between pending and history. Compare the now-playing label with `select_change`, and compare the rows with the response to `select_query:0:7:1` or `select_query:0:7:3`. The label matched, while rows remained blank with populated replies. The static path is `PopupWindowSelect` → `SelectPageAdapter_SK` → `SelectedDao.getAllSelected` → `WebSend.selectQuery`. On the way back, `CommandUtil.strToSelect` constructs the list and the adapter posts `updateData` to the list view. Which step loses the visible rows remains open.
+Start with a current song and at least one pending selection. Open 已点 (selected songs), then switch between pending and history. Compare the now-playing label with `select_change`, and compare the rows with the response to `select_query:0:7:1` or `select_query:0:7:3`. The label matched, while rows remained blank with populated replies. The static path is `PopupWindowSelect` → `SelectPageAdapter_SK` → `SelectedDao.getAllSelected` → `WebSend.selectQuery`. On the way back, `CommandUtil.strToSelect` constructs the list and the adapter posts `updateData` to the list view. At a horizontal scale of 0.625 the stock row adapter scaled Android’s `MATCH_PARENT` value (−1) to zero pixels. The hierarchy showed a 393-pixel-wide viewport containing a zero-width row container. The fix attaches that container with explicit match-parent dimensions and preserves negative layout modes when scaling row views.
 
 During the repeat run, the player returned `1073741836|00008507|西海情歌-HD|刀郎|1|1|1` for the single pending row. At the same time the popup showed 大海 playing, a 1/1 page indicator and blank rows. [Queue popup screenshot](arm64-queue-popup.png)
+
+The regression test used a local WebSocket server and recorded player rows on an 800 × 480 Android 17 emulator. The corrected APK displayed 刀郎 – 西海情歌-HD and 吕方 – 朋友别哭-HD, with IDs `00008507` and `00015952`. The history tab displayed Beyond – 海阔天空-HD with ID `00035962`. The physical player refused connections during this test. [Corrected queue screenshot](arm64-queue-fixed.png)
+
+| Row action | Emulator-to-fixture traffic and visible result |
+| --- | --- |
+| Move second song first | `client:select_update_xh:1073741829`. After the test server updated the queue and answered the next query, 朋友别哭-HD became row one. |
+| Delete first song | `client:select_delete:1073741829`. The remaining song moved to row one with its original catalog ID. |
+| Delete last song | `client:select_delete:1073741836`. Both title and catalog ID cleared when the queue reply contained no rows. The current-song label continued to display 大海. |
 
 ### Unattended playback
 

@@ -4,11 +4,11 @@ This project investigates running InAndOn’s Music Sing (音乐唱) karaoke rem
 
 ## What works
 
-[Download the ARM64 test APK](apks/InAndOn-2.36-arm64-test.apk). On an Android 17 API 37 emulator with ARM64 translation, the app paired with a physical InAndOn, listed songs and singers, queued and prioritized songs, skipped tracks and switched pause, mute and vocal modes. The queue popup displayed blank rows even though the player supplied their titles. Handwriting returns an empty string. The APK uses the project's test signing key. [Build and test results](research/arm64-test-build.md) · [Player API reference](research/player-api.md) · [Command index](research/protocol-commands.tsv)
+[Download the ARM64 test APK](apks/InAndOn-2.36-arm64-test.apk). On an Android 17 API 37 emulator with ARM64 translation, the app paired with a physical InAndOn, listed songs and singers, queued and prioritized songs, skipped tracks and switched pause, mute and vocal modes. The queue popup displays pending and historical songs, including their singers and catalog IDs. The layout fix was tested with recorded player replies on the emulator. [Fixed queue screenshot](research/arm64-queue-fixed.png) Handwriting returns an empty string. The APK uses the project's test signing key. [Build and test results](research/arm64-test-build.md) · [Player API reference](research/player-api.md) · [Command index](research/protocol-commands.tsv)
 
 ## Startup implementation
 
-The test build starts `MyApplication` directly with the original support-library component factory. The recovered application DEX contains all 33,327 method bodies and matches the signature stored in the stock runtime DEX header. Native handwriting recognition remains open. [Stock startup sequence](research/emulator-startup.md) · [Original handwriting reference](arm64-handwriting/reference/README.md)
+The test build starts `MyApplication` directly with the original support-library component factory. The recovered DEX at commit `2f6872a` contains all 33,327 stock method bodies and matches the stock runtime signature. The current build adds a queue-specific layout fix. Native handwriting recognition remains open. [Stock startup sequence](research/emulator-startup.md) · [Original handwriting reference](arm64-handwriting/reference/README.md)
 
 ## Repository contents
 

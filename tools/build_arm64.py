@@ -12,6 +12,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 from inspect_startup import ACTIVITY, APPLICATION, defined_classes, word
 from inspect_runtime_dex import methods, uleb
+from queue_layout import fix_queue_layout
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,22 +49,24 @@ def application_dex(path):
     if dex[:8] != b"dex\n037\0" or word(dex, 32) != len(dex):
         raise ValueError("expected a standalone 2.36 application DEX")
     verified = set()
+    factory = "Landroid/support/v4/app/CoreComponentFactory;"
+    entry_points = {ACTIVITY: b"onCreate\0", APPLICATION: b"onCreate\0", factory: b"<init>\0"}
     for index, name in enumerate(defined_classes(bytes(dex))):
-        if name not in (ACTIVITY, APPLICATION):
+        if name not in entry_points:
             continue
         offset = word(dex, word(dex, 100) + 32 * index + 24)
         for method, _, code in methods(dex, offset):
             name_index = word(dex, word(dex, 92) + 8 * method + 4)
             _, start = uleb(dex, word(dex, word(dex, 60) + 4 * name_index))
-            if dex[start:start + 9] == b"onCreate\0" and code:
+            if dex.startswith(entry_points[name], start) and code:
                 size = 2 * word(dex, code + 12)
                 if any(dex[code + 16:code + 16 + size]):
                     verified.add(name)
-    if verified != {ACTIVITY, APPLICATION}:
+    if not {ACTIVITY, APPLICATION}.issubset(verified):
         raise ValueError("both startup classes need an executable onCreate body")
     dex[12:32] = hashlib.sha1(dex[32:]).digest()
     struct.pack_into("<I", dex, 8, zlib.adler32(dex[12:]))
-    return dex
+    return dex, factory in verified
 
 
 def build(dex_path, output, keystore):
@@ -71,7 +74,9 @@ def build(dex_path, output, keystore):
         raise ValueError("unexpected stock APK")
     if output.resolve() in {STOCK.resolve(), dex_path.resolve(), keystore.resolve()}:
         raise ValueError("output must be separate from the build inputs")
-    dex = application_dex(dex_path)
+    dex, has_factory = application_dex(dex_path)
+    if dex[12:32] == STOCK_DEX_SIGNATURE:
+        dex = fix_queue_layout(dex)
     stub = (ROOT / "arm64-handwriting/libScHw.so").read_bytes()
     if stub[:6] != b"\x7fELF\x02\x01" or struct.unpack_from("<H", stub, 18)[0] != 183:
         raise ValueError("expected an AArch64 ELF shared library")
@@ -88,7 +93,7 @@ def build(dex_path, output, keystore):
                     continue
                 data = source.read(item)
                 if name == "AndroidManifest.xml":
-                    data = application_manifest(data, dex[12:32] == STOCK_DEX_SIGNATURE)
+                    data = application_manifest(data, has_factory)
                 target.writestr(item, data)
             target.writestr("classes.dex", dex, ZIP_DEFLATED)
             # The stock manifest requests extraction. Compression ensures the

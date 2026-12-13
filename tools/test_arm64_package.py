@@ -4,15 +4,18 @@ import unittest
 import zlib
 from zipfile import ZipFile
 
-from build_arm64 import ROOT, STOCK, STOCK_DEX_SIGNATURE, application_manifest
+from build_arm64 import ROOT, STOCK, application_manifest
+
+
+QUEUE_DEX_SIGNATURE = bytes.fromhex("0865a463d41eab422702c5917ed1d948562cdd52")
 
 
 class PublishedBuildTests(unittest.TestCase):
-    def test_packaged_dex_matches_stock_runtime_signature(self):
+    def test_packaged_dex_matches_verified_queue_build(self):
         with ZipFile(ROOT / "apks/InAndOn-2.36-arm64-test.apk") as archive:
             dex = archive.read("classes.dex")
-        self.assertEqual(hashlib.sha1(dex[32:]).digest(), STOCK_DEX_SIGNATURE)
-        self.assertEqual(dex[12:32], STOCK_DEX_SIGNATURE)
+        self.assertEqual(hashlib.sha1(dex[32:]).digest(), QUEUE_DEX_SIGNATURE)
+        self.assertEqual(dex[12:32], QUEUE_DEX_SIGNATURE)
         self.assertEqual(int.from_bytes(dex[8:12], "little"), zlib.adler32(dex[12:]))
 
     def test_published_manifest_and_handwriting_library(self):
