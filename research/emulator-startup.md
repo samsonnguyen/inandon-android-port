@@ -16,7 +16,7 @@ These are the first samples containing the indicated frames on the app's main th
 | 12.907 s | `MainActivity.onCreate` → `MainActivity.checkPermissions` |
 | 13.160 s | `Instrumentation.callActivityOnStart` → `MainActivity.onStart` |
 
-On a separate first launch, logcat recorded ART referencing `MyApplication` and `MainActivity`, followed by a system permission request from the app. About 13 seconds after ART first mentioned the activity, a separate `dex2oat` process opened `files/prodexdir/00O000ll111l_0.dex` and later crashed in the ARM shell library. The application process survived until the test force-stopped it. A further launch under full method instrumentation hit a window-token exception. The successful sample above comes from a third launch. The test covered startup through the permission flow. Pairing and playback remain untested.
+On a separate first launch, logcat recorded ART referencing `MyApplication` and `MainActivity`, followed by a system permission request from the app. About 13 seconds after ART first mentioned the activity, a separate `dex2oat` process opened `files/prodexdir/00O000ll111l_0.dex` and later crashed in the ARM shell library. The application process survived until the test force-stopped it. A further launch under full method instrumentation hit a window-token exception. The successful sample above comes from a third launch. The test covered startup through the permission flow. A follow-up paired run confirmed catalog access. [Paired ARM baseline](paired-arm-baseline.md)
 
 ## ARM64 implication
 

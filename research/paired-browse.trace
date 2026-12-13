@@ -1,0 +1,871 @@
+*version
+3
+data-file-overflow=false
+clock=dual
+elapsed-time-usec=24356930
+num-method-calls=3373
+clock-call-overhead-nsec=5273
+vm=art
+pid=1869
+*threads
+1869	main
+1874	Jit thread pool worker thread 0
+1875	Signal Catcher
+1876	JDWP
+1877	ReferenceQueueDaemon
+1878	FinalizerDaemon
+1879	FinalizerWatchdogDaemon
+1880	HeapTaskDaemon
+1881	Binder:1869_1
+1882	Binder:1869_2
+1893	Profile Saver
+1894	Timer-0
+1895	Timer-1
+1896	Thread-4
+1936	BUGLY_THREAD
+1937	BUGLY_THREAD
+1938	BUGLY_THREAD
+1939	FileObserver
+1952	pool-3-thread-1
+1969	ConnectivityThread
+2080	RenderThread
+2091	Okio Watchdog
+2288	OkHttp ConnectionPool
+2773	hwuiTask1
+3379	Thread-98
+3380	Thread-99
+3382	WebsocketWriteThread
+3381	WebsocketWriteThread
+3384	pool-3-thread-2
+3385	pool-3-thread-3
+3386	pool-2-thread-1
+3885	AsyncTask #8
+*methods
+0x64c	java.lang.ClassLoader	findLoadedClass	(Ljava/lang/String;)Ljava/lang/Class;	ClassLoader.java
+0x644	java.lang.ClassLoader	loadClass	(Ljava/lang/String;)Ljava/lang/Class;	ClassLoader.java
+0x648	java.lang.ClassLoader	loadClass	(Ljava/lang/String;Z)Ljava/lang/Class;	ClassLoader.java
+0x7ec	java.lang.RuntimeException	<init>	(Ljava/lang/String;)V	RuntimeException.java
+0x700	java.util.ArrayList	ensureCapacityInternal	(I)V	ArrayList.java
+0x704	java.util.ArrayList	ensureExplicitCapacity	(I)V	ArrayList.java
+0x708	java.util.ArrayList	grow	(I)V	ArrayList.java
+0x40c	java.util.ArrayList	add	(Ljava/lang/Object;)Z	ArrayList.java
+0x854	java.util.ArrayList	get	(I)Ljava/lang/Object;	ArrayList.java
+0x7d8	java.lang.Integer	parseInt	(Ljava/lang/String;)I	Integer.java
+0x7dc	java.lang.Integer	parseInt	(Ljava/lang/String;I)I	Integer.java
+0x800	java.lang.Integer	valueOf	(I)Ljava/lang/Integer;	Integer.java
+0x7e4	java.lang.NumberFormatException	<init>	(Ljava/lang/String;)V	NumberFormatException.java
+0x7e0	java.lang.NumberFormatException	forInputString	(Ljava/lang/String;)Ljava/lang/NumberFormatException;	NumberFormatException.java
+0x89c	java.util.AbstractQueue	add	(Ljava/lang/Object;)Z	AbstractQueue.java
+0x658	java.lang.ref.ReferenceQueue	enqueuePending	(Ljava/lang/ref/Reference;)V	ReferenceQueue.java
+0x6d0	java.lang.ref.ReferenceQueue	poll	()Ljava/lang/ref/Reference;	ReferenceQueue.java
+0x2c	java.lang.ref.ReferenceQueue	remove	()Ljava/lang/ref/Reference;	ReferenceQueue.java
+0x30	java.lang.ref.ReferenceQueue	remove	(J)Ljava/lang/ref/Reference;	ReferenceQueue.java
+0x7f0	java.lang.Exception	<init>	(Ljava/lang/String;)V	Exception.java
+0x780	java.util.HashMap	containsKey	(Ljava/lang/Object;)Z	HashMap.java
+0x380	java.util.Arrays	equals	([I[I)Z	Arrays.java
+0x71c	java.nio.charset.CharsetDecoder	decode	(Ljava/nio/ByteBuffer;)Ljava/nio/CharBuffer;	CharsetDecoder.java
+0x720	java.nio.charset.CharsetDecoder	decode	(Ljava/nio/ByteBuffer;Ljava/nio/CharBuffer;Z)Ljava/nio/charset/CoderResult;	CharsetDecoder.java
+0x7d0	java.lang.StringBuilder	<init>	()V	StringBuilder.java
+0x7e8	java.lang.IllegalArgumentException	<init>	(Ljava/lang/String;)V	IllegalArgumentException.java
+0x65c	java.lang.Object	notifyAll	()V	Object.java
+0x24	java.lang.Object	wait	()V	Object.java
+0x34	java.lang.Object	wait	(J)V	Object.java
+0x38	java.lang.Object	wait	(JI)V	Object.java
+0x5dc	java.lang.reflect.Constructor	newInstance0	([Ljava/lang/Object;)Ljava/lang/Object;	Constructor.java
+0x5d8	java.lang.reflect.Constructor	newInstance	([Ljava/lang/Object;)Ljava/lang/Object;	Constructor.java
+0x8	java.lang.reflect.Method	invoke	(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;	Method.java
+0x748	java.lang.String	contains	(Ljava/lang/CharSequence;)Z	String.java
+0x674	java.lang.Thread	sleep	(J)V	Thread.java
+0x678	java.lang.Thread	sleep	(JI)V	Thread.java
+0x67c	java.lang.Thread	sleep	(Ljava/lang/Object;JI)V	Thread.java
+0x74	java.lang.Thread	parkFor$	(J)V	Thread.java
+0x1c	java.lang.Thread	run	()V	Thread.java
+0x6cc	java.lang.Thread	unpark$	()V	Thread.java
+0x7f4	java.lang.Throwable	<init>	(Ljava/lang/String;)V	Throwable.java
+0x7fc	java.lang.Throwable	nativeFillInStackTrace	()Ljava/lang/Object;	Throwable.java
+0x7f8	java.lang.Throwable	fillInStackTrace	()Ljava/lang/Throwable;	Throwable.java
+0x70	sun.misc.Unsafe	park	(ZJ)V	Unsafe.java
+0x6c8	sun.misc.Unsafe	unpark	(Ljava/lang/Object;)V	Unsafe.java
+0xe4	java.net.SocketOutputStream	socketWrite	([BII)V	SocketOutputStream.java
+0xe8	java.net.SocketOutputStream	socketWrite0	(Ljava/io/FileDescriptor;[BII)V	SocketOutputStream.java
+0xe0	java.net.SocketOutputStream	write	([BII)V	SocketOutputStream.java
+0xbc	java.net.SocketInputStream	socketRead0	(Ljava/io/FileDescriptor;[BIII)I	SocketInputStream.java
+0xb0	java.net.SocketInputStream	read	([B)I	SocketInputStream.java
+0xb4	java.net.SocketInputStream	read	([BII)I	SocketInputStream.java
+0xb8	java.net.SocketInputStream	read	([BIII)I	SocketInputStream.java
+0x7c	java.util.concurrent.locks.LockSupport	park	(Ljava/lang/Object;)V	LockSupport.java
+0x6c	java.util.concurrent.locks.LockSupport	parkNanos	(Ljava/lang/Object;J)V	LockSupport.java
+0x6c4	java.util.concurrent.locks.LockSupport	unpark	(Ljava/lang/Thread;)V	LockSupport.java
+0x734	java.util.concurrent.Executors$DelegatedExecutorService	execute	(Ljava/lang/Runnable;)V	Executors.java
+0x78	java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject	await	()V	AbstractQueuedSynchronizer.java
+0x68	java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject	awaitNanos	(J)J	AbstractQueuedSynchronizer.java
+0x60	java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue	take	()Ljava/lang/Object;	ScheduledThreadPoolExecutor.java
+0x64	java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue	take	()Ljava/util/concurrent/RunnableScheduledFuture;	ScheduledThreadPoolExecutor.java
+0x660	java.lang.Daemons$FinalizerDaemon	doFinalize	(Ljava/lang/ref/FinalizerReference;)V	Daemons.java
+0x28	java.lang.Daemons$FinalizerDaemon	run	()V	Daemons.java
+0x670	java.lang.Daemons$FinalizerWatchdogDaemon	sleepFor	(J)Z	Daemons.java
+0x40	java.lang.Daemons$FinalizerWatchdogDaemon	sleepUntilNeeded	()Z	Daemons.java
+0x66c	java.lang.Daemons$FinalizerWatchdogDaemon	waitForFinalization	()Ljava/lang/Object;	Daemons.java
+0x3c	java.lang.Daemons$FinalizerWatchdogDaemon	run	()V	Daemons.java
+0x54	java.util.concurrent.ThreadPoolExecutor$Worker	run	()V	ThreadPoolExecutor.java
+0x5c	java.util.concurrent.ThreadPoolExecutor	getTask	()Ljava/lang/Runnable;	ThreadPoolExecutor.java
+0x6ac	java.util.concurrent.ThreadPoolExecutor	execute	(Ljava/lang/Runnable;)V	ThreadPoolExecutor.java
+0x58	java.util.concurrent.ThreadPoolExecutor	runWorker	(Ljava/util/concurrent/ThreadPoolExecutor$Worker;)V	ThreadPoolExecutor.java
+0x20	java.lang.Daemons$ReferenceQueueDaemon	run	()V	Daemons.java
+0x44	java.lang.Daemons$HeapTaskDaemon	run	()V	Daemons.java
+0x6b4	java.util.concurrent.LinkedBlockingQueue	signalNotEmpty	()V	LinkedBlockingQueue.java
+0x6b0	java.util.concurrent.LinkedBlockingQueue	offer	(Ljava/lang/Object;)Z	LinkedBlockingQueue.java
+0x88	java.util.concurrent.LinkedBlockingQueue	take	()Ljava/lang/Object;	LinkedBlockingQueue.java
+0x6b8	java.util.concurrent.locks.ReentrantLock	unlock	()V	ReentrantLock.java
+0x840	java.util.concurrent.FutureTask	run	()V	FutureTask.java
+0x6c0	java.util.concurrent.locks.AbstractQueuedSynchronizer	unparkSuccessor	(Ljava/util/concurrent/locks/AbstractQueuedSynchronizer$Node;)V	AbstractQueuedSynchronizer.java
+0x6bc	java.util.concurrent.locks.AbstractQueuedSynchronizer	release	(I)Z	AbstractQueuedSynchronizer.java
+0x7d4	java.util.concurrent.atomic.AtomicInteger	getAndDecrement	()I	AtomicInteger.java
+0x724	java.nio.charset.CharsetDecoderICU	decodeLoop	(Ljava/nio/ByteBuffer;Ljava/nio/CharBuffer;)Ljava/nio/charset/CoderResult;	CharsetDecoderICU.java
+0x614	dalvik.system.VMRuntime	newNonMovableArray	(Ljava/lang/Class;I)Ljava/lang/Object;	VMRuntime.java
+0x48	dalvik.system.VMRuntime	runHeapTasks	()V	VMRuntime.java
+0x728	libcore.icu.NativeConverter	decode	(J[BI[CI[IZ)I	NativeConverter.java
+0x650	java.lang.VMClassLoader	findLoadedClass	(Ljava/lang/ClassLoader;Ljava/lang/String;)Ljava/lang/Class;	VMClassLoader.java
+0x94	com.android.okhttp.okio.AsyncTimeout	-wrap0	()Lcom/android/okhttp/okio/AsyncTimeout;	AsyncTimeout.java
+0x98	com.android.okhttp.okio.AsyncTimeout	awaitTimeout	()Lcom/android/okhttp/okio/AsyncTimeout;	AsyncTimeout.java
+0x9c	com.android.okhttp.ConnectionPool$1	run	()V	ConnectionPool.java
+0x90	com.android.okhttp.okio.AsyncTimeout$Watchdog	run	()V	AsyncTimeout.java
+0xa0	com.android.okhttp.ConnectionPool	-wrap0	(Lcom/android/okhttp/ConnectionPool;)V	ConnectionPool.java
+0xa4	com.android.okhttp.ConnectionPool	runCleanupUntilPoolIsEmpty	()V	ConnectionPool.java
+0xa8	com.android.okhttp.ConnectionPool	performCleanup	()Z	ConnectionPool.java
+0x620	android.widget.TextView	<init>	(Landroid/content/Context;Landroid/util/AttributeSet;)V	TextView.java
+0x624	android.widget.TextView	<init>	(Landroid/content/Context;Landroid/util/AttributeSet;I)V	TextView.java
+0x628	android.widget.TextView	<init>	(Landroid/content/Context;Landroid/util/AttributeSet;II)V	TextView.java
+0x49c	android.widget.TextView	bringTextIntoView	()Z	TextView.java
+0x830	android.widget.TextView	checkForRelayout	()V	TextView.java
+0x400	android.widget.TextView	registerForPreDraw	()V	TextView.java
+0x7b0	android.widget.TextView	sendBeforeTextChanged	(Ljava/lang/CharSequence;III)V	TextView.java
+0x7ac	android.widget.TextView	setText	(Ljava/lang/CharSequence;Landroid/widget/TextView$BufferType;ZI)V	TextView.java
+0x2bc	android.widget.TextView	updateTextColors	()V	TextView.java
+0x374	android.widget.TextView	drawableStateChanged	()V	TextView.java
+0x2f0	android.widget.TextView	invalidateDrawable	(Landroid/graphics/drawable/Drawable;)V	TextView.java
+0x3d4	android.widget.TextView	makeNewLayout	(IILandroid/text/BoringLayout$Metrics;Landroid/text/BoringLayout$Metrics;IZ)V	TextView.java
+0x3d8	android.widget.TextView	makeSingleLayout	(ILandroid/text/BoringLayout$Metrics;ILandroid/text/Layout$Alignment;ZLandroid/text/TextUtils$TruncateAt;Z)Landroid/text/Layout;	TextView.java
+0x358	android.widget.TextView	onDetachedFromWindowInternal	()V	TextView.java
+0x4d4	android.widget.TextView	onDraw	(Landroid/graphics/Canvas;)V	TextView.java
+0x3ac	android.widget.TextView	onMeasure	(II)V	TextView.java
+0x498	android.widget.TextView	onPreDraw	()Z	TextView.java
+0x164	android.widget.TextView	onTouchEvent	(Landroid/view/MotionEvent;)Z	TextView.java
+0x484	android.widget.TextView	setFrame	(IIII)Z	TextView.java
+0x82c	android.widget.TextView	setText	(Ljava/lang/CharSequence;)V	TextView.java
+0x7a8	android.widget.TextView	setText	(Ljava/lang/CharSequence;Landroid/widget/TextView$BufferType;)V	TextView.java
+0x2b8	android.widget.TextView	setTextColor	(I)V	TextView.java
+0x34c	android.widget.TextView	setTextSize	(F)V	TextView.java
+0x350	android.widget.TextView	setTextSize	(IF)V	TextView.java
+0x198	android.view.Choreographer$FrameDisplayEventReceiver	run	()V	Choreographer.java
+0x844	android.os.AsyncTask$2	call	()Ljava/lang/Object;	AsyncTask.java
+0x864	android.view.View$MeasureSpec	makeMeasureSpec	(II)I	View.java
+0x6dc	android.graphics.drawable.BitmapDrawable	getOutline	(Landroid/graphics/Outline;)V	BitmapDrawable.java
+0x240	android.widget.FrameLayout	layoutChildren	(IIIIZ)V	FrameLayout.java
+0x23c	android.widget.FrameLayout	onLayout	(ZIIII)V	FrameLayout.java
+0x1c4	android.widget.FrameLayout	onMeasure	(II)V	FrameLayout.java
+0x6ec	android.widget.AbsoluteLayout	onMeasure	(II)V	AbsoluteLayout.java
+0x438	android.text.StaticLayout$Builder	build	()Landroid/text/StaticLayout;	StaticLayout.java
+0x408	android.view.ViewTreeObserver$CopyOnWriteArray	add	(Ljava/lang/Object;)V	ViewTreeObserver.java
+0x2e4	android.graphics.drawable.DrawableContainer	setVisible	(ZZ)Z	DrawableContainer.java
+0x884	android.app.ApplicationThreadNative	onTransact	(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z	ApplicationThreadNative.java
+0x868	android.util.LongSparseLongArray	put	(JJ)V	LongSparseLongArray.java
+0x41c	android.text.TextLine	expandMetricsFromPaint	(Landroid/graphics/Paint$FontMetricsInt;Landroid/text/TextPaint;)V	TextLine.java
+0x3c0	android.text.TextLine	handleRun	(IIIZLandroid/graphics/Canvas;FIIILandroid/graphics/Paint$FontMetricsInt;Z)F	TextLine.java
+0x3c4	android.text.TextLine	handleText	(Landroid/text/TextPaint;IIIIZLandroid/graphics/Canvas;FIIILandroid/graphics/Paint$FontMetricsInt;ZI)F	TextLine.java
+0x3bc	android.text.TextLine	measureRun	(IIIZLandroid/graphics/Paint$FontMetricsInt;)F	TextLine.java
+0x3b8	android.text.TextLine	measure	(IZLandroid/graphics/Paint$FontMetricsInt;)F	TextLine.java
+0x3b4	android.text.TextLine	metrics	(Landroid/graphics/Paint$FontMetricsInt;)F	TextLine.java
+0x3f4	android.text.MeasuredText	addStyleRun	(Landroid/text/TextPaint;ILandroid/graphics/Paint$FontMetricsInt;)F	MeasuredText.java
+0x640	android.view.View	<init>	(Landroid/content/Context;)V	View.java
+0x5f0	android.view.View	<init>	(Landroid/content/Context;Landroid/util/AttributeSet;II)V	View.java
+0x360	android.view.View	cleanupDraw	()V	View.java
+0x4bc	android.view.View	drawBackground	(Landroid/graphics/Canvas;)V	View.java
+0x4c0	android.view.View	getDrawableRenderNode	(Landroid/graphics/drawable/Drawable;Landroid/view/RenderNode;)Landroid/view/RenderNode;	View.java
+0x630	android.view.View	isRtlCompatibilityMode	()Z	View.java
+0x2f8	android.view.View	rebuildOutline	()V	View.java
+0x244	android.view.View	shouldDrawRoundScrollbar	()Z	View.java
+0x314	android.view.View	dispatchAttachedToWindow	(Landroid/view/View$AttachInfo;I)V	View.java
+0x2dc	android.view.View	dispatchDetachedFromWindow	()V	View.java
+0x140	android.view.View	dispatchPointerEvent	(Landroid/view/MotionEvent;)Z	View.java
+0x15c	android.view.View	dispatchTouchEvent	(Landroid/view/MotionEvent;)Z	View.java
+0x4a8	android.view.View	draw	(Landroid/graphics/Canvas;)V	View.java
+0x4b4	android.view.View	draw	(Landroid/graphics/Canvas;Landroid/view/ViewGroup;J)Z	View.java
+0x378	android.view.View	drawableStateChanged	()V	View.java
+0x768	android.view.View	gatherTransparentRegion	(Landroid/graphics/Region;)Z	View.java
+0x76c	android.view.View	getLocationInWindow	([I)V	View.java
+0x834	android.view.View	getMatrix	()Landroid/graphics/Matrix;	View.java
+0x75c	android.view.View	getSuggestedMinimumWidth	()I	View.java
+0x4f0	android.view.View	invalidate	()V	View.java
+0x4f4	android.view.View	invalidate	(Z)V	View.java
+0x2f4	android.view.View	invalidateDrawable	(Landroid/graphics/drawable/Drawable;)V	View.java
+0x4f8	android.view.View	invalidateInternal	(IIIIZZ)V	View.java
+0x234	android.view.View	layout	(IIII)V	View.java
+0x1bc	android.view.View	measure	(II)V	View.java
+0x48c	android.view.View	notifySubtreeAccessibilityStateChangedIfNeeded	()V	View.java
+0x6d8	android.view.View	onAttachedToWindow	()V	View.java
+0x35c	android.view.View	onDetachedFromWindowInternal	()V	View.java
+0x168	android.view.View	onTouchEvent	(Landroid/view/MotionEvent;)Z	View.java
+0x2e0	android.view.View	onVisibilityAggregated	(Z)V	View.java
+0x17c	android.view.View	performClick	()Z	View.java
+0x370	android.view.View	refreshDrawableState	()V	View.java
+0x814	android.view.View	requestLayout	()V	View.java
+0x488	android.view.View	setFrame	(IIII)Z	View.java
+0x770	android.view.View	transformFromViewToWindowSpace	([I)V	View.java
+0x25c	android.view.View	updateDisplayListIfDirty	()Landroid/view/RenderNode;	View.java
+0x0	com.android.internal.os.ZygoteInit	main	([Ljava/lang/String;)V	ZygoteInit.java
+0x404	android.view.ViewTreeObserver	addOnPreDrawListener	(Landroid/view/ViewTreeObserver$OnPreDrawListener;)V	ViewTreeObserver.java
+0x494	android.view.ViewTreeObserver	dispatchOnPreDraw	()Z	ViewTreeObserver.java
+0x580	android.widget.AbsSeekBar	setThumbPos	(ILandroid/graphics/drawable/Drawable;FI)V	AbsSeekBar.java
+0x57c	android.widget.AbsSeekBar	onVisualProgressChanged	(IF)V	AbsSeekBar.java
+0x568	android.widget.AbsSeekBar	setMax	(I)V	AbsSeekBar.java
+0x5ec	android.view.ViewGroup	<init>	(Landroid/content/Context;Landroid/util/AttributeSet;II)V	ViewGroup.java
+0x61c	android.view.ViewGroup	addInArray	(Landroid/view/View;I)V	ViewGroup.java
+0x30c	android.view.ViewGroup	addViewInner	(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;Z)V	ViewGroup.java
+0x158	android.view.ViewGroup	dispatchTransformedTouchEvent	(Landroid/view/MotionEvent;ZLandroid/view/View;I)Z	ViewGroup.java
+0x300	android.view.ViewGroup	addView	(Landroid/view/View;)V	ViewGroup.java
+0x304	android.view.ViewGroup	addView	(Landroid/view/View;I)V	ViewGroup.java
+0x308	android.view.ViewGroup	addView	(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V	ViewGroup.java
+0x618	android.view.ViewGroup	addView	(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V	ViewGroup.java
+0x310	android.view.ViewGroup	dispatchAttachedToWindow	(Landroid/view/View$AttachInfo;I)V	ViewGroup.java
+0x2d8	android.view.ViewGroup	dispatchDetachedFromWindow	()V	ViewGroup.java
+0x4ac	android.view.ViewGroup	dispatchDraw	(Landroid/graphics/Canvas;)V	ViewGroup.java
+0x154	android.view.ViewGroup	dispatchTouchEvent	(Landroid/view/MotionEvent;)Z	ViewGroup.java
+0x4b0	android.view.ViewGroup	drawChild	(Landroid/graphics/Canvas;Landroid/view/View;J)Z	ViewGroup.java
+0x764	android.view.ViewGroup	gatherTransparentRegion	(Landroid/graphics/Region;)Z	ViewGroup.java
+0x4fc	android.view.ViewGroup	invalidateChild	(Landroid/view/View;Landroid/graphics/Rect;)V	ViewGroup.java
+0x230	android.view.ViewGroup	layout	(IIII)V	ViewGroup.java
+0x6f4	android.view.ViewGroup	measureChild	(Landroid/view/View;II)V	ViewGroup.java
+0x1c8	android.view.ViewGroup	measureChildWithMargins	(Landroid/view/View;IIII)V	ViewGroup.java
+0x6f0	android.view.ViewGroup	measureChildren	(II)V	ViewGroup.java
+0x6d4	android.view.ViewGroup	onAttachedToWindow	()V	ViewGroup.java
+0x2d0	android.view.ViewGroup	removeAllViews	()V	ViewGroup.java
+0x2d4	android.view.ViewGroup	removeAllViewsInLayout	()V	ViewGroup.java
+0xd4	android.os.Handler	enqueueMessage	(Landroid/os/MessageQueue;Landroid/os/Message;J)Z	Handler.java
+0x174	android.os.Handler	handleCallback	(Landroid/os/Message;)V	Handler.java
+0x170	android.os.Handler	dispatchMessage	(Landroid/os/Message;)V	Handler.java
+0xc8	android.os.Handler	post	(Ljava/lang/Runnable;)Z	Handler.java
+0x368	android.os.Handler	removeMessages	(ILjava/lang/Object;)V	Handler.java
+0x898	android.os.Handler	sendMessage	(Landroid/os/Message;)Z	Handler.java
+0xd0	android.os.Handler	sendMessageAtTime	(Landroid/os/Message;J)Z	Handler.java
+0xcc	android.os.Handler	sendMessageDelayed	(Landroid/os/Message;J)Z	Handler.java
+0x388	android.content.res.Resources	getColor	(I)I	Resources.java
+0x38c	android.content.res.Resources	getColor	(ILandroid/content/res/Resources$Theme;)I	Resources.java
+0x354	android.content.res.Resources	getDisplayMetrics	()Landroid/util/DisplayMetrics;	Resources.java
+0x32c	android.content.res.Resources	getIdentifier	(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I	Resources.java
+0x5a4	android.content.res.Resources	getLayout	(I)Landroid/content/res/XmlResourceParser;	Resources.java
+0x5f8	android.content.res.Resources	loadDrawable	(Landroid/util/TypedValue;ILandroid/content/res/Resources$Theme;)Landroid/graphics/drawable/Drawable;	Resources.java
+0x5a8	android.content.res.Resources	loadXmlResourceParser	(ILjava/lang/String;)Landroid/content/res/XmlResourceParser;	Resources.java
+0x130	android.view.ViewRootImpl$AsyncInputStage	apply	(Landroid/view/ViewRootImpl$QueuedInputEvent;I)V	ViewRootImpl.java
+0x134	android.view.ViewRootImpl$AsyncInputStage	forward	(Landroid/view/ViewRootImpl$QueuedInputEvent;)V	ViewRootImpl.java
+0x13c	android.view.ViewRootImpl$ViewPostImeInputStage	processPointerEvent	(Landroid/view/ViewRootImpl$QueuedInputEvent;)I	ViewRootImpl.java
+0x138	android.view.ViewRootImpl$ViewPostImeInputStage	onProcess	(Landroid/view/ViewRootImpl$QueuedInputEvent;)I	ViewRootImpl.java
+0x62c	android.content.res.TypedArray	getDimensionPixelSize	(II)I	TypedArray.java
+0x5f4	android.content.res.TypedArray	getDrawable	(I)Landroid/graphics/drawable/Drawable;	TypedArray.java
+0x7c8	android.content.res.ResourcesImpl$ThemeImpl	obtainStyledAttributes	(Landroid/content/res/Resources$Theme;Landroid/util/AttributeSet;[III)Landroid/content/res/TypedArray;	ResourcesImpl.java
+0x798	android.content.res.XmlBlock$Parser	getName	()Ljava/lang/String;	XmlBlock.java
+0x318	android.graphics.Outline	setEmpty	()V	Outline.java
+0x6e4	android.graphics.Outline	setRect	(IIII)V	Outline.java
+0x6e0	android.graphics.Outline	setRect	(Landroid/graphics/Rect;)V	Outline.java
+0x6e8	android.graphics.Outline	setRoundRect	(IIIIF)V	Outline.java
+0x428	android.widget.RelativeLayout	measureChild	(Landroid/view/View;Landroid/widget/RelativeLayout$LayoutParams;II)V	RelativeLayout.java
+0x3a4	android.widget.RelativeLayout	measureChildHorizontal	(Landroid/view/View;Landroid/widget/RelativeLayout$LayoutParams;II)V	RelativeLayout.java
+0x6f8	android.widget.RelativeLayout	sortChildren	()V	RelativeLayout.java
+0x47c	android.widget.RelativeLayout	onLayout	(ZIIII)V	RelativeLayout.java
+0x3a0	android.widget.RelativeLayout	onMeasure	(II)V	RelativeLayout.java
+0x818	android.widget.RelativeLayout	requestLayout	()V	RelativeLayout.java
+0x7c4	android.content.res.Resources$Theme	obtainStyledAttributes	(Landroid/util/AttributeSet;[III)Landroid/content/res/TypedArray;	Resources.java
+0x7bc	android.widget.LinearLayout$LayoutParams	<init>	(Landroid/content/Context;Landroid/util/AttributeSet;)V	LinearLayout.java
+0x124	android.view.ViewRootImpl$InputStage	apply	(Landroid/view/ViewRootImpl$QueuedInputEvent;I)V	ViewRootImpl.java
+0x120	android.view.ViewRootImpl$InputStage	deliver	(Landroid/view/ViewRootImpl$QueuedInputEvent;)V	ViewRootImpl.java
+0x128	android.view.ViewRootImpl$InputStage	forward	(Landroid/view/ViewRootImpl$QueuedInputEvent;)V	ViewRootImpl.java
+0x12c	android.view.ViewRootImpl$InputStage	onDeliverToNext	(Landroid/view/ViewRootImpl$QueuedInputEvent;)V	ViewRootImpl.java
+0x178	android.view.View$PerformClick	run	()V	View.java
+0x2fc	android.view.ViewOutlineProvider$1	getOutline	(Landroid/view/View;Landroid/graphics/Outline;)V	ViewOutlineProvider.java
+0x4	com.android.internal.os.ZygoteInit$MethodAndArgsCaller	run	()V	ZygoteInit.java
+0x6fc	android.widget.RelativeLayout$DependencyGraph	add	(Landroid/view/View;)V	RelativeLayout.java
+0x574	android.widget.ProgressBar	doRefreshProgress	(IIZZZ)V	ProgressBar.java
+0x570	android.widget.ProgressBar	refreshProgress	(IIZZ)V	ProgressBar.java
+0x578	android.widget.ProgressBar	setVisualProgress	(IF)V	ProgressBar.java
+0x56c	android.widget.ProgressBar	setMax	(I)V	ProgressBar.java
+0x7c0	android.content.Context	obtainStyledAttributes	(Landroid/util/AttributeSet;[I)Landroid/content/res/TypedArray;	Context.java
+0x16c	android.view.View$CheckForTap	<init>	(Landroid/view/View;Landroid/view/View$CheckForTap;)V	View.java
+0x8c	android.os.HandlerThread	run	()V	HandlerThread.java
+0x604	android.graphics.drawable.Drawable	createFromResourceStream	(Landroid/content/res/Resources;Landroid/util/TypedValue;Ljava/io/InputStream;Ljava/lang/String;Landroid/graphics/BitmapFactory$Options;)Landroid/graphics/drawable/Drawable;	Drawable.java
+0x584	android.graphics.drawable.Drawable	getBounds	()Landroid/graphics/Rect;	Drawable.java
+0x2ec	android.graphics.drawable.Drawable	invalidateSelf	()V	Drawable.java
+0x37c	android.graphics.drawable.Drawable	setState	([I)Z	Drawable.java
+0x2e8	android.graphics.drawable.Drawable	setVisible	(ZZ)Z	Drawable.java
+0x4dc	android.text.Layout	draw	(Landroid/graphics/Canvas;Landroid/graphics/Path;Landroid/graphics/Paint;I)V	Layout.java
+0x4e0	android.text.Layout	drawText	(Landroid/graphics/Canvas;II)V	Layout.java
+0x4a0	android.text.Layout	getLineLeft	(I)F	Layout.java
+0x888	android.app.ActivityThread$ApplicationThread	profilerControl	(ZLandroid/app/ProfilerInfo;I)V	ActivityThread.java
+0x3e0	android.text.BoringLayout	<init>	(Ljava/lang/CharSequence;Landroid/text/TextPaint;ILandroid/text/Layout$Alignment;FFLandroid/text/BoringLayout$Metrics;ZLandroid/text/TextUtils$TruncateAt;I)V	BoringLayout.java
+0x3b0	android.text.BoringLayout	isBoring	(Ljava/lang/CharSequence;Landroid/text/TextPaint;Landroid/text/TextDirectionHeuristic;Landroid/text/BoringLayout$Metrics;)Landroid/text/BoringLayout$Metrics;	BoringLayout.java
+0x3dc	android.text.BoringLayout	make	(Ljava/lang/CharSequence;Landroid/text/TextPaint;ILandroid/text/Layout$Alignment;FFLandroid/text/BoringLayout$Metrics;ZLandroid/text/TextUtils$TruncateAt;I)Landroid/text/BoringLayout;	BoringLayout.java
+0x4d8	android.text.BoringLayout	draw	(Landroid/graphics/Canvas;Landroid/graphics/Path;Landroid/graphics/Paint;I)V	BoringLayout.java
+0x3e4	android.text.BoringLayout	init	(Ljava/lang/CharSequence;Landroid/text/TextPaint;ILandroid/text/Layout$Alignment;FFLandroid/text/BoringLayout$Metrics;ZZ)V	BoringLayout.java
+0x468	android.widget.CompoundButton	getCompoundPaddingLeft	()I	CompoundButton.java
+0x4d0	android.widget.CompoundButton	onDraw	(Landroid/graphics/Canvas;)V	CompoundButton.java
+0x3e8	android.text.TextUtils	ellipsize	(Ljava/lang/CharSequence;Landroid/text/TextPaint;FLandroid/text/TextUtils$TruncateAt;ZLandroid/text/TextUtils$EllipsizeCallback;)Ljava/lang/CharSequence;	TextUtils.java
+0x3ec	android.text.TextUtils	ellipsize	(Ljava/lang/CharSequence;Landroid/text/TextPaint;FLandroid/text/TextUtils$TruncateAt;ZLandroid/text/TextUtils$EllipsizeCallback;Landroid/text/TextDirectionHeuristic;Ljava/lang/String;)Ljava/lang/CharSequence;	TextUtils.java
+0x3f0	android.text.TextUtils	setPara	(Landroid/text/MeasuredText;Landroid/text/TextPaint;Ljava/lang/CharSequence;IILandroid/text/TextDirectionHeuristic;)F	TextUtils.java
+0x410	android.text.TextPaint	set	(Landroid/text/TextPaint;)V	TextPaint.java
+0x144	com.android.internal.policy.DecorView	dispatchTouchEvent	(Landroid/view/MotionEvent;)Z	DecorView.java
+0x4a4	com.android.internal.policy.DecorView	draw	(Landroid/graphics/Canvas;)V	DecorView.java
+0x760	com.android.internal.policy.DecorView	gatherTransparentRegion	(Landroid/graphics/Region;)Z	DecorView.java
+0x238	com.android.internal.policy.DecorView	onLayout	(ZIIII)V	DecorView.java
+0x1c0	com.android.internal.policy.DecorView	onMeasure	(II)V	DecorView.java
+0x150	com.android.internal.policy.DecorView	superDispatchTouchEvent	(Landroid/view/MotionEvent;)Z	DecorView.java
+0x1a8	android.view.ViewRootImpl$TraversalRunnable	run	()V	ViewRootImpl.java
+0x634	android.widget.ImageView	<init>	(Landroid/content/Context;Landroid/util/AttributeSet;)V	ImageView.java
+0x638	android.widget.ImageView	<init>	(Landroid/content/Context;Landroid/util/AttributeSet;I)V	ImageView.java
+0x63c	android.widget.ImageView	<init>	(Landroid/content/Context;Landroid/util/AttributeSet;II)V	ImageView.java
+0x878	android.widget.ImageView	setImageResource	(I)V	ImageView.java
+0x4ec	android.view.ViewRootImpl$InvalidateOnAnimationRunnable	run	()V	ViewRootImpl.java
+0x110	android.view.ViewRootImpl$WindowInputEventReceiver	onInputEvent	(Landroid/view/InputEvent;)V	ViewRootImpl.java
+0x11c	android.view.ViewRootImpl	deliverInputEvent	(Landroid/view/ViewRootImpl$QueuedInputEvent;)V	ViewRootImpl.java
+0x24c	android.view.ViewRootImpl	draw	(Z)V	ViewRootImpl.java
+0x504	android.view.ViewRootImpl	invalidateRectOnScreen	(Landroid/graphics/Rect;)V	ViewRootImpl.java
+0x1b4	android.view.ViewRootImpl	measureHierarchy	(Landroid/view/View;Landroid/view/WindowManager$LayoutParams;Landroid/content/res/Resources;II)Z	ViewRootImpl.java
+0x248	android.view.ViewRootImpl	performDraw	()V	ViewRootImpl.java
+0x22c	android.view.ViewRootImpl	performLayout	(Landroid/view/WindowManager$LayoutParams;II)V	ViewRootImpl.java
+0x1b8	android.view.ViewRootImpl	performMeasure	(II)V	ViewRootImpl.java
+0x1b0	android.view.ViewRootImpl	performTraversals	()V	ViewRootImpl.java
+0x364	android.view.ViewRootImpl	cancelInvalidate	(Landroid/view/View;)V	ViewRootImpl.java
+0x118	android.view.ViewRootImpl	doProcessInputEvents	()V	ViewRootImpl.java
+0x1ac	android.view.ViewRootImpl	doTraversal	()V	ViewRootImpl.java
+0x114	android.view.ViewRootImpl	enqueueInputEvent	(Landroid/view/InputEvent;Landroid/view/InputEventReceiver;IZ)V	ViewRootImpl.java
+0x500	android.view.ViewRootImpl	invalidateChildInParent	([ILandroid/graphics/Rect;)Landroid/view/ViewParent;	ViewRootImpl.java
+0x820	android.view.ViewRootImpl	requestLayout	()V	ViewRootImpl.java
+0x508	android.view.ViewRootImpl	scheduleTraversals	()V	ViewRootImpl.java
+0x10	android.os.Looper	loop	()V	Looper.java
+0x83c	android.os.AsyncTask$SerialExecutor$1	run	()V	AsyncTask.java
+0x1a4	android.view.Choreographer$CallbackRecord	run	(J)V	Choreographer.java
+0x490	android.view.accessibility.AccessibilityManager	isEnabled	()Z	AccessibilityManager.java
+0x5e0	android.widget.LinearLayout	<init>	(Landroid/content/Context;Landroid/util/AttributeSet;)V	LinearLayout.java
+0x5e4	android.widget.LinearLayout	<init>	(Landroid/content/Context;Landroid/util/AttributeSet;I)V	LinearLayout.java
+0x5e8	android.widget.LinearLayout	<init>	(Landroid/content/Context;Landroid/util/AttributeSet;II)V	LinearLayout.java
+0x474	android.widget.LinearLayout	setChildFrame	(Landroid/view/View;IIII)V	LinearLayout.java
+0x7b4	android.widget.LinearLayout	generateLayoutParams	(Landroid/util/AttributeSet;)Landroid/view/ViewGroup$LayoutParams;	LinearLayout.java
+0x7b8	android.widget.LinearLayout	generateLayoutParams	(Landroid/util/AttributeSet;)Landroid/widget/LinearLayout$LayoutParams;	LinearLayout.java
+0x480	android.widget.LinearLayout	layoutHorizontal	(IIII)V	LinearLayout.java
+0x470	android.widget.LinearLayout	layoutVertical	(IIII)V	LinearLayout.java
+0x1d4	android.widget.LinearLayout	measureChildBeforeLayout	(Landroid/view/View;IIIII)V	LinearLayout.java
+0x3a8	android.widget.LinearLayout	measureHorizontal	(II)V	LinearLayout.java
+0x1d0	android.widget.LinearLayout	measureVertical	(II)V	LinearLayout.java
+0x46c	android.widget.LinearLayout	onLayout	(ZIIII)V	LinearLayout.java
+0x1cc	android.widget.LinearLayout	onMeasure	(II)V	LinearLayout.java
+0x280	android.util.SparseArray	get	(I)Ljava/lang/Object;	SparseArray.java
+0x600	android.content.res.ResourcesImpl	loadDrawableForCookie	(Landroid/content/res/Resources;Landroid/util/TypedValue;ILandroid/content/res/Resources$Theme;)Landroid/graphics/drawable/Drawable;	ResourcesImpl.java
+0x330	android.content.res.ResourcesImpl	getIdentifier	(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I	ResourcesImpl.java
+0x390	android.content.res.ResourcesImpl	getValue	(ILandroid/util/TypedValue;Z)V	ResourcesImpl.java
+0x5fc	android.content.res.ResourcesImpl	loadDrawable	(Landroid/content/res/Resources;Landroid/util/TypedValue;ILandroid/content/res/Resources$Theme;Z)Landroid/graphics/drawable/Drawable;	ResourcesImpl.java
+0x5ac	android.content.res.ResourcesImpl	loadXmlResourceParser	(Ljava/lang/String;IILjava/lang/String;)Landroid/content/res/XmlResourceParser;	ResourcesImpl.java
+0x5c4	android.view.LayoutInflater	createViewFromTag	(Landroid/view/View;Ljava/lang/String;Landroid/content/Context;Landroid/util/AttributeSet;)Landroid/view/View;	LayoutInflater.java
+0x5d4	android.view.LayoutInflater	createView	(Ljava/lang/String;Ljava/lang/String;Landroid/util/AttributeSet;)Landroid/view/View;	LayoutInflater.java
+0x5c8	android.view.LayoutInflater	createViewFromTag	(Landroid/view/View;Ljava/lang/String;Landroid/content/Context;Landroid/util/AttributeSet;Z)Landroid/view/View;	LayoutInflater.java
+0x59c	android.view.LayoutInflater	inflate	(ILandroid/view/ViewGroup;)Landroid/view/View;	LayoutInflater.java
+0x5a0	android.view.LayoutInflater	inflate	(ILandroid/view/ViewGroup;Z)Landroid/view/View;	LayoutInflater.java
+0x5b8	android.view.LayoutInflater	inflate	(Lorg/xmlpull/v1/XmlPullParser;Landroid/view/ViewGroup;Z)Landroid/view/View;	LayoutInflater.java
+0x5cc	android.view.LayoutInflater	onCreateView	(Landroid/view/View;Ljava/lang/String;Landroid/util/AttributeSet;)Landroid/view/View;	LayoutInflater.java
+0x5c0	android.view.LayoutInflater	rInflate	(Lorg/xmlpull/v1/XmlPullParser;Landroid/view/View;Landroid/content/Context;Landroid/util/AttributeSet;Z)V	LayoutInflater.java
+0x5bc	android.view.LayoutInflater	rInflateChildren	(Lorg/xmlpull/v1/XmlPullParser;Landroid/view/View;Landroid/util/AttributeSet;Z)V	LayoutInflater.java
+0x84	android.os.FileObserver$ObserverThread	observe	(I)V	FileObserver.java
+0x80	android.os.FileObserver$ObserverThread	run	()V	FileObserver.java
+0x4c8	android.view.RenderNode	<init>	(Ljava/lang/String;Landroid/view/View;)V	RenderNode.java
+0x4c4	android.view.RenderNode	create	(Ljava/lang/String;Landroid/view/View;)Landroid/view/RenderNode;	RenderNode.java
+0x4cc	android.view.RenderNode	nCreate	(Ljava/lang/String;)J	RenderNode.java
+0x260	android.view.RenderNode	end	(Landroid/view/DisplayListCanvas;)V	RenderNode.java
+0x838	android.view.RenderNode	getMatrix	(Landroid/graphics/Matrix;)V	RenderNode.java
+0x880	android.os.Binder	execTransact	(IJJI)Z	Binder.java
+0x514	android.view.Choreographer	postCallbackDelayedInternal	(ILjava/lang/Object;Ljava/lang/Object;J)V	Choreographer.java
+0x518	android.view.Choreographer	scheduleFrameLocked	(J)V	Choreographer.java
+0x51c	android.view.Choreographer	scheduleVsyncLocked	()V	Choreographer.java
+0x1a0	android.view.Choreographer	doCallbacks	(IJ)V	Choreographer.java
+0x19c	android.view.Choreographer	doFrame	(JI)V	Choreographer.java
+0x50c	android.view.Choreographer	postCallback	(ILjava/lang/Runnable;Ljava/lang/Object;)V	Choreographer.java
+0x510	android.view.Choreographer	postCallbackDelayed	(ILjava/lang/Runnable;Ljava/lang/Object;J)V	Choreographer.java
+0x668	android.view.ThreadedRenderer	nDeleteProxy	(J)V	ThreadedRenderer.java
+0x4e8	android.view.ThreadedRenderer	nSyncAndDrawFrame	(J[JI)I	ThreadedRenderer.java
+0x254	android.view.ThreadedRenderer	updateRootDisplayList	(Landroid/view/View;Landroid/view/ThreadedRenderer$HardwareDrawCallbacks;)V	ThreadedRenderer.java
+0x258	android.view.ThreadedRenderer	updateViewTreeDisplayList	(Landroid/view/View;)V	ThreadedRenderer.java
+0x250	android.view.ThreadedRenderer	draw	(Landroid/view/View;Landroid/view/View$AttachInfo;Landroid/view/ThreadedRenderer$HardwareDrawCallbacks;)V	ThreadedRenderer.java
+0x664	android.view.ThreadedRenderer	finalize	()V	ThreadedRenderer.java
+0x424	android.graphics.Paint	nGetFontMetricsInt	(JJLandroid/graphics/Paint$FontMetricsInt;)I	Paint.java
+0x3d0	android.graphics.Paint	nGetRunAdvance	(JJ[CIIIIZI)F	Paint.java
+0x434	android.graphics.Paint	nGetTextAdvances	(JJLjava/lang/String;IIIII[FI)F	Paint.java
+0x3fc	android.graphics.Paint	nGetTextAdvances	(JJ[CIIIII[FI)F	Paint.java
+0x418	android.graphics.Paint	nSet	(JJ)V	Paint.java
+0x420	android.graphics.Paint	getFontMetricsInt	(Landroid/graphics/Paint$FontMetricsInt;)I	Paint.java
+0x3c8	android.graphics.Paint	getRunAdvance	(Ljava/lang/CharSequence;IIIIZI)F	Paint.java
+0x3cc	android.graphics.Paint	getRunAdvance	([CIIIIZI)F	Paint.java
+0x3f8	android.graphics.Paint	getTextRunAdvances	([CIIIIZ[FI)F	Paint.java
+0x42c	android.graphics.Paint	measureText	(Ljava/lang/String;)F	Paint.java
+0x430	android.graphics.Paint	measureText	(Ljava/lang/String;II)F	Paint.java
+0x414	android.graphics.Paint	set	(Landroid/graphics/Paint;)V	Paint.java
+0x4e4	android.graphics.Paint	setHyphenEdit	(I)V	Paint.java
+0x7cc	android.content.res.AssetManager	applyStyle	(JIIJ[I[I[I)Z	AssetManager.java
+0x398	android.content.res.AssetManager	loadResourceValue	(ISLandroid/util/TypedValue;Z)I	AssetManager.java
+0x5b4	android.content.res.AssetManager	openXmlAssetNative	(ILjava/lang/String;)J	AssetManager.java
+0x334	android.content.res.AssetManager	getResourceIdentifier	(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I	AssetManager.java
+0x394	android.content.res.AssetManager	getResourceValue	(IILandroid/util/TypedValue;Z)Z	AssetManager.java
+0x5b0	android.content.res.AssetManager	openXmlBlockAsset	(ILjava/lang/String;)Landroid/content/res/XmlBlock;	AssetManager.java
+0x18	android.os.MessageQueue	nativePollOnce	(JI)V	MessageQueue.java
+0xdc	android.os.MessageQueue	nativeWake	(J)V	MessageQueue.java
+0xd8	android.os.MessageQueue	enqueueMessage	(Landroid/os/Message;J)Z	MessageQueue.java
+0x14	android.os.MessageQueue	next	()Landroid/os/Message;	MessageQueue.java
+0x36c	android.os.MessageQueue	removeMessages	(Landroid/os/Handler;ILjava/lang/Object;)V	MessageQueue.java
+0x7a4	android.os.Trace	isTagEnabled	(J)Z	Trace.java
+0x7a0	android.os.Trace	traceEnd	(J)V	Trace.java
+0x710	android.os.BinderProxy	destroy	()V	Binder.java
+0x70c	android.os.BinderProxy	finalize	()V	Binder.java
+0x320	android.graphics.Path	native_rewind	(J)V	Path.java
+0x31c	android.graphics.Path	rewind	()V	Path.java
+0x440	android.text.StaticLayout	<init>	(Landroid/text/StaticLayout$Builder;)V	StaticLayout.java
+0x43c	android.text.StaticLayout	<init>	(Landroid/text/StaticLayout$Builder;Landroid/text/StaticLayout;)V	StaticLayout.java
+0x444	android.text.StaticLayout	generate	(Landroid/text/StaticLayout$Builder;ZZ)V	StaticLayout.java
+0x5d0	com.android.internal.policy.PhoneLayoutInflater	onCreateView	(Ljava/lang/String;Landroid/util/AttributeSet;)Landroid/view/View;	PhoneLayoutInflater.java
+0x608	android.graphics.BitmapFactory	decodeResourceStream	(Landroid/content/res/Resources;Landroid/util/TypedValue;Ljava/io/InputStream;Landroid/graphics/Rect;Landroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;	BitmapFactory.java
+0x60c	android.graphics.BitmapFactory	decodeStream	(Ljava/io/InputStream;Landroid/graphics/Rect;Landroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;	BitmapFactory.java
+0x610	android.graphics.BitmapFactory	nativeDecodeAsset	(JLandroid/graphics/Rect;Landroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;	BitmapFactory.java
+0x14c	com.android.internal.policy.PhoneWindow	superDispatchTouchEvent	(Landroid/view/MotionEvent;)Z	PhoneWindow.java
+0x86c	android.view.DisplayListCanvas	insertInorderBarrier	()V	DisplayListCanvas.java
+0x10c	android.view.InputEventReceiver	dispatchInputEvent	(ILandroid/view/InputEvent;)V	InputEventReceiver.java
+0x524	android.view.DisplayEventReceiver	nativeScheduleVsync	(J)V	DisplayEventReceiver.java
+0x520	android.view.DisplayEventReceiver	scheduleVsync	()V	DisplayEventReceiver.java
+0x848	android.os.Process	setThreadPriority	(I)V	Process.java
+0x870	android.os.SystemClock	uptimeMillis	()J	SystemClock.java
+0x148	android.app.Activity	dispatchTouchEvent	(Landroid/view/MotionEvent;)Z	Activity.java
+0x79c	android.content.res.XmlBlock	nativeGetName	(J)I	XmlBlock.java
+0x88c	android.app.ActivityThread	-wrap34	(Landroid/app/ActivityThread;ILjava/lang/Object;II)V	ActivityThread.java
+0xc	android.app.ActivityThread	main	([Ljava/lang/String;)V	ActivityThread.java
+0x890	android.app.ActivityThread	sendMessage	(ILjava/lang/Object;II)V	ActivityThread.java
+0x894	android.app.ActivityThread	sendMessage	(ILjava/lang/Object;IIZ)V	ActivityThread.java
+0x6a4	com.ktv.phone.vod.websocket.WebsocketManager	sendMsg	(Ljava/lang/String;)Z	WebsocketManager.java
+0x6a0	com.ktv.phone.vod.websocket.WebsocketManager	sendMessage	(Ljava/lang/String;)V	WebsocketManager.java
+0x53c	com.ktv.phone.vod.websocket.WebManager$1	onMessage	(Ljava/lang/String;)V	WebManager.java
+0x744	com.ktv.phone.vod.websocket.CommandUtil	getMsg2	(Ljava/lang/String;)[Ljava/lang/String;	CommandUtil.java
+0x740	com.ktv.phone.vod.websocket.CommandUtil	strToSinger	([Ljava/lang/String;)Ljava/util/List;	CommandUtil.java
+0x538	com.ktv.phone.vod.websocket.WebsocketManager$1	onMessage	(Ljava/lang/String;)V	WebsocketManager.java
+0x534	com.ktv.phone.vod.websocket.WebsocketClient	onMessage	(Ljava/lang/String;)V	WebsocketClient.java
+0xf0	com.ktv.phone.vod.websocket.WebsocketClient	send	(Ljava/lang/String;)V	WebsocketClient.java
+0x530	org.java_websocket.client.WebSocketClient	onWebsocketMessage	(Lorg/java_websocket/WebSocket;Ljava/lang/String;)V	WebSocketClient.java
+0x108	org.java_websocket.client.WebSocketClient	onWriteDemand	(Lorg/java_websocket/WebSocket;)V	WebSocketClient.java
+0xac	org.java_websocket.client.WebSocketClient	run	()V	WebSocketClient.java
+0xf4	org.java_websocket.client.WebSocketClient	send	(Ljava/lang/String;)V	WebSocketClient.java
+0xec	com.ktv.phone.vod.websocket.WebsocketManager$2	run	()V	WebsocketManager.java
+0x540	com.ktv.phone.vod.websocket.WebManager$1$1	run	()V	WebManager.java
+0x2a4	com.ktv.phone.vod.fragment.view.IME.IME_SK	dismiss	()V	IME_SK.java
+0x2c0	com.ktv.phone.vod.fragment.view.IME.IME_SK	showSearchView	(I)V	IME_SK.java
+0x788	com.ktv.phone.vod.view.slideView.LtViewPager	access$300	(Lcom/ktv/phone/vod/view/slideView/LtViewPager;)V	LtViewPager.java
+0x790	com.ktv.phone.vod.view.slideView.LtViewPager	addNextPageView	(III)V	LtViewPager.java
+0x794	com.ktv.phone.vod.view.slideView.LtViewPager	createPage	(Lcom/ktv/phone/vod/view/slideView/LtViewPager$PageScrollItem;I)V	LtViewPager.java
+0x78c	com.ktv.phone.vod.view.slideView.LtViewPager	preCreatePage	()V	LtViewPager.java
+0x58c	com.ktv.phone.vod.view.slideView.LtViewPager	refreshPage	(Z)V	LtViewPager.java
+0x160	com.ktv.phone.vod.view.ClickTextView	onTouchEvent	(Landroid/view/MotionEvent;)Z	ClickTextView.java
+0x784	com.ktv.phone.vod.view.slideView.LtViewPager$UpdateUIHandler	handleMessage	(Landroid/os/Message;)V	LtViewPager.java
+0x2b4	com.ktv.phone.vod.pop.keyboard.BaseKeyboard	resetStatus	()V	BaseKeyboard.java
+0x2cc	com.ktv.phone.vod.pop.keyboard.BaseKeyboard	show	()V	BaseKeyboard.java
+0x690	com.ktv.phone.vod.dao.KsingerDao	addAllKsinger	(Lsc/ktv/external/db/SingerQuery;Lcom/ktv/phone/vod/websocket/WebSend$MsgCb;)V	KsingerDao.java
+0x68c	com.ktv.phone.vod.dao.KsingerDao	getAllKsinger	(Lsc/ktv/external/db/SingerQuery;Lcom/ktv/phone/vod/websocket/WebSend$MsgCb;)Lcom/ktv/phone/vod/dao/KsingerDao$SingerResult;	KsingerDao.java
+0x77c	com.ktv.phone.vod.entity.EntityCache	addData	(ILjava/lang/Object;)V	EntityCache.java
+0x778	com.ktv.phone.vod.entity.EntityCache	addData	(ILjava/util/HashMap;)V	EntityCache.java
+0x804	com.ktv.phone.vod.adapter.myPageAdapter.singer.baseAdapter.SingerBaseAdapter	updateData	(Ljava/util/List;)V	SingerBaseAdapter.java
+0x590	com.ktv.phone.vod.adapter.myPageAdapter.singer.SingerPageAdapter	getPage	(ILcom/ktv/phone/vod/view/slideView/LtViewPager$PageView;Landroid/view/ViewGroup;)Lcom/ktv/phone/vod/view/slideView/LtViewPager$PageView;	SingerPageAdapter.java
+0x688	com.ktv.phone.vod.adapter.myPageAdapter.singer.SingerPageAdapterClock	querySingerData	(ILcom/ktv/phone/vod/websocket/WebSend$MsgCb;)Ljava/util/List;	SingerPageAdapterClock.java
+0x684	com.ktv.phone.vod.adapter.myPageAdapter.singer.SingerPageAdapterClock	updateData	(Lcom/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/SingerBaseAdapterClock;I)V	SingerPageAdapterClock.java
+0x594	com.ktv.phone.vod.adapter.myPageAdapter.singer.SingerPageAdapterClock	createPage	(I)Lcom/ktv/phone/vod/view/slideView/LtViewPager$PageView;	SingerPageAdapterClock.java
+0x774	com.ktv.phone.vod.dao.KsingerDao$6	cb	([Ljava/lang/Object;)V	KsingerDao.java
+0x550	com.ktv.phone.vod.dao.KsingerDao$1	cb	([Ljava/lang/Object;)V	KsingerDao.java
+0x194	android.support.v4.app.BackStackRecord$Op	<init>	(ILandroid/support/v4/app/Fragment;)V	BackStackRecord.java
+0x554	com.ktv.phone.vod.fragment.singer.FragSinger$1$1	cb	([Ljava/lang/Object;)V	FragSinger.java
+0x654	com.ktv.phone.vod.adapter.myPageAdapter.singer.baseAdapter.SingerBaseAdapterClock	<init>	(Landroid/content/Context;Landroid/view/View;)V	SingerBaseAdapterClock.java
+0x52c	org.java_websocket.WebSocketImpl	decodeFrames	(Ljava/nio/ByteBuffer;)V	WebSocketImpl.java
+0xfc	org.java_websocket.WebSocketImpl	send	(Ljava/util/Collection;)V	WebSocketImpl.java
+0x104	org.java_websocket.WebSocketImpl	write	(Ljava/nio/ByteBuffer;)V	WebSocketImpl.java
+0x528	org.java_websocket.WebSocketImpl	decode	(Ljava/nio/ByteBuffer;)V	WebSocketImpl.java
+0xf8	org.java_websocket.WebSocketImpl	send	(Ljava/lang/String;)V	WebSocketImpl.java
+0x100	org.java_websocket.WebSocketImpl	sendFrame	(Lorg/java_websocket/framing/Framedata;)V	WebSocketImpl.java
+0xc0	org.java_websocket.client.WebSocketClient$WebsocketWriteThread	run	()V	WebSocketClient.java
+0x718	org.java_websocket.util.Charsetfunctions	stringUtf8	(Ljava/nio/ByteBuffer;)Ljava/lang/String;	Charsetfunctions.java
+0x6a8	com.ktv.phone.vod.util.threadfactory.ThreadPoolProxy	execute	(Ljava/lang/Runnable;)V	ThreadPoolProxy.java
+0x290	android.support.v4.app.FragmentManagerImpl	executeOps	(Ljava/util/ArrayList;Ljava/util/ArrayList;II)V	FragmentManager.java
+0x270	android.support.v4.app.FragmentManagerImpl	executeOpsTogether	(Ljava/util/ArrayList;Ljava/util/ArrayList;II)V	FragmentManager.java
+0x26c	android.support.v4.app.FragmentManagerImpl	removeRedundantOperationsAndExecute	(Ljava/util/ArrayList;Ljava/util/ArrayList;)V	FragmentManager.java
+0x29c	android.support.v4.app.FragmentManagerImpl	completeShowHideFragment	(Landroid/support/v4/app/Fragment;)V	FragmentManager.java
+0x268	android.support.v4.app.FragmentManagerImpl	execPendingActions	()Z	FragmentManager.java
+0x298	android.support.v4.app.FragmentManagerImpl	moveFragmentToExpectedState	(Landroid/support/v4/app/Fragment;)V	FragmentManager.java
+0x264	android.support.v4.app.FragmentManagerImpl$1	run	()V	FragmentManager.java
+0x294	android.support.v4.app.BackStackRecord	executeOps	()V	BackStackRecord.java
+0x190	android.support.v4.app.BackStackRecord	show	(Landroid/support/v4/app/Fragment;)Landroid/support/v4/app/FragmentTransaction;	BackStackRecord.java
+0x27c	android.support.v4.app.FragmentTransition	addToFirstInLastOut	(Landroid/support/v4/app/BackStackRecord;Landroid/support/v4/app/BackStackRecord$Op;Landroid/util/SparseArray;ZZ)V	FragmentTransition.java
+0x278	android.support.v4.app.FragmentTransition	calculateFragments	(Landroid/support/v4/app/BackStackRecord;Landroid/util/SparseArray;Z)V	FragmentTransition.java
+0x284	android.support.v4.app.FragmentTransition	calculateNameOverrides	(ILjava/util/ArrayList;Ljava/util/ArrayList;II)Landroid/support/v4/util/ArrayMap;	FragmentTransition.java
+0x274	android.support.v4.app.FragmentTransition	startTransitions	(Landroid/support/v4/app/FragmentManagerImpl;Ljava/util/ArrayList;Ljava/util/ArrayList;IIZ)V	FragmentTransition.java
+0x874	com.ktv.phone.vod.activity.mainActivityView.MainActivityView_SK	setVideoBC	()V	MainActivityView_SK.java
+0x824	com.ktv.phone.vod.activity.mainActivityView.MainActivityView_SK	setVideoPause	()V	MainActivityView_SK.java
+0x324	com.ktv.phone.vod.util.ktv.KtvProfileConstant	initSingerType	(Landroid/view/View;I)V	KtvProfileConstant.java
+0x1fc	android.support.constraint.solver.widgets.ConstraintWidgetContainer	addChildrenToSolver	(Landroid/support/constraint/solver/LinearSystem;)Z	ConstraintWidgetContainer.java
+0x1e8	android.support.constraint.solver.widgets.ConstraintWidgetContainer	analyze	(I)V	ConstraintWidgetContainer.java
+0x1e0	android.support.constraint.solver.widgets.ConstraintWidgetContainer	layout	()V	ConstraintWidgetContainer.java
+0x1e4	android.support.constraint.solver.widgets.ConstraintWidgetContainer	optimize	()V	ConstraintWidgetContainer.java
+0x21c	android.support.constraint.solver.widgets.ConstraintWidgetContainer	updateChildrenFromSolver	(Landroid/support/constraint/solver/LinearSystem;[Z)V	ConstraintWidgetContainer.java
+0x74c	android.support.constraint.solver.widgets.WidgetContainer	resetSolverVariables	(Landroid/support/constraint/solver/Cache;)V	WidgetContainer.java
+0x204	android.support.constraint.solver.widgets.ConstraintWidget	applyConstraints	(Landroid/support/constraint/solver/LinearSystem;ZLandroid/support/constraint/solver/SolverVariable;Landroid/support/constraint/solver/SolverVariable;Landroid/support/constraint/solver/widgets/ConstraintWidget$DimensionBehaviour;ZLandroid/support/constraint/solver/widgets/ConstraintAnchor;Landroid/support/constraint/solver/widgets/ConstraintAnchor;IIIIFZZIIIFZ)V	ConstraintWidget.java
+0x200	android.support.constraint.solver.widgets.ConstraintWidget	addToSolver	(Landroid/support/constraint/solver/LinearSystem;)V	ConstraintWidget.java
+0x1ec	android.support.constraint.solver.widgets.ConstraintWidget	analyze	(I)V	ConstraintWidget.java
+0x860	android.support.constraint.solver.widgets.ConstraintWidget	getHeight	()I	ConstraintWidget.java
+0x858	android.support.constraint.solver.widgets.ConstraintWidget	getWidth	()I	ConstraintWidget.java
+0x750	android.support.constraint.solver.widgets.ConstraintWidget	resetSolverVariables	(Landroid/support/constraint/solver/Cache;)V	ConstraintWidget.java
+0x220	android.support.constraint.solver.widgets.ConstraintWidget	updateFromSolver	(Landroid/support/constraint/solver/LinearSystem;)V	ConstraintWidget.java
+0x448	android.support.constraint.solver.widgets.ConstraintWidget	updateResolutionNodes	()V	ConstraintWidget.java
+0x228	android.support.constraint.solver.widgets.ConstraintAnchor	getSolverVariable	()Landroid/support/constraint/solver/SolverVariable;	ConstraintAnchor.java
+0x450	android.support.constraint.solver.widgets.ConstraintAnchor	getTarget	()Landroid/support/constraint/solver/widgets/ConstraintAnchor;	ConstraintAnchor.java
+0x754	android.support.constraint.solver.widgets.ConstraintAnchor	resetSolverVariable	(Landroid/support/constraint/solver/Cache;)V	ConstraintAnchor.java
+0x714	android.support.constraint.solver.widgets.ResolutionAnchor	dependsOn	(Landroid/support/constraint/solver/widgets/ResolutionAnchor;I)V	ResolutionAnchor.java
+0x1f4	android.support.constraint.solver.widgets.ResolutionAnchor	setType	(I)V	ResolutionAnchor.java
+0x44c	android.support.constraint.solver.widgets.ResolutionAnchor	update	()V	ResolutionAnchor.java
+0x72c	android.support.constraint.solver.LinearSystem	releaseRows	()V	LinearSystem.java
+0x454	android.support.constraint.solver.LinearSystem	addCentering	(Landroid/support/constraint/solver/SolverVariable;Landroid/support/constraint/solver/SolverVariable;IFLandroid/support/constraint/solver/SolverVariable;Landroid/support/constraint/solver/SolverVariable;II)V	LinearSystem.java
+0x458	android.support.constraint.solver.LinearSystem	addConstraint	(Landroid/support/constraint/solver/ArrayRow;)V	LinearSystem.java
+0x208	android.support.constraint.solver.LinearSystem	addEquality	(Landroid/support/constraint/solver/SolverVariable;Landroid/support/constraint/solver/SolverVariable;II)Landroid/support/constraint/solver/ArrayRow;	LinearSystem.java
+0x20c	android.support.constraint.solver.LinearSystem	createRow	()Landroid/support/constraint/solver/ArrayRow;	LinearSystem.java
+0x224	android.support.constraint.solver.LinearSystem	getObjectVariableValue	(Ljava/lang/Object;)I	LinearSystem.java
+0x1f8	android.support.constraint.solver.LinearSystem	reset	()V	LinearSystem.java
+0x218	android.support.constraint.solver.SolverVariable	removeFromRow	(Landroid/support/constraint/solver/ArrayRow;)V	SolverVariable.java
+0x758	android.support.constraint.solver.SolverVariable	reset	()V	SolverVariable.java
+0x45c	android.support.constraint.solver.ArrayRow	chooseSubject	(Landroid/support/constraint/solver/LinearSystem;)Z	ArrayRow.java
+0x738	android.support.constraint.solver.ArrayRow	pivot	(Landroid/support/constraint/solver/SolverVariable;)V	ArrayRow.java
+0x210	android.support.constraint.solver.ArrayRow	reset	()V	ArrayRow.java
+0x1f0	android.support.constraint.solver.widgets.Optimizer	analyze	(ILandroid/support/constraint/solver/widgets/ConstraintWidget;)V	Optimizer.java
+0x85c	android.support.constraint.solver.widgets.Optimizer	checkMatchParent	(Landroid/support/constraint/solver/widgets/ConstraintWidgetContainer;Landroid/support/constraint/solver/LinearSystem;Landroid/support/constraint/solver/widgets/ConstraintWidget;)V	Optimizer.java
+0x464	android.support.constraint.solver.ArrayLinkedVariables	isNew	(Landroid/support/constraint/solver/SolverVariable;Landroid/support/constraint/solver/LinearSystem;)Z	ArrayLinkedVariables.java
+0x460	android.support.constraint.solver.ArrayLinkedVariables	chooseSubject	(Landroid/support/constraint/solver/LinearSystem;)Landroid/support/constraint/solver/SolverVariable;	ArrayLinkedVariables.java
+0x214	android.support.constraint.solver.ArrayLinkedVariables	clear	()V	ArrayLinkedVariables.java
+0x73c	android.support.constraint.solver.ArrayLinkedVariables	remove	(Landroid/support/constraint/solver/SolverVariable;Z)F	ArrayLinkedVariables.java
+0x730	android.support.constraint.solver.Pools$SimplePool	release	(Ljava/lang/Object;)Z	Pools.java
+0x558	com.ktv.phone.vod.fragment.singer.FragSinger$1$1$1	run	()V	FragSinger.java
+0x680	com.ktv.phone.vod.adapter.myPageAdapter.singer.baseAdapter.SingerBaseAdapter$ViewHold	<init>	(Lcom/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/SingerBaseAdapter;)V	SingerBaseAdapter.java
+0x87c	com.ktv.phone.vod.util.download.SingerPicDLManager	getInstance	()Lcom/ktv/phone/vod/util/download/SingerPicDLManager;	SingerPicDLManager.java
+0x850	com.ktv.phone.vod.adapter.myPageAdapter.singer.baseAdapter.SingerBaseAdapter$LoadTask	doInBackground	([Ljava/lang/String;)Ljava/lang/Boolean;	SingerBaseAdapter.java
+0x84c	com.ktv.phone.vod.adapter.myPageAdapter.singer.baseAdapter.SingerBaseAdapter$LoadTask	doInBackground	([Ljava/lang/Object;)Ljava/lang/Object;	SingerBaseAdapter.java
+0xc4	com.wrapper.proxyapplication.WrapperProxyApplication$2	run	()V	WrapperProxyApplication.java
+0x598	com.ktv.phone.vod.skin.ResManager	getView	(I)Landroid/view/View;	ResManager.java
+0x328	com.ktv.phone.vod.skin.ResManager	id	(Ljava/lang/String;)I	ResManager.java
+0x348	com.ktv.phone.vod.skin.ResManager	setText	(Landroid/widget/TextView;Ljava/lang/CharSequence;Landroid/graphics/Typeface;F)V	ResManager.java
+0x344	com.ktv.phone.vod.skin.ResManager	setTextStrNotAddCache	(Landroid/widget/TextView;Ljava/lang/String;)V	ResManager.java
+0x828	com.ktv.phone.vod.skin.ResManager	setText	(Landroid/widget/TextView;II)V	ResManager.java
+0x188	com.ktv.phone.vod.activity.MainActivity	callbackMessage	(I)V	MainActivity.java
+0x18c	com.ktv.phone.vod.activity.MainActivity	showFragment	(Ljava/lang/String;Z)V	MainActivity.java
+0x28c	android.support.v4.util.SimpleArrayMap	<init>	()V	SimpleArrayMap.java
+0x180	com.ktv.phone.vod.fragment.main.FragMain	onClick	(Landroid/view/View;)V	FragMain.java
+0x338	com.ktv.phone.vod.activity.MainActivity$1	handleMessage	(Landroid/os/Message;)V	MainActivity.java
+0x55c	com.ktv.phone.vod.fragment.singer.FragSinger	initPage	(I)V	FragSinger.java
+0x33c	com.ktv.phone.vod.fragment.singer.FragSinger	notifyShowDataFragment	(I)V	FragSinger.java
+0x2a0	com.ktv.phone.vod.fragment.singer.FragSinger	onHiddenChanged	(Z)V	FragSinger.java
+0x588	com.ktv.phone.vod.fragment.singer.FragSinger	refreshData	()V	FragSinger.java
+0x564	com.ktv.phone.vod.fragment.singer.FragSinger	setSeekBarMax	(Landroid/widget/SeekBar;I)V	FragSinger.java
+0x560	com.ktv.phone.vod.fragment.singer.FragSinger	updatePageNumber	(Z)V	FragSinger.java
+0x39c	android.support.constraint.ConstraintLayout	internalMeasureChildren	(II)V	ConstraintLayout.java
+0x4b8	android.support.constraint.ConstraintLayout	dispatchDraw	(Landroid/graphics/Canvas;)V	ConstraintLayout.java
+0x478	android.support.constraint.ConstraintLayout	onLayout	(ZIIII)V	ConstraintLayout.java
+0x1d8	android.support.constraint.ConstraintLayout	onMeasure	(II)V	ConstraintLayout.java
+0x81c	android.support.constraint.ConstraintLayout	requestLayout	()V	ConstraintLayout.java
+0x1dc	android.support.constraint.ConstraintLayout	solveLinearSystem	(Ljava/lang/String;)V	ConstraintLayout.java
+0x544	com.ktv.phone.vod.websocket.WebManager	access$100	(Lcom/ktv/phone/vod/websocket/WebManager;Ljava/lang/String;)V	WebManager.java
+0x548	com.ktv.phone.vod.websocket.WebManager	handlerMsg	(Ljava/lang/String;)V	WebManager.java
+0x69c	com.ktv.phone.vod.websocket.WebManager	sendMessage	(Ljava/lang/String;)V	WebManager.java
+0x698	com.ktv.phone.vod.websocket.WebSend	querySinger	(Lsc/ktv/external/db/SingerQuery;Lcom/ktv/phone/vod/websocket/WebSend$MsgCb;Ljava/lang/String;)V	WebSend.java
+0x54c	com.ktv.phone.vod.websocket.WebSend	handlerMsg	([Ljava/lang/String;)Z	WebSend.java
+0x694	com.ktv.phone.vod.websocket.WebSend	querySinger	(Lsc/ktv/external/db/SingerQuery;Lcom/ktv/phone/vod/websocket/WebSend$MsgCb;)V	WebSend.java
+0x50	java.util.TimerThread	mainLoop	()V	Timer.java
+0x4c	java.util.TimerThread	run	()V	Timer.java
+0x184	com.ktv.phone.vod.fragment.factory.BaseFragment	sendMainActivity	(I)V	BaseFragment.java
+0x288	android.support.v4.util.ArrayMap	<init>	()V	ArrayMap.java
+0x2ac	com.ktv.phone.vod.fragment.view.IME.IMEBase	clearAllResult	()V	IMEBase.java
+0x340	com.ktv.phone.vod.fragment.view.IME.IMEBase	clearHandwriting	()V	IMEBase.java
+0x2a8	com.ktv.phone.vod.fragment.view.IME.IMEBase	dismiss	()V	IMEBase.java
+0x2b0	com.ktv.phone.vod.fragment.view.IME.IMEBase	initSpellStatus	()V	IMEBase.java
+0x384	com.ktv.phone.vod.fragment.view.IME.IMEBase	searchSingerSpellInputChar	(Lsc/ktv/external/db/SingerQuery;)V	IMEBase.java
+0x2c4	com.ktv.phone.vod.fragment.view.IME.IMEBase	showSpellLayout	(Landroid/content/Context;)V	IMEBase.java
+0x2c8	com.ktv.phone.vod.fragment.view.IME.IMEBase	showSpellLayoutByLocaleKey	(Ljava/lang/String;)V	IMEBase.java
+0x808	android.os.AsyncTask	execute	([Ljava/lang/Object;)Landroid/os/AsyncTask;	AsyncTask.java
+0x80c	android.os.AsyncTask	executeOnExecutor	(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)Landroid/os/AsyncTask;	AsyncTask.java
+0x810	android.os.AsyncTask	onPreExecute	()V	AsyncTask.java
+*end
+SLOW   ≥91                   M        “õ M       “õ M       “õ M       “õ M       “õ M       “õ M       “õ U       úû U        úû U$       úû V       Mü V(       Mü V,       Mü V0       Mü V4       Mü V8       Mü W       ´ü W<       ´ü W@       ´ü W$       ´ü X       ‹ü XD       ‹ü XH       ‹ü fL       %† fP       %† f$       %† gL       J† gP       J† g4       J† g8       J† ê       ç† êT       ç† êX       ç† ê\       ç† ê`       ç† êd       ç† êh       ç† êl       ç† êp       ç† êt       ç† ê8       ç† ë       „† ëT       „† ëX       „† ë\       „† ë`       „† ëd       „† ëx       „† ë|       „† ëp       „† ët       „† ë8       „† í       !° íT       !° íX       !° í\       !° í`       !° íd       !° íx       !° í|       !° íp       !° ít       !° í8       !° ìÄ       G° ìÑ       G° †       ° †T       ° †X       ° †\       ° †à       ° †x       ° †|       ° †p       ° †t       ° †8       ° ±å       ˙° ±       ˙° ±       ˙° ±       ˙° +ê       L¢ +î       L¢ +ò       L¢ +$       L¢        Ö¢ T       Ö¢ X       Ö¢ ú       Ö¢ †       Ö¢ §       Ö¢ ®       Ö¢ 8       Ö¢ 3       Õ¢ 3¨       Õ¢ 3∞       Õ¢ 3¥       Õ¢ 3∏       Õ¢ 3º       Õ¢ 4       #£ 4¨       #£ 4∞       #£ 4¥       #£ 4∏       #£ 4º       #£ 6       S£ 6¿       S£ 6à       S£ 6x       S£ 6|       S£ 6p       S£ 6t       S£ 68       S£ 5       Ö£ 5¿       Ö£ 5à       Ö£ 5x       Ö£ 5|       Ö£ 5p       Ö£ 5t       Ö£ 58       Ö£ 8       ∆£ 8T       ∆£ 8X       ∆£ 8\       ∆£ 8à       ∆£ 8x       ∆£ 8|       ∆£ 8p       ∆£ 8t       ∆£ 88       ∆£ 9       ¸£ 9T       ¸£ 9X       ¸£ 9\       ¸£ 9à       ¸£ 9x       ¸£ 9|       ¸£ 9p       ¸£ 9t       ¸£ 98       ¸£ :       1§ :T       1§ :X       1§ :\       1§ :à       1§ :x       1§ :|       1§ :p       1§ :t       1§ :8       1§ M   ˆ   ·M" g9   0  O" g5   0  O" gƒ   0  O" g»   0  O" gÃ   0  O" g–   0  O" g‘   0  O" gÿ   0  O" g‹   0  O" M   T  ≠q" g›   ?  ër" gŸ   ?  ër" g’   ?  ër" g—   ?  ër" gÕ   ?  ër" g…   ?  ër" g≈   ?  ër" g4   ?  ër" g8   ?  ër" 59   ﬂ  .‡> 5u   ﬂ  .‡> 5q   ﬂ  .‡> 5}   ﬂ  .‡> 5y   ﬂ  .‡> 5â   ﬂ  .‡> 5‡   ﬂ  .‡> 5‰   ﬂ  .‡> 5Ë   ﬂ  .‡> 89     {‡> 8u     {‡> 8q     {‡> 8}     {‡> 8y     {‡> 8â     {‡> 8]     {‡> 8Ï     {‡> 8     {‡> 8Ù     {‡> 8¯     {‡> 8¸     {‡> 8     {‡> 8    {‡> 8    {‡> 5È   ∏  Ò#? 5Â   ∏  Ò#? 5·   ∏  Ò#? 5à   ∏  Ò#? 5x   ∏  Ò#? 5|   ∏  Ò#? 5p   ∏  Ò#? 5t   ∏  Ò#? 58   ∏  Ò#? 8	  p	  .$? 8  p	  .$? 8  p	  .$? 8˝   p	  .$? 8˘   p	  .$? 8ı   p	  .$? 8Ò   p	  .$? 8Ì   p	  .$? 8\   p	  .$? 8à   p	  .$? 8x   p	  .$? 8|   p	  .$? 8p   p	  .$? 8t   p	  .$? 88   p	  .$? M   x  6P g9   »  ó7P g5   »  ó7P gƒ   »  ó7P g»   »  ó7P gÃ   »  ó7P g–   »  ó7P g‘   »  ó7P gÿ   »  ó7P g‹   »  ó7P M   
+  %^P g›     ı^P gŸ     ı^P g’     ı^P g—     ı^P gÕ     ı^P g…     ı^P g≈     ı^P g4     ı^P g8     ı^P M    ¬Ÿc M    ¬Ÿc M    ¬Ÿc M    ¬Ÿc M    ¬Ÿc M     ¬Ÿc M$    ¬Ÿc M(    ¬Ÿc M,    ¬Ÿc M     ¬Ÿc M0    ¬Ÿc M$    ¬Ÿc M4    ¬Ÿc M(    ¬Ÿc M,    ¬Ÿc M     ¬Ÿc M8    ¬Ÿc M<    ¬Ÿc M@    ¬Ÿc MD    ¬Ÿc MH    ¬Ÿc ML    ¬Ÿc MP    ¬Ÿc MT    ¬Ÿc MX    ¬Ÿc MT    ¬Ÿc MX    ¬Ÿc MT    ¬Ÿc MX    ¬Ÿc MT    ¬Ÿc MX    ¬Ÿc MT    ¬Ÿc MX    ¬Ÿc MT    ¬Ÿc MX    ¬Ÿc MT    ¬Ÿc MX    ¬Ÿc MT    ¬Ÿc MX    ¬Ÿc M\    ¬Ÿc M`    ¬Ÿc Md    ¬Ÿc Mh    ¬Ÿc Ml    ¬Ÿc Mm  æS  @cd Mi  æS  @cd Me  æS  @cd Ma  æS  @cd M]  æS  @cd MY  æS  @cd MU  æS  @cd MY  æS  @cd MU  æS  @cd MY  æS  @cd MU  æS  @cd MY  æS  @cd MU  æS  @cd MY  æS  @cd MU  æS  @cd MY  æS  @cd MU  æS  @cd MY  æS  @cd MU  æS  @cd MY  æS  @cd MU  æS  @cd MQ  æS  @cd MM  æS  @cd MI  æS  @cd ME  æS  @cd MA  æS  @cd M=  æS  @cd M9  æS  @cd M!  æS  @cd M-  æS  @cd M)  æS  @cd M5  æS  @cd M%  æS  @cd M1  æS  @cd M!  æS  @cd M-  æS  @cd M)  æS  @cd M%  æS  @cd M!  æS  @cd M  æS  @cd M  æS  @cd M  æS  @cd M  æS  @cd M  æS  @cd M   æS  @cd M   æS  @cd Mp  æS  @cd Mt  æS  @cd Mx  æS  @cd M|  æS  @cd MÄ  æS  @cd MÑ  æS  @cd Mà  æS  @cd Må  æS  @cd Mê  æS  @cd Mî  æS  @cd Mï  Õä  V∂d Më  Õä  V∂d Mç  Õä  V∂d Mâ  Õä  V∂d MÖ  Õä  V∂d MÅ  Õä  V∂d M}  Õä  V∂d My  Õä  V∂d Mò  Õä  V∂d Mú  Õä  V∂d M†  Õä  V∂d M§  Õä  V∂d M®  Õä  V∂d M¨  Õä  V∂d M∞  Õä  V∂d M¥  Õä  V∂d M∏  Õä  V∂d Mº  Õä  V∂d M¿  Õä  V∂d Mƒ  Õä  V∂d M»  Õä  V∂d Mº  Õä  V∂d MÃ  Õä  V∂d M–  Õä  V∂d M‘  Õä  V∂d M»  Õä  V∂d Mº  Õä  V∂d Mƒ  Õä  V∂d M»  Õä  V∂d Mº  Õä  V∂d Mÿ  Õä  V∂d M‹  Õä  V∂d M‡  Õä  V∂d M‰  Õä  V∂d MË  Õä  V∂d MÏ  Õä  V∂d M  Õä  V∂d MÙ  Õä  V∂d Mı  :∞  ¨f MÒ  :∞  ¨f MÌ  :∞  ¨f MÈ  :∞  ¨f MÂ  :∞  ¨f M¯  :∞  ¨f M˘  Û  &\f M¸  Û  &\f M   Û  &\f M  Û  &\f M  Û  &\f M  Û  &\f M  Û  &\f M  Û  &\f M  Û  &\f M  8 ÔÅf M  8 ÔÅf M  8 ÔÅf M  8 ÔÅf M	  8 ÔÅf M  8 ÔÅf M  8 ÔÅf M˝  8 ÔÅf M  8 ÔÅf M   8 ÔÅf M$  8 ÔÅf M(  8 ÔÅf M)  Ê, ≥´f M%  Ê, ≥´f M!  Ê, ≥´f M  Ê, ≥´f M·  Ê, ≥´f M›  Ê, ≥´f MŸ  F 
+Ãf MΩ  F 
+Ãf M…  F 
+Ãf M≈  F 
+Ãf MΩ  F 
+Ãf M…  F 
+Ãf M’  F 
+Ãf M—  F 
+Ãf MÕ  F 
+Ãf MΩ  F 
+Ãf M…  F 
+Ãf M≈  F 
+Ãf M¡  F 
+Ãf MΩ  F 
+Ãf Mπ  F 
+Ãf Mµ  F 
+Ãf M,  F 
+Ãf M0  F 
+Ãf M4  F 
+Ãf M8  F 
+Ãf M<  F 
+Ãf M@  F 
+Ãf M0  F 
+Ãf M4  F 
+Ãf MD  F 
+Ãf ME  ⁄e ˆÛf M5  ⁄e ˆÛf M1  ⁄e ˆÛf MA  ⁄e ˆÛf M=  ⁄e ˆÛf M9  ⁄e ˆÛf M5  ⁄e ˆÛf M1  ⁄e ˆÛf M-  ⁄e ˆÛf MH  ⁄e ˆÛf ML  ⁄e ˆÛf MP  ⁄e ˆÛf MT  ⁄e ˆÛf MX  ⁄e ˆÛf M\  ⁄e ˆÛf M`  ⁄e ˆÛf Ma  óu )!g M]  óu )!g MY  óu )!g MU  óu )!g MQ  óu )!g MM  óu )!g MI  óu )!g M±  óu )!g M≠  óu )!g M©  óu )!g M•  óu )!g M°  óu )!g Mù  óu )!g Mô  óu )!g Md  óu )!g Mh  óu )!g Ml  óu )!g Mp  óu )!g Mt  óu )!g Mx  óu )!g M|  óu )!g MÄ  óu )!g MÅ  ƒ} ÖAg M}  ƒ} ÖAg My  ƒ} ÖAg MÑ  ƒ} ÖAg Mà  ƒ} ÖAg Må  ƒ} ÖAg Mç  :ù xg Mâ  :ù xg MÖ  :ù xg Mu  :ù xg Mê  :ù xg Mî  :ù xg Mò  :ù xg Mú  :ù xg M†  :ù xg M§  :ù xg M®  :ù xg M¨  :ù xg M∞  :ù xg M¥  :ù xg M∏  :ù xg Mº  :ù xg MΩ  »À ÎΩg Mπ  »À ÎΩg Mµ  »À ÎΩg M±  »À ÎΩg M≠  »À ÎΩg M¿  »À ÎΩg Mƒ  »À ÎΩg M»  »À ÎΩg MÃ  »À ÎΩg M–  »À ÎΩg M‘  »À ÎΩg Mÿ  »À ÎΩg Mÿ  »À ÎΩg M‹  »À ÎΩg M‡  »À ÎΩg M‰  »À ÎΩg MË  »À ÎΩg MÏ  »À ÎΩg M  »À ÎΩg MÙ  »À ÎΩg M¯  »À ÎΩg M¸  »À ÎΩg M˝  ”‰ ‚0h M˘  ”‰ ‚0h Mı  ”‰ ‚0h MÒ  ”‰ ‚0h MÌ  ”‰ ‚0h MÈ  ”‰ ‚0h MÂ  ”‰ ‚0h M·  ”‰ ‚0h M›  ”‰ ‚0h MŸ  ”‰ ‚0h MŸ  ”‰ ‚0h M’  ”‰ ‚0h M—  ”‰ ‚0h M   ”‰ ‚0h M  ”‰ ‚0h M  ”‰ ‚0h M  ”‰ ‚0h M  ”‰ ‚0h M  ”‰ ‚0h M  ”‰ ‚0h M‡  ”‰ ‚0h M‰  ”‰ ‚0h MË  ”‰ ‚0h MÏ  ”‰ ‚0h M  ”‰ ‚0h MÙ  ”‰ ‚0h M¯  ”‰ ‚0h M  ”‰ ‚0h M  ”‰ ‚0h M   ”‰ ‚0h M!  ◊ ]h M  ◊ ]h M  ◊ ]h M˘  ◊ ]h Mı  ◊ ]h MÒ  ◊ ]h MÌ  ◊ ]h MÈ  ◊ ]h MÂ  ◊ ]h M·  ◊ ]h M  ◊ ]h M  ◊ ]h M  ◊ ]h M  ◊ ]h M	  ◊ ]h M  ◊ ]h M  ◊ ]h MÕ  ◊ ]h M…  ◊ ]h M≈  ◊ ]h M¡  ◊ ]h M©  ◊ ]h M•  ◊ ]h M$  ◊ ]h M(  ◊ ]h M,  ◊ ]h M0  ◊ ]h M4  ◊ ]h M5  ö: M¢h M1  ö: M¢h M-  ö: M¢h M)  ö: M¢h M%  ö: M¢h M°  ö: M¢h Mù  ö: M¢h Mô  ö: M¢h Mï  ö: M¢h Më  ö: M¢h Mq  ö: M¢h Mm  ö: M¢h Mi  ö: M¢h Me  ö: M¢h Mu  ö: M¢h M8  ö: M¢h M<  ö: M¢h M§  ö: M¢h M®  ö: M¢h M¨  ö: M¢h M@  ö: M¢h MD  ö: M¢h MH  ö: M¢h ML  ö: M¢h MP  ö: M¢h MT  ö: M¢h MU  ^ ˝œh MQ  ^ ˝œh MM  ^ ˝œh MI  ^ ˝œh ME  ^ ˝œh MA  ^ ˝œh M≠  ^ ˝œh M¿  ^ ˝œh Mƒ  ^ ˝œh M»  ^ ˝œh MÃ  ^ ˝œh M–  ^ ˝œh M‘  ^ ˝œh Mÿ  ^ ˝œh Mÿ  ^ ˝œh M‹  ^ ˝œh MX  ^ ˝œh M\  ^ ˝œh M`  ^ ˝œh Md  ^ ˝œh Mh  ^ ˝œh Ml  ^ ˝œh Mm  *w óh Mi  *w óh Me  *w óh Ma  *w óh M]  *w óh MY  *w óh M›  *w óh MŸ  *w óh MŸ  *w óh M’  *w óh M—  *w óh M   *w óh M  *w óh M  *w óh M  *w óh M  *w óh M  *w óh M  *w óh Mp  *w óh Mt  *w óh Mx  *w óh M|  *w óh MÄ  *w óh MÅ  \ö Äi M}  \ö Äi My  \ö Äi Mu  \ö Äi Mq  \ö Äi M  \ö Äi M  \ö Äi M  \ö Äi M  \ö Äi M	  \ö Äi M  \ö Äi M  \ö Äi MÕ  \ö Äi M…  \ö Äi M≈  \ö Äi MÑ  \ö Äi M∞  \ö Äi M¥  \ö Äi Mà  \ö Äi Må  \ö Äi Mê  \ö Äi Mî  \ö Äi Mò  \ö Äi Mô  ø÷ öji Mï  ø÷ öji Më  ø÷ öji Mç  ø÷ öji Mâ  ø÷ öji Mµ  ø÷ öji M±  ø÷ öji MÖ  ø÷ öji M¡  ø÷ öji M©  ø÷ öji M•  ø÷ öji M=  ø÷ öji M9  ø÷ öji Mt  ø÷ öji Mò  ø÷ öji Mú  ø÷ öji M†  ø÷ öji M§  ø÷ öji M®  ø÷ öji M¨  ø÷ öji M∞  ø÷ öji M¥  ø÷ öji M∏  ø÷ öji Mº  ø÷ öji M¿  ø÷ öji Mƒ  ø÷ öji M»  ø÷ öji Mº  ø÷ öji MÃ  ø÷ öji M–  ø÷ öji M‘  ø÷ öji M»  ø÷ öji Mº  ø÷ öji Mƒ  ø÷ öji M»  ø÷ öji Mº  ø÷ öji Mÿ  ø÷ öji Mú  ø÷ öji Mº  ø÷ öji M†  ø÷ öji M§  ø÷ öji Mº  ø÷ öji M†  ø÷ öji M§  ø÷ öji Mº  ø÷ öji MÃ  ø÷ öji M®  ø÷ öji M‘  ø÷ öji M»  ø÷ öji Mº  ø÷ öji MÃ  ø÷ öji M®  ø÷ öji M‘  ø÷ öji M»  ø÷ öji Mº  ø÷ öji MÃ  ø÷ öji M®  ø÷ öji M‘  ø÷ öji M»  ø÷ öji Mº  ø÷ öji M¨  ø÷ öji M∞  ø÷ öji M¥  ø÷ öji M∏  ø÷ öji Mº  ø÷ öji M¿  ø÷ öji Mƒ  ø÷ öji M»  ø÷ öji MÃ  ø÷ öji M–  ø÷ öji M—  ° Ñÿi MÕ  ° Ñÿi M…  ° Ñÿi M≈  ° Ñÿi M¡  ° Ñÿi MΩ  ° Ñÿi Mπ  ° Ñÿi Mµ  ° Ñÿi M±  ° Ñÿi M‘  ° Ñÿi Mÿ  ° Ñÿi M‹  ° Ñÿi M‡  ° Ñÿi M‰  ° Ñÿi M¥  ° Ñÿi M∏  ° Ñÿi Mº  ° Ñÿi M¿  ° Ñÿi Mƒ  ° Ñÿi M»  ° Ñÿi MÃ  ° Ñÿi M–  ° Ñÿi M—  L ”Mj MÕ  L ”Mj M…  L ”Mj M≈  L ”Mj M¡  L ”Mj MΩ  L ”Mj Mπ  L ”Mj Mµ  L ”Mj MÂ  L ”Mj M·  L ”Mj M›  L ”Mj MŸ  L ”Mj M’  L ”Mj M∞  L ”Mj M¥  L ”Mj M∏  L ”Mj Mº  L ”Mj M¿  L ”Mj Mƒ  L ”Mj M»  L ”Mj MÃ  L ”Mj M–  L ”Mj M—  é ˝¬j MÕ  é ˝¬j M…  é ˝¬j M≈  é ˝¬j M¡  é ˝¬j MΩ  é ˝¬j Mπ  é ˝¬j Mµ  é ˝¬j M±  é ˝¬j M‘  é ˝¬j Mÿ  é ˝¬j M‹  é ˝¬j M‡  é ˝¬j MË  é ˝¬j MÏ  é ˝¬j M  é ˝¬j MÙ  é ˝¬j M¯  é ˝¬j M¸  é ˝¬j M˝  ê∞ ŒÓj M˘  ê∞ ŒÓj Mı  ê∞ ŒÓj MÒ  ê∞ ŒÓj MÌ  ê∞ ŒÓj MÈ  ê∞ ŒÓj M·  ê∞ ŒÓj M›  ê∞ ŒÓj MŸ  ê∞ ŒÓj M’  ê∞ ŒÓj M∞  ê∞ ŒÓj M¥  ê∞ ŒÓj M∏  ê∞ ŒÓj Mº  ê∞ ŒÓj M¿  ê∞ ŒÓj Mƒ  ê∞ ŒÓj M»  ê∞ ŒÓj MÃ  ê∞ ŒÓj M–  ê∞ ŒÓj M—  ™  ük MÕ  ™  ük M…  ™  ük M≈  ™  ük M¡  ™  ük MΩ  ™  ük Mπ  ™  ük Mµ  ™  ük M±  ™  ük M   ™  ük M  ™  ük M  ™  ük M  ™  ük M  L¸ ak M	  L¸ ak M  L¸ ak M  L¸ ak M≠  L¸ ak MΩ  L¸ ak M…  L¸ ak M’  L¸ ak M©  L¸ ak MÕ  L¸ ak MΩ  L¸ ak M…  L¸ ak M’  L¸ ak M©  L¸ ak MÕ  L¸ ak MΩ  L¸ ak M…  L¸ ak M’  L¸ ak M©  L¸ ak MÕ  L¸ ak M¨  L¸ ak M‘  L¸ ak Mÿ  L¸ ak M∞  L¸ ak M¥  L¸ ak M∏  L¸ ak Mº  L¸ ak M¿  L¸ ak M  L¸ ak M  L¸ ak M  L¸ ak M  V% Gík M  V% Gík M  V% Gík M¡  V% Gík MΩ  V% Gík Mπ  V% Gík Mµ  V% Gík M±  V% Gík MŸ  V% Gík M’  V% Gík M≠  V% Gík MÃ  V% Gík M–  V% Gík M‘  V% Gík M»  V% Gík Mº  V% Gík M†  V% Gík M§  V% Gík Mº  V% Gík MÃ  V% Gík M®  V% Gík M‘  V% Gík M»  V% Gík Mº  V% Gík MÃ  V% Gík M–  V% Gík M‘  V% Gík M»  V% Gík Mº  V% Gík MÃ  V% Gík M®  V% Gík M‘  V% Gík M»  V% Gík Mº  V% Gík M¨  V% Gík M‘  V% Gík Mÿ  V% Gík M∞  V% Gík M¥  V% Gík M∏  V% Gík Mº  V% Gík M¿  V% Gík Mƒ  V% Gík M  V% Gík M   V% Gík M$  V% Gík M%   _ 3ÿk M!   _ 3ÿk M   _ 3ÿk M»   _ 3ÿk MÃ   _ 3ÿk M–   _ 3ÿk M—  Œñ +ql MÕ  Œñ +ql M…  Œñ +ql M≈  Œñ +ql M¡  Œñ +ql MΩ  Œñ +ql Mπ  Œñ +ql Mµ  Œñ +ql M±  Œñ +ql MŸ  Œñ +ql M’  Œñ +ql M≠  Œñ +ql MΩ  Œñ +ql M…  Œñ +ql M’  Œñ +ql M©  Œñ +ql MÕ  Œñ +ql MΩ  Œñ +ql M…  Œñ +ql M’  Œñ +ql M—  Œñ +ql MÕ  Œñ +ql M¨  Œñ +ql M‘  Œñ +ql Mÿ  Œñ +ql M∞  Œñ +ql M¥  Œñ +ql M∏  Œñ +ql Mº  Œñ +ql M¿  Œñ +ql Mƒ  Œñ +ql M»  Œñ +ql MÃ  Œñ +ql M–  Œñ +ql M—  ¢À øl MÕ  ¢À øl M…  ¢À øl M≈  ¢À øl M¡  ¢À øl MΩ  ¢À øl Mπ  ¢À øl Mµ  ¢À øl M±  ¢À øl MŸ  ¢À øl M’  ¢À øl M≠  ¢À øl MΩ  ¢À øl M…  ¢À øl M’  ¢À øl M©  ¢À øl MÕ  ¢À øl M¨  ¢À øl M‘  ¢À øl Mÿ  ¢À øl M∞  ¢À øl M¥  ¢À øl M∏  ¢À øl Mº  ¢À øl M¿  ¢À øl Mƒ  ¢À øl M»  ¢À øl MÃ  ¢À øl M–  ¢À øl M—  ûÏ •Îl MÕ  ûÏ •Îl M…  ûÏ •Îl M≈  ûÏ •Îl M¡  ûÏ •Îl MΩ  ûÏ •Îl Mπ  ûÏ •Îl Mµ  ûÏ •Îl M±  ûÏ •Îl MŸ  ûÏ •Îl M’  ûÏ •Îl M≠  ûÏ •Îl MΩ  ûÏ •Îl M•  ûÏ •Îl M(  ûÏ •Îl Mº  ûÏ •Îl MÃ  ûÏ •Îl M®  ûÏ •Îl M‘  ûÏ •Îl M»  ûÏ •Îl Mº  ûÏ •Îl M¨  ûÏ •Îl M‘  ûÏ •Îl Mÿ  ûÏ •Îl MŸ  È Ém M’  È Ém M≠  È Ém MΩ  È Ém M…  È Ém M’  È Ém M©  È Ém MÕ  È Ém MΩ  È Ém M)  È Ém M°  È Ém MΩ  È Ém M…  È Ém M’  È Ém M—  È Ém M®  È Ém M‘  È Ém M»  È Ém Mº  È Ém M¨  È Ém M‘  È Ém Mÿ  È Ém M‹  È Ém M‡  È Ém MË  È Ém MÏ  È Ém M  È Ém MÙ  È Ém M¯  È Ém M¸  È Ém M˝  ' ñ4m M˘  ' ñ4m Mı  ' ñ4m MÒ  ' ñ4m M,  ' ñ4m M0  ' ñ4m M4  ' ñ4m M5  ÏE âΩm M1  ÏE âΩm M-  ÏE âΩm MÌ  ÏE âΩm MÈ  ÏE âΩm M·  ÏE âΩm M›  ÏE âΩm M8  ÏE âΩm M<  ÏE âΩm M@  ÏE âΩm MD  ÏE âΩm ME  ∑v 
+˙m MA  ∑v 
+˙m M=  ∑v 
+˙m M9  ∑v 
+˙m MŸ  ∑v 
+˙m M’  ∑v 
+˙m M≠  ∑v 
+˙m MΩ  ∑v 
+˙m M…  ∑v 
+˙m M’  ∑v 
+˙m M©  ∑v 
+˙m MÕ  ∑v 
+˙m MΩ  ∑v 
+˙m M•  ∑v 
+˙m M°  ∑v 
+˙m MΩ  ∑v 
+˙m M•  ∑v 
+˙m M(  ∑v 
+˙m Mº  ∑v 
+˙m M†  ∑v 
+˙m M§  ∑v 
+˙m Mº  ∑v 
+˙m MÃ  ∑v 
+˙m M®  ∑v 
+˙m M‘  ∑v 
+˙m M»  ∑v 
+˙m Mº  ∑v 
+˙m MÃ  ∑v 
+˙m M®  ∑v 
+˙m M‘  ∑v 
+˙m M»  ∑v 
+˙m Mº  ∑v 
+˙m MÃ  ∑v 
+˙m M®  ∑v 
+˙m M‘  ∑v 
+˙m M»  ∑v 
+˙m Mº  ∑v 
+˙m M¨  ∑v 
+˙m M∞  ∑v 
+˙m M¥  ∑v 
+˙m M∏  ∑v 
+˙m Mº  ∑v 
+˙m M¿  ∑v 
+˙m Mƒ  ∑v 
+˙m M»  ∑v 
+˙m MÃ  ∑v 
+˙m M–  ∑v 
+˙m M—  úô $n MÕ  úô $n M…  úô $n M≈  úô $n M¡  úô $n MΩ  úô $n Mπ  úô $n Mµ  úô $n M±  úô $n M≠  úô $n MΩ  úô $n M…  úô $n M’  úô $n M©  úô $n MÕ  úô $n MΩ  úô $n M…  úô $n M’  úô $n M©  úô $n MÕ  úô $n MΩ  úô $n M…  úô $n M’  úô $n M©  úô $n MÕ  úô $n MΩ  úô $n M•  úô $n M(  úô $n Mº  úô $n MÃ  úô $n M®  úô $n M‘  úô $n M»  úô $n Mº  úô $n MÃ  úô $n M®  úô $n M‘  úô $n M»  úô $n Mº  úô $n MÃ  úô $n M®  úô $n M‘  úô $n M»  úô $n Mº  úô $n M¨  úô $n M∞  úô $n M¥  úô $n M∏  úô $n Mº  úô $n M¿  úô $n Mƒ  úô $n M  úô $n M   úô $n M$  úô $n M%  êµ }Gn M!  êµ }Gn M  êµ }Gn M≈  êµ }Gn M¡  êµ }Gn MΩ  êµ }Gn Mπ  êµ }Gn Mµ  êµ }Gn M±  êµ }Gn M≠  êµ }Gn MΩ  êµ }Gn M…  êµ }Gn M’  êµ }Gn M©  êµ }Gn MÕ  êµ }Gn MΩ  êµ }Gn M…  êµ }Gn M’  êµ }Gn M©  êµ }Gn MÕ  êµ }Gn MΩ  êµ }Gn M…  êµ }Gn M’  êµ }Gn M©  êµ }Gn MÕ  êµ }Gn MΩ  êµ }Gn M)  êµ }Gn M°  êµ }Gn MΩ  êµ }Gn M)  êµ }Gn M°  êµ }Gn MΩ  êµ }Gn Mù  êµ }Gn M‹  êµ }Gn M‡  êµ }Gn M‰  êµ }Gn MË  êµ }Gn MÏ  êµ }Gn M  êµ }Gn MH  êµ }Gn ML  êµ }Gn MP  êµ }Gn MQ  qÿ Ùsn MM  qÿ Ùsn MI  qÿ Ùsn MÒ  qÿ Ùsn MÌ  qÿ Ùsn MÈ  qÿ Ùsn MÂ  qÿ Ùsn M¯  qÿ Ùsn M˘  GÛ ¸ïn M¸  GÛ ¸ïn M   GÛ ¸ïn M  GÛ ¸ïn MT  GÛ ¸ïn MX  GÛ ¸ïn M\  GÛ ¸ïn M`  GÛ ¸ïn Md  GÛ ¸ïn Me  ÿ ]¬n Ma  ÿ ]¬n M]  ÿ ]¬n MY  ÿ ]¬n MU  ÿ ]¬n M  ÿ ]¬n MX  ÿ ]¬n M\  ÿ ]¬n M`  ÿ ]¬n Md  ÿ ]¬n Me  \, w„n Ma  \, w„n M]  \, w„n MY  \, w„n M	  \, w„n M  \, w„n M  \, w„n M˝  \, w„n M  \, w„n M   \, w„n M$  \, w„n M(  \, w„n M)  ÎK P
+o M%  ÎK P
+o M!  ÎK P
+o M  ÎK P
+o M·  ÎK P
+o M›  ÎK P
+o Mº  ÎK P
+o M†  ÎK P
+o M§  ÎK P
+o Mº  ÎK P
+o M†  ÎK P
+o M§  ÎK P
+o Mº  ÎK P
+o MÃ  ÎK P
+o M®  ÎK P
+o M‘  ÎK P
+o M»  ÎK P
+o Mº  ÎK P
+o MÃ  ÎK P
+o M®  ÎK P
+o M‘  ÎK P
+o M»  ÎK P
+o Mº  ÎK P
+o MÃ  ÎK P
+o M®  ÎK P
+o M‘  ÎK P
+o M»  ÎK P
+o Mº  ÎK P
+o M¨  ÎK P
+o Mh  ÎK P
+o Mi  âo Ò4o M≠  âo Ò4o MΩ  âo Ò4o M…  âo Ò4o M’  âo Ò4o M©  âo Ò4o MÕ  âo Ò4o MΩ  âo Ò4o M…  âo Ò4o M’  âo Ò4o M©  âo Ò4o MÕ  âo Ò4o MΩ  âo Ò4o M…  âo Ò4o M’  âo Ò4o M©  âo Ò4o MÕ  âo Ò4o MΩ  âo Ò4o M•  âo Ò4o M(  âo Ò4o Mº  âo Ò4o MÃ  âo Ò4o M®  âo Ò4o M‘  âo Ò4o M»  âo Ò4o Mº  âo Ò4o MÃ  âo Ò4o M®  âo Ò4o M‘  âo Ò4o M»  âo Ò4o Mº  âo Ò4o MÃ  âo Ò4o M®  âo Ò4o M‘  âo Ò4o M»  âo Ò4o Mº  âo Ò4o M¨  âo Ò4o M∞  âo Ò4o M¥  âo Ò4o M∏  âo Ò4o Mº  âo Ò4o M¿  âo Ò4o Mƒ  âo Ò4o M»  âo Ò4o MÃ  âo Ò4o M–  âo Ò4o M—  å UXo MÕ  å UXo M…  å UXo M≈  å UXo M¡  å UXo MΩ  å UXo Mπ  å UXo Mµ  å UXo M±  å UXo M≠  å UXo MΩ  å UXo M…  å UXo M’  å UXo M©  å UXo MÕ  å UXo MΩ  å UXo M…  å UXo M’  å UXo M©  å UXo MÕ  å UXo MΩ  å UXo M…  å UXo M’  å UXo M©  å UXo MÕ  å UXo MΩ  å UXo M)  å UXo M°  å UXo MΩ  å UXo M•  å UXo M(  å UXo Mº  å UXo M†  å UXo M§  å UXo Mº  å UXo MÃ  å UXo M®  å UXo M‘  å UXo M»  å UXo Mº  å UXo MÃ  å UXo M®  å UXo M‘  å UXo M»  å UXo Mº  å UXo MÃ  å UXo M®  å UXo M‘  å UXo M»  å UXo Mº  å UXo M¨  å UXo M∞  å UXo M¥  å UXo M∏  å UXo Mº  å UXo M¿  å UXo Mƒ  å UXo M≈  õ± ño M¡  õ± ño MΩ  õ± ño Mπ  õ± ño Mµ  õ± ño M±  õ± ño M≠  õ± ño MΩ  õ± ño M…  õ± ño M’  õ± ño M©  õ± ño MÕ  õ± ño MΩ  õ± ño M…  õ± ño M’  õ± ño M©  õ± ño MÕ  õ± ño MΩ  õ± ño M…  õ± ño M’  õ± ño M©  õ± ño MÕ  õ± ño MΩ  õ± ño M•  õ± ño M(  õ± ño Mº  õ± ño MÃ  õ± ño M–  õ± ño M‘  õ± ño M»  õ± ño Mº  õ± ño M†  õ± ño M§  õ± ño Mº  õ± ño MÃ  õ± ño M®  õ± ño M‘  õ± ño M»  õ± ño Mº  õ± ño M¨  õ± ño M‘  õ± ño Mÿ  õ± ño M∞  õ± ño M¥  õ± ño M∏  õ± ño Mº  õ± ño M¿  õ± ño Mƒ  õ± ño M  õ± ño M   õ± ño M$  õ± ño M%  M» yÕo M!  M» yÕo M  M» yÕo M≈  M» yÕo M¡  M» yÕo MΩ  M» yÕo Mπ  M» yÕo Mµ  M» yÕo M±  M» yÕo MŸ  M» yÕo M’  M» yÕo M≠  M» yÕo MΩ  M» yÕo M…  M» yÕo M’  M» yÕo M©  M» yÕo MÕ  M» yÕo MΩ  M» yÕo M•  M» yÕo M°  M» yÕo MΩ  M» yÕo M…  M» yÕo M’  M» yÕo M—  M» yÕo MÕ  M» yÕo MΩ  M» yÕo M)  M» yÕo M°  M» yÕo MΩ  M» yÕo M)  M» yÕo M°  M» yÕo MΩ  M» yÕo MŸ  M» yÕo MΩ  M» yÕo M…  M» yÕo M≈  M» yÕo MΩ  M» yÕo M…  M» yÕo M’  M» yÕo M—  M» yÕo MÕ  M» yÕo MΩ  M» yÕo M…  M» yÕo M≈  M» yÕo M¡  M» yÕo MΩ  M» yÕo Mπ  M» yÕo Mµ  M» yÕo M,  M» yÕo M0  M» yÕo M4  M» yÕo M8  M» yÕo M<  M» yÕo M@  M» yÕo M0  M» yÕo M4  M» yÕo Ml  M» yÕo Mp  M» yÕo Mt  M» yÕo M0  M» yÕo M4  M» yÕo M<  M» yÕo M@  M» yÕo M0  M» yÕo M4  M» yÕo Mx  M» yÕo M0  M» yÕo M4  M» yÕo M|  M» yÕo M0  M» yÕo M4  M» yÕo M|  M» yÕo M0  M» yÕo M4  M» yÕo Ml  M» yÕo MÄ  M» yÕo MÅ  :Ë ïp Mp  :Ë ïp Mt  :Ë ïp M0  :Ë ïp M4  :Ë ïp M|  :Ë ïp M0  :Ë ïp M4  :Ë ïp Ml  :Ë ïp MÄ  :Ë ïp Mt  :Ë ïp M0  :Ë ïp M4  :Ë ïp Ml  :Ë ïp Mp  :Ë ïp Mt  :Ë ïp M0  :Ë ïp M4  :Ë ïp Ml  :Ë ïp MÄ  :Ë ïp Mt  :Ë ïp M4  :Ë ïp MÑ  :Ë ïp Mà  :Ë ïp Må  :Ë ïp Mê  :Ë ïp Më  ≤ Évp Mç  ≤ Évp Mâ  ≤ Évp MÖ  ≤ Évp M5  ≤ Évp Mu  ≤ Évp MÅ  ≤ Évp Mm  ≤ Évp M5  ≤ Évp M1  ≤ Évp Mu  ≤ Évp Mq  ≤ Évp Mm  ≤ Évp M5  ≤ Évp M1  ≤ Évp Mu  ≤ Évp MÅ  ≤ Évp Mm  ≤ Évp M5  ≤ Évp M1  ≤ Évp M}  ≤ Évp M5  ≤ Évp M1  ≤ Évp Mu  ≤ Évp Mq  ≤ Évp Mm  ≤ Évp M5  ≤ Évp M1  ≤ Évp M}  ≤ Évp M5  ≤ Évp M1  ≤ Évp M}  ≤ Évp M5  ≤ Évp M1  ≤ Évp My  ≤ Évp M5  ≤ Évp M1  ≤ Évp MA  ≤ Évp M=  ≤ Évp M5  ≤ Évp M1  ≤ Évp Mu  ≤ Évp Mq  ≤ Évp Mm  ≤ Évp M5  ≤ Évp M1  ≤ Évp MA  ≤ Évp M=  ≤ Évp M9  ≤ Évp M5  ≤ Évp M1  ≤ Évp M-  ≤ Évp Mî  ≤ Évp Mò  ≤ Évp Mú  ≤ Évp M†  ≤ Évp M°  >) ∑p Mù  >) ∑p Mô  >) ∑p Mï  >) ∑p MH  >) ∑p ML  >) ∑p MP  >) ∑p MT  >) ∑p MX  >) ∑p M\  >) ∑p M§  >) ∑p M®  >) ∑p M¨  >) ∑p M∞  >) ∑p M¥  >) ∑p M\  >) ∑p M¨  >) ∑p M∞  >) ∑p M¥  >) ∑p M\  >) ∑p M¨  >) ∑p M∞  >) ∑p M¥  >) ∑p M\  >) ∑p M®  >) ∑p M∏  >) ∑p M¨  >) ∑p M∞  >) ∑p M¥  >) ∑p M\  >) ∑p M¨  >) ∑p M∞  >) ∑p M¥  >) ∑p M\  >) ∑p M¨  >) ∑p M∞  >) ∑p M¥  >) ∑p M\  >) ∑p M®  >) ∑p Mº  >) ∑p M¿  >) ∑p Mƒ  >) ∑p M»  >) ∑p MÃ  >) ∑p MÕ  √B p M…  √B p M≈  √B p M¡  √B p MΩ  √B p M©  √B p M¨  √B p M∞  √B p M¥  √B p M\  √B p M®  √B p M¨  √B p M∞  √B p M¥  √B p M\  √B p M¨  √B p M∞  √B p M¥  √B p M\  √B p M®  √B p M–  √B p M‘  √B p Mÿ  √B p M‹  √B p M‡  √B p M‰  √B p MÂ  ^R •+q M·  ^R •+q M›  ^R •+q MŸ  ^R •+q M’  ^R •+q M—  ^R •+q M©  ^R •+q M]  ^R •+q Mµ  ^R •+q M±  ^R •+q M≠  ^R •+q M]  ^R •+q Mµ  ^R •+q M±  ^R •+q M≠  ^R •+q M©  ^R •+q M]  ^R •+q Mµ  ^R •+q M±  ^R •+q M≠  ^R •+q M]  ^R •+q Mµ  ^R •+q M±  ^R •+q M≠  ^R •+q M]  ^R •+q Mµ  ^R •+q M±  ^R •+q M≠  ^R •+q M]  ^R •+q Mµ  ^R •+q M±  ^R •+q M≠  ^R •+q Mπ  ^R •+q M©  ^R •+q M]  ^R •+q Mµ  ^R •+q M±  ^R •+q M≠  ^R •+q M]  ^R •+q Mµ  ^R •+q M±  ^R •+q M≠  ^R •+q M]  ^R •+q Mµ  ^R •+q M±  ^R •+q M≠  ^R •+q M©  ^R •+q M•  ^R •+q M]  ^R •+q MY  ^R •+q MU  ^R •+q MË  ^R •+q MÈ  /f ıáq MQ  /f ıáq MM  /f ıáq MI  /f ıáq M±  /f ıáq M≠  /f ıáq M©  /f ıáq MÏ  /f ıáq M  /f ıáq MÙ  /f ıáq M¯  /f ıáq M¸  /f ıáq M   /f ıáq M  /f ıáq M  /f ıáq M  /f ıáq M  /f ıáq M  /f ıáq M  /f ıáq M  /f ıáq M   /f ıáq M$  /f ıáq M%  ôÄ Ω«q M!  ôÄ Ω«q M  ôÄ Ω«q M  ôÄ Ω«q M  ôÄ Ω«q M  ôÄ Ω«q M  ôÄ Ω«q M	  ôÄ Ω«q M  ôÄ Ω«q M  ôÄ Ω«q M˝  ôÄ Ω«q M˘  ôÄ Ω«q Mı  ôÄ Ω«q MÒ  ôÄ Ω«q MÌ  ôÄ Ω«q M®  ôÄ Ω«q M¨  ôÄ Ω«q M∞  ôÄ Ω«q MH  ôÄ Ω«q ML  ôÄ Ω«q MP  ôÄ Ω«q MË  ôÄ Ω«q MÈ  §Ñ %Fr MQ  §Ñ %Fr MM  §Ñ %Fr MI  §Ñ %Fr M±  §Ñ %Fr M≠  §Ñ %Fr M©  §Ñ %Fr M•  §Ñ %Fr M°  §Ñ %Fr Mù  §Ñ %Fr Mô  §Ñ %Fr Mu  §Ñ %Fr Mq  §Ñ %Fr M   §Ñ %Fr M   §Ñ %Fr M   R∑ Öv 3Ω   ‰	  ¸Üv 3π   ‰	  ¸Üv 3µ   ‰	  ¸Üv 3±   ‰	  ¸Üv 3(  ‰	  ¸Üv 3,  ‰	  ¸Üv 30  ‰	  ¸Üv 34  ‰	  ¸Üv 38  ‰	  ¸Üv 3<  ‰	  ¸Üv :9   î	  ‚áv :u   î	  ‚áv :q   î	  ‚áv :}   î	  ‚áv :y   î	  ‚áv :â   î	  ‚áv :]   î	  ‚áv :@  î	  ‚áv :D  î	  ‚áv :H  î	  ‚áv :L  î	  ‚áv :P  î	  ‚áv :T  î	  ‚áv :»   î	  ‚áv :Ã   î	  ‚áv :–   î	  ‚áv :‘   î	  ‚áv :ÿ   î	  ‚áv :‹   î	  ‚áv M   [À 9Æv Mp  [À 9Æv Mt  [À 9Æv MX  [À 9Æv M\  [À 9Æv M`  [À 9Æv Md  [À 9Æv Mh  [À 9Æv Ml  [À 9Æv Mp  [À 9Æv Mt  [À 9Æv Mx  [À 9Æv M|  [À 9Æv MÄ  [À 9Æv MÑ  [À 9Æv 3=    Ω∞v 39    Ω∞v 35    Ω∞v 31    Ω∞v 3-    Ω∞v 3)    Ω∞v 3∞     Ω∞v 3¥     Ω∞v 3∏     Ω∞v 3º     Ω∞v :›   ª
+  ±v :Ÿ   ª
+  ±v :’   ª
+  ±v :—   ª
+  ±v :Õ   ª
+  ±v :…   ª
+  ±v MÖ  ¶Ë Sÿv MÅ  ¶Ë Sÿv M}  ¶Ë Sÿv My  ¶Ë Sÿv Mu  ¶Ë Sÿv Mq  ¶Ë Sÿv Mm  ¶Ë Sÿv Mi  ¶Ë Sÿv Me  ¶Ë Sÿv Ma  ¶Ë Sÿv M]  ¶Ë Sÿv Mà  ¶Ë Sÿv Må  ¶Ë Sÿv Mê  ¶Ë Sÿv Mî  ¶Ë Sÿv Mò  J ¯˙v Mú  J ¯˙v M†  J ¯˙v M§  J ¯˙v M®  J ¯˙v M¨  J ¯˙v M∞  J ¯˙v M¥  J ¯˙v Mµ  ' ∏Mw M±  ' ∏Mw M≠  ' ∏Mw M©  ' ∏Mw M•  ' ∏Mw M∏  ' ∏Mw Mº  ' ∏Mw M¿  ' ∏Mw Mƒ  ' ∏Mw M»  ' ∏Mw MÃ  ' ∏Mw M–  ' ∏Mw M‘  ' ∏Mw Mÿ  ' ∏Mw M‹  ' ∏Mw M‡  ' ∏Mw M‰  ' ∏Mw MË  ' ∏Mw MÏ  ' ∏Mw M  ' ∏Mw MÙ  ' ∏Mw M¯  ' ∏Mw M¸  ' ∏Mw M   ' ∏Mw M  ' ∏Mw M  ' ∏Mw M  ' ∏Mw M  ' ∏Mw :U  Ø  -ów :Q  Ø  -ów :M  Ø  -ów :I  Ø  -ów :E  Ø  -ów :A  Ø  -ów :\   Ø  -ów :à   Ø  -ów :x   Ø  -ów :|   Ø  -ów :p   Ø  -ów :t   Ø  -ów :8   Ø  -ów M  ¿Ä «w M  Òº àx M  »› 	Yx M  »› 	Yx M	  »› 	Yx M  »› 	Yx M  »› 	Yx M˝  »› 	Yx M˘  »› 	Yx Mı  »› 	Yx MÒ  »› 	Yx MÌ  »› 	Yx MÈ  »› 	Yx MÂ  »› 	Yx M·  »› 	Yx M›  »› 	Yx MŸ  »› 	Yx M’  »› 	Yx M—  »› 	Yx MÕ  »› 	Yx M…  »› 	Yx M≈  »› 	Yx Mº  »› 	Yx M¿  »› 	Yx M  »› 	Yx M  »› 	Yx M  »› 	Yx M  »› 	Yx M  U	 2ny M  U	 2ny M	  U	 2ny M  U	 2ny Mƒ  U	 2ny M»  U	 2ny MÃ  U	 2ny M–  U	 2ny M‘  U	 2ny Mÿ  U	 2ny M‹  U	 2ny M   U	 2ny M$  U	 2ny M(  U	 2ny M,  U	 2ny M-  H	 LΩy M)  H	 LΩy M%  H	 LΩy M!  H	 LΩy M›  H	 LΩy MŸ  H	 LΩy M’  H	 LΩy M—  H	 LΩy MÕ  H	 LΩy M…  H	 LΩy M≈  H	 LΩy M¡  H	 LΩy MΩ  H	 LΩy Mƒ  H	 LΩy M»  H	 LΩy MÃ  H	 LΩy M–  H	 LΩy M‘  H	 LΩy Mÿ  H	 LΩy M‹  H	 LΩy M‡  H	 LΩy M‰  H	 LΩy MË  H	 LΩy MÏ  H	 LΩy M  H	 LΩy M0  H	 LΩy M1  À`	 L·y MÒ  À`	 L·y MÌ  À`	 L·y MÈ  À`	 L·y MÂ  À`	 L·y M·  À`	 L·y M›  À`	 L·y MŸ  À`	 L·y M’  À`	 L·y M—  À`	 L·y MÕ  À`	 L·y M…  À`	 L·y M≈  À`	 L·y Mº  À`	 L·y M¿  À`	 L·y Mƒ  À`	 L·y M»  À`	 L·y MÃ  À`	 L·y M–  À`	 L·y M‘  À`	 L·y Mÿ  À`	 L·y M‹  À`	 L·y M4  À`	 L·y M8  À`	 L·y M<  À`	 L·y M  À`	 L·y M@  À`	 L·y Mƒ  À`	 L·y M»  À`	 L·y MÃ  À`	 L·y MÕ  l	 íz M…  l	 íz M≈  l	 íz MA  l	 íz MÒ  l	 íz M=  l	 íz M9  l	 íz M5  l	 íz M›  l	 íz MŸ  l	 íz M’  l	 íz M—  l	 íz MÕ  l	 íz M…  l	 íz M≈  l	 íz M¡  l	 íz MΩ  l	 íz Mƒ  l	 íz M»  l	 íz MÃ  l	 íz M–  l	 íz M‘  l	 íz Mÿ  l	 íz M‹  l	 íz M‡  l	 íz M‰  l	 íz MË  l	 íz MÏ  l	 íz M  l	 íz M@  l	 íz Mƒ  l	 íz M»  l	 íz MÃ  l	 íz MÕ  ﬂæ	 åG{ M…  ﬂæ	 åG{ M≈  ﬂæ	 åG{ MA  ﬂæ	 åG{ MÒ  ﬂæ	 åG{ MÌ  ﬂæ	 åG{ MÈ  ﬂæ	 åG{ MÂ  ﬂæ	 åG{ M·  ﬂæ	 åG{ M›  ﬂæ	 åG{ MŸ  ﬂæ	 åG{ M’  ﬂæ	 åG{ M—  ﬂæ	 åG{ MÕ  ﬂæ	 åG{ M…  ﬂæ	 åG{ M≈  ﬂæ	 åG{ M¡  ﬂæ	 åG{ MΩ  ﬂæ	 åG{ Mπ  ﬂæ	 åG{ M°  ﬂæ	 åG{ Mù  ﬂæ	 åG{ Mô  ﬂæ	 åG{ MD  ﬂæ	 åG{ MH  ﬂæ	 åG{ ML  ﬂæ	 åG{ MP  ﬂæ	 åG{ MQ  u
+ e∂{ MM  u
+ e∂{ MI  u
+ e∂{ ME  u
+ e∂{ MT  E
+ ù	| M(  E
+ ù	| M,  E
+ ù	| M0  E
+ ù	| M4  E
+ ù	| U%     T| UX    T| U\    T| U]  Y  «z| UY  Y  «z| U$   Y  «z| V9     !{| V5     !{| V1     !{| V-     !{| V`    !{| Vd    !{| Vh    !{| W%   <  ö{| WA   <  ö{| Wl  <  ö{| Wp  <  ö{| Wt  <  ö{| Wx  <  ö{| W|  <  ö{| M5  ≠ã
+ Åü| M1  ≠ã
+ Åü| M-  ≠ã
+ Åü| M)  ≠ã
+ Åü| MÄ  ≠ã
+ Åü| MÅ  å≠
+ ¿«| MU  å≠
+ ¿«| MÑ  å≠
+ ¿«| Mà  ßø
+ Ú| Må  ßø
+ Ú| Mê  P—
+ ≈} Mî  P—
+ ≈} Mò  P—
+ ≈} Mú  P—
+ ≈} M†  P—
+ ≈} M§  P—
+ ≈} M®  P—
+ ≈} M¨  P—
+ ≈} M∞  P—
+ ≈} M¥  P—
+ ≈} M∏  P—
+ ≈} Mº  P—
+ ≈} M¿  P—
+ ≈} Mƒ  P—
+ ≈} M»  P—
+ ≈} MÃ  P—
+ ≈} M\  P—
+ ≈} Vi  ¯  b} Ve  ¯  b} Va  ¯  b} V–  ¯  b} M]  ¶·
+ å?} MÕ  ¶·
+ å?} M…  ¶·
+ å?} M≈  ¶·
+ å?} M¡  ¶·
+ å?} MΩ  ¶·
+ å?} Mπ  ¶·
+ å?} Mµ  ¶·
+ å?} M±  ¶·
+ å?} M≠  ¶·
+ å?} M©  ¶·
+ å?} M•  ¶·
+ å?} M°  ¶·
+ å?} Mù  ¶·
+ å?} Mô  ¶·
+ å?} Mï  ¶·
+ å?} Më  ¶·
+ å?} Mç  ¶·
+ å?} Mâ  ¶·
+ å?} MÖ  ¶·
+ å?} Mï  ¶·
+ å?} Më  ¶·
+ å?} M   ¶·
+ å?} M  ¶·
+ å?} M  ¶·
+ å?} M  ¶·
+ å?} M  ¶·
+ å?} M  ¶·
+ å?} M  ¶·
+ å?} M  ¶·
+ å?} M‘  ¶·
+ å?} Mÿ  ¶·
+ å?} M¯  ¶·
+ å?} M¸  ¶·
+ å?} M‹  ¶·
+ å?} M‡  ¶·
+ å?} M‰  ¶·
+ å?} MË  ¶·
+ å?} M  ¶·
+ å?} M  ¶·
+ å?} M   ¶·
+ å?} M!  ˝
+ HÑ} M  ˝
+ HÑ} M  ˝
+ HÑ} MÈ  ˝
+ HÑ} MÂ  ˝
+ HÑ} M·  ˝
+ HÑ} M›  ˝
+ HÑ} M˝  ˝
+ HÑ} M˘  ˝
+ HÑ} MŸ  ˝
+ HÑ} M’  ˝
+ HÑ} M  ˝
+ HÑ} M  ˝
+ HÑ} M  ˝
+ HÑ} M  ˝
+ HÑ} M  ˝
+ HÑ} M	  ˝
+ HÑ} M  ˝
+ HÑ} M  ˝
+ HÑ} Mç  ˝
+ HÑ} Mâ  ˝
+ HÑ} MY  ˝
+ HÑ} Mò  ˝
+ HÑ} Mú  ˝
+ HÑ} M†  ˝
+ HÑ} M§  ˝
+ HÑ} M®  ˝
+ HÑ} M¨  ˝
+ HÑ} M∞  ˝
+ HÑ} M¥  ˝
+ HÑ} M∏  ˝
+ HÑ} Mº  ˝
+ HÑ} M¿  ˝
+ HÑ} Mƒ  ˝
+ HÑ} M»  ˝
+ HÑ} Mº  ˝
+ HÑ} MÃ  ˝
+ HÑ} M–  ˝
+ HÑ} M‘  ˝
+ HÑ} M»  ˝
+ HÑ} Mº  ˝
+ HÑ} Mƒ  ˝
+ HÑ} M»  ˝
+ HÑ} Mº  ˝
+ HÑ} Mÿ  ˝
+ HÑ} Mú  ˝
+ HÑ} Mº  ˝
+ HÑ} M†  ˝
+ HÑ} M§  ˝
+ HÑ} Mº  ˝
+ HÑ} M†  ˝
+ HÑ} M§  ˝
+ HÑ} Mº  ˝
+ HÑ} MÃ  ˝
+ HÑ} M–  ˝
+ HÑ} M‘  ˝
+ HÑ} M»  ˝
+ HÑ} Mº  ˝
+ HÑ} MÏ  ˝
+ HÑ} M  ˝
+ HÑ} MÙ  ˝
+ HÑ} Mº  ˝
+ HÑ} MÏ  ˝
+ HÑ} M  ˝
+ HÑ} MÙ  ˝
+ HÑ} Mº  ˝
+ HÑ} M†  ˝
+ HÑ} M¯  ˝
+ HÑ} M¸  ˝
+ HÑ} M  ˝
+ HÑ} M   ˝
+ HÑ} M  ˝
+ HÑ} M  ˝
+ HÑ} M	  § ≥≥} M  § ≥≥} M  § ≥≥} M  § ≥≥} M˝  § ≥≥} M˘  § ≥≥} M°  § ≥≥} MΩ  § ≥≥} Mı  § ≥≥} MÒ  § ≥≥} MÌ  § ≥≥} MΩ  § ≥≥} Mı  § ≥≥} MÒ  § ≥≥} MÌ  § ≥≥} MΩ  § ≥≥} M…  § ≥≥} M’  § ≥≥} M—  § ≥≥} M®  § ≥≥} M‘  § ≥≥} M»  § ≥≥} Mº  § ≥≥} M¨  § ≥≥} M‘  § ≥≥} Mÿ  § ≥≥} M∞  § ≥≥} M¥  § ≥≥} M∏  § ≥≥} Mº  § ≥≥} M¿  § ≥≥} Mƒ  § ≥≥} M»  § ≥≥} MÃ  § ≥≥} M–  § ≥≥} V—  m"  R¥} V`  m"  R¥} V  m"  R¥} V  m"  R¥} M—  p5 Ôÿ} MÕ  p5 Ôÿ} M…  p5 Ôÿ} M≈  p5 Ôÿ} M¡  p5 Ôÿ} MΩ  p5 Ôÿ} Mπ  p5 Ôÿ} Mµ  p5 Ôÿ} M±  p5 Ôÿ} MŸ  p5 Ôÿ} M’  p5 Ôÿ} M≠  p5 Ôÿ} MΩ  p5 Ôÿ} M…  p5 Ôÿ} M’  p5 Ôÿ} M©  p5 Ôÿ} MÕ  p5 Ôÿ} MΩ  p5 Ôÿ} M•  p5 Ôÿ} M°  p5 Ôÿ} MΩ  p5 Ôÿ} M•  p5 Ôÿ} M°  p5 Ôÿ} MΩ  p5 Ôÿ} Mù  p5 Ôÿ} M‹  p5 Ôÿ} M‡  p5 Ôÿ} M‰  p5 Ôÿ} MË  p5 Ôÿ} MÏ  p5 Ôÿ} M  p5 Ôÿ} M  p5 Ôÿ} M  %R à(~ MH  %R à(~ 3Ω   Œ  o+~ 3π   Œ  o+~ 3µ   Œ  o+~ 3±   Œ  o+~ 3(  Œ  o+~ 3,  Œ  o+~ 3  Œ  o+~ 3  Œ  o+~ 3   Œ  o+~ 3$  Œ  o+~ 3(  Œ  o+~ MI  ºc ≥T~ MÒ  ºc ≥T~ MÌ  ºc ≥T~ MÈ  ºc ≥T~ MÂ  ºc ≥T~ M¯  ºc ≥T~ M,  ºc ≥T~ M0  ºc ≥T~ V  A.  FU~ V  A.  FU~ Va  A.  FU~ V,   A.  FU~ V0   A.  FU~ V4   A.  FU~ V8   A.  FU~ 3)  %  [W~ 3%  %  [W~ 3!  %  [W~ 3  %  [W~ 3  %  [W~ 30  %  [W~ 34  %  [W~ 38  %  [W~ 3<  %  [W~ 34  %  [W~ 3¨  %  [W~ 3∞  %  [W~ 3¥  %  [W~ 3∏  %  [W~ 3º  %  [W~ 3¿  %  [W~ 3ƒ  %  [W~ 3»  %  [W~ 3Ã  %  [W~ 3\  %  [W~ M1  È° Kú~ M-  È° Kú~ M˘  È° Kú~ M¸  È° Kú~ M   È° Kú~ M  È° Kú~ M  È° Kú~ MX  È° Kú~ M\  È° Kú~ M8  È° Kú~ M<  È° Kú~ M  È° Kú~ 3]  7  ' ~ 3Õ  7  ' ~ 3…  7  ' ~ 3≈  7  ' ~ 3¡  7  ' ~ 3Ω  7  ' ~ 3π  7  ' ~ 3µ  7  ' ~ 3±  7  ' ~ 3≠  7  ' ~ 35  7  ' ~ :9   Ó0  À~ :u   Ó0  À~ :q   Ó0  À~ :}   Ó0  À~ :y   Ó0  À~ :â   Ó0  À~ :]   Ó0  À~ :@  Ó0  À~ :D  Ó0  À~ :H  Ó0  À~ :L  Ó0  À~ :@  Ó0  À~ :D  Ó0  À~ :H  Ó0  À~ M  »∫ mÓ~ M=  »∫ mÓ~ M9  »∫ mÓ~ M]  »∫ mÓ~ MY  »∫ mÓ~ M	  »∫ mÓ~ M  »∫ mÓ~ M  »∫ mÓ~ M˝  »∫ mÓ~ ML  »∫ mÓ~ MP  »∫ mÓ~ MT  »∫ mÓ~ MX  »∫ mÓ~ 3=  ß   Ò~ 39  ß   Ò~ 35  ß   Ò~ 31  ß   Ò~ 3-  ß   Ò~ 3)  ß   Ò~ 3∞   ß   Ò~ 3¥   ß   Ò~ 3∏   ß   Ò~ 3º   ß   Ò~ MY  ¡· F MU  ¡· F MQ  ¡· F MM  ¡· F M·  ¡· F M›  ¡· F Mº  ¡· F M†  ¡· F M(  ¡· F Mº  ¡· F M†  ¡· F M§  ¡· F Mº  ¡· F MÃ  ¡· F M–  ¡· F M‘  ¡· F M»  ¡· F Mº  ¡· F MÏ  ¡· F M  ¡· F MÙ  ¡· F Mº  ¡· F MÏ  ¡· F M  ¡· F MÙ  ¡· F Mº  ¡· F M†  ¡· F M§  ¡· F Mº  ¡· F MÃ  ¡· F M–  ¡· F M‘  ¡· F M»  ¡· F Mº  ¡· F M¨  ¡· F M\  ¡· F M]    V_ M≠    V_ MΩ    V_ M…    V_ M’    V_ M—    V_ MÕ    V_ MΩ    V_ M•    V_ M°    V_ MΩ    V_ Mı    V_ MÒ    V_ MÌ    V_ MΩ    V_ Mı    V_ MÒ    V_ MÌ    V_ MΩ    V_ M…    V_ M’    V_ M—    V_ MÕ    V_ MΩ    V_ M•    V_ M°    V_ MΩ    V_ M)    V_ M°    V_ MΩ    V_ MŸ    V_ MΩ    V_ M…    V_ M≈    V_ MΩ    V_ M…    V_ M’    V_ M—    V_ MÕ    V_ MΩ    V_ M…    V_ M≈    V_ M¡    V_ MΩ    V_ Mπ    V_ Mµ    V_ M`    V_ Md    V_ Md    V_ Md    V_ Md    V_ Md    V_ Md    V_ Mh    V_ Ml    V_ Mp    V_ :I  ≤P  √â :E  ≤P  √â :A  ≤P  √â :t  ≤P  √â :x  ≤P  √â :|  ≤P  √â :Ä  ≤P  √â Mq  –Q …“ Mm  –Q …“ Mi  –Q …“ Me  –Q …“ Me  –Q …“ Me  –Q …“ Me  –Q …“ Me  –Q …“ Me  –Q …“ Ma  –Q …“ MH  –Q …“ ML  –Q …“ MP  –Q …“ MË  –Q …“ MÈ  ¸^ ƒÄ MQ  ¸^ ƒÄ MM  ¸^ ƒÄ MI  ¸^ ƒÄ M±  ¸^ ƒÄ M≠  ¸^ ƒÄ M©  ¸^ ƒÄ M•  ¸^ ƒÄ M°  ¸^ ƒÄ Mù  ¸^ ƒÄ Mô  ¸^ ƒÄ Mu  ¸^ ƒÄ MÑ  ¸^ ƒÄ Mà  ¸^ ƒÄ Må  ¸^ ƒÄ Mê  ¸^ ƒÄ Mî  ¸^ ƒÄ Mê  ¸^ ƒÄ Mî  ¸^ ƒÄ Mò  ¸^ ƒÄ Mú  ¸^ ƒÄ M†  ¸^ ƒÄ M∏  ¸^ ƒÄ Mò  ¸^ ƒÄ Mú  ¸^ ƒÄ Mù  6Ç Å Mô  6Ç Å Mº  6Ç Å M¿  6Ç Å Mº  6Ç Å M¿  6Ç Å Mƒ  6Ç Å M»  6Ç Å MÃ  6Ç Å M–  6Ç Å M‘  6Ç Å M†  6Ç Å M§  6Ç Å M•  û BÅ M°  û BÅ Mÿ  û BÅ M‹  û BÅ M   û BÅ M$  û BÅ M(  û BÅ M®  û BÅ M¨  û BÅ M∞  û BÅ M±  ©∑ >ÜÅ M≠  ©∑ >ÜÅ M©  ©∑ >ÜÅ M)  ©∑ >ÜÅ M%  ©∑ >ÜÅ M!  ©∑ >ÜÅ M›  ©∑ >ÜÅ MŸ  ©∑ >ÜÅ M’  ©∑ >ÜÅ M—  ©∑ >ÜÅ MÕ  ©∑ >ÜÅ M…  ©∑ >ÜÅ M≈  ©∑ >ÜÅ M¥  ©∑ >ÜÅ M∏  ©∑ >ÜÅ Mº  ©∑ >ÜÅ M¿  ©∑ >ÜÅ Mƒ  ©∑ >ÜÅ M»  ©∑ >ÜÅ MÃ  ©∑ >ÜÅ :Å  ÷W  8âÅ :–  ÷W  8âÅ :—  Jx  {÷Å :}  Jx  {÷Å :y  Jx  {÷Å :u  Jx  {÷Å :M  Jx  {÷Å :I  Jx  {÷Å :E  Jx  {÷Å :A  Jx  {÷Å :\   Jx  {÷Å :à   Jx  {÷Å :‘  Jx  {÷Å MÕ  ( ßÇ M…  ( ßÇ M≈  ( ßÇ M¡  ( ßÇ MΩ  ( ßÇ Mπ  ( ßÇ Mµ  ( ßÇ M¡  ( ßÇ MΩ  ( ßÇ M¡  ( ßÇ MΩ  ( ßÇ Mπ  ( ßÇ M°  ( ßÇ Mù  ( ßÇ Mô  ( ßÇ MT  ( ßÇ M(  ( ßÇ M,  ( ßÇ M0  ( ßÇ Mÿ  ( ßÇ M‹  ( ßÇ M‡  ( ßÇ M‰  ( ßÇ MË  ( ßÇ MÏ  ( ßÇ M  ( ßÇ MÙ  ( ßÇ M¯  ( ßÇ M¸  ( ßÇ M˝  / £EÇ M˘  / £EÇ Mı  / £EÇ MÒ  / £EÇ MÌ  / £EÇ MÈ  / £EÇ MÂ  / £EÇ M·  / £EÇ M›  / £EÇ MŸ  / £EÇ M1  / £EÇ M-  / £EÇ M)  / £EÇ M   / £EÇ M  ˛R µrÇ M(  ˛R µrÇ M,  ˛R µrÇ M0  ˛R µrÇ M4  ˛R µrÇ M5  )y {¿Ç M1  )y {¿Ç M-  )y {¿Ç M)  )y {¿Ç MU  )y {¿Ç MÑ  )y {¿Ç M  )y {¿Ç :’  ~  R√Ç :x   ~  R√Ç :|   ~  R√Ç :p   ~  R√Ç :t   ~  R√Ç :8   ~  R√Ç M  +ò bÊÇ M  +ò bÊÇ M  +ò bÊÇ M  Ü´ ”É M  Ü´ ”É M	  Ü´ ”É M  Ü´ ”É MÖ  Ü´ ”É Mï  Ü´ ”É Më  Ü´ ”É Mï  Ü´ ”É M   Ü´ ”É M  Ü´ ”É M  Ü´ ”É M  Ü´ ”É M  Ü´ ”É M  Ü´ ”É M  Ü´ ”É M  Ü´ ”É M  Ü´ ”É M  Ü´ ”É M  Ü´ ”É M  Ü´ ”É M  Ü´ ”É M  Ü´ ”É M   Ü´ ”É M  Ü´ ”É M  Ü´ ”É M  Ü´ ”É M  Ü´ ”É M  Ü´ ”É M  Ü´ ”É M   Ü´ ”É M$  Ü´ ”É M%  â∆ ¡3É M!  â∆ ¡3É M  â∆ ¡3É M  â∆ ¡3É M  â∆ ¡3É M  â∆ ¡3É M  â∆ ¡3É M	  â∆ ¡3É M!  â∆ ¡3É M  â∆ ¡3É M  â∆ ¡3É M  â∆ ¡3É M  â∆ ¡3É M  â∆ ¡3É M  â∆ ¡3É M  â∆ ¡3É M  â∆ ¡3É M  â∆ ¡3É M  â∆ ¡3É M  â∆ ¡3É M	  â∆ ¡3É M  â∆ ¡3É M  â∆ ¡3É Më  â∆ ¡3É Mç  â∆ ¡3É Mâ  â∆ ¡3É MÖ  â∆ ¡3É M8  â∆ ¡3É M$  â∆ ¡3É M(  â∆ ¡3É MH  â∆ ¡3É M,  â∆ ¡3É M®  â∆ ¡3É M¨  â∆ ¡3É M0  â∆ ¡3É M  â∆ ¡3É MÙ  â∆ ¡3É M¯  â∆ ¡3É M¸  â∆ ¡3É M4  â∆ ¡3É M8  â∆ ¡3É M9  ë‹ ÅXÉ M5  ë‹ ÅXÉ M˝  ë‹ ÅXÉ M˘  ë‹ ÅXÉ Mı  ë‹ ÅXÉ MÒ  ë‹ ÅXÉ M1  ë‹ ÅXÉ M≠  ë‹ ÅXÉ M©  ë‹ ÅXÉ M-  ë‹ ÅXÉ MI  ë‹ ÅXÉ M)  ë‹ ÅXÉ M%  ë‹ ÅXÉ M9  ë‹ ÅXÉ Mt  ë‹ ÅXÉ Mò  ë‹ ÅXÉ Mú  ë‹ ÅXÉ M†  ë‹ ÅXÉ M§  ë‹ ÅXÉ M®  ë‹ ÅXÉ M¨  ë‹ ÅXÉ M∞  ë‹ ÅXÉ M¥  ë‹ ÅXÉ M∏  ë‹ ÅXÉ Mº  ë‹ ÅXÉ M¿  ë‹ ÅXÉ Mƒ  ë‹ ÅXÉ M»  ë‹ ÅXÉ Mº  ë‹ ÅXÉ MÃ  ë‹ ÅXÉ M–  ë‹ ÅXÉ M‘  ë‹ ÅXÉ M»  ë‹ ÅXÉ Mº  ë‹ ÅXÉ Mƒ  ë‹ ÅXÉ M»  ë‹ ÅXÉ Mº  ë‹ ÅXÉ Mÿ  ë‹ ÅXÉ Mú  ë‹ ÅXÉ Mº  ë‹ ÅXÉ M†  ë‹ ÅXÉ M§  ë‹ ÅXÉ Mº  ë‹ ÅXÉ M†  ë‹ ÅXÉ M§  ë‹ ÅXÉ Mº  ë‹ ÅXÉ MÃ  ë‹ ÅXÉ M–  ë‹ ÅXÉ M‘  ë‹ ÅXÉ M»  ë‹ ÅXÉ Mº  ë‹ ÅXÉ MÏ  ë‹ ÅXÉ M  ë‹ ÅXÉ MÙ  ë‹ ÅXÉ Mº  ë‹ ÅXÉ MÏ  ë‹ ÅXÉ M  ë‹ ÅXÉ MÙ  ë‹ ÅXÉ Mº  ë‹ ÅXÉ M†  ë‹ ÅXÉ M¯  ë‹ ÅXÉ M¸  ë‹ ÅXÉ -   L  Ô[É -T   L  Ô[É -X   L  Ô[É -<  L  Ô[É -@  L  Ô[É -D  L  Ô[É -H  L  Ô[É M˝  ˙ û}É M˘  ˙ û}É M§  ˙ û}É Mº  ˙ û}É MÃ  ˙ û}É M–  ˙ û}É M‘  ˙ û}É M»  ˙ û}É Mº  ˙ û}É M¨  ˙ û}É M∞  ˙ û}É M¥  ˙ û}É M∏  ˙ û}É Mº  ˙ û}É M¿  ˙ û}É Mƒ  ˙ û}É M»  ˙ û}É MÃ  ˙ û}É M–  ˙ û}É -I  "	  v•ä -L  "	  v•ä -P  "	  v•ä -T  "	  v•ä M—  Ù·  Sã MÕ  Ù·  Sã M…  Ù·  Sã M≈  Ù·  Sã M¡  Ù·  Sã MΩ  Ù·  Sã Mπ  Ù·  Sã Mµ  Ù·  Sã M±  Ù·  Sã M≠  Ù·  Sã MΩ  Ù·  Sã M…  Ù·  Sã M’  Ù·  Sã M—  Ù·  Sã MÕ  Ù·  Sã MΩ  Ù·  Sã M•  Ù·  Sã M°  Ù·  Sã MΩ  Ù·  Sã Mı  Ù·  Sã MÒ  Ù·  Sã MÌ  Ù·  Sã MΩ  Ù·  Sã Mı  Ù·  Sã MÒ  Ù·  Sã MÌ  Ù·  Sã MΩ  Ù·  Sã M…  Ù·  Sã M’  Ù·  Sã M—  Ù·  Sã MÕ  Ù·  Sã MΩ  Ù·  Sã M•  Ù·  Sã M°  Ù·  Sã MΩ  Ù·  Sã M•  Ù·  Sã M°  Ù·  Sã MΩ  Ù·  Sã Mù  Ù·  Sã M‹  Ù·  Sã M‡  Ù·  Sã M‰  Ù·  Sã MË  Ù·  Sã MÏ  Ù·  Sã M  Ù·  Sã MX  Ù·  Sã 3Ω   Ô7  tUã 3π   Ô7  tUã 3µ   Ô7  tUã 3±   Ô7  tUã 3(  Ô7  tUã 3,  Ô7  tUã 30  Ô7  tUã 34  Ô7  tUã 38  Ô7  tUã 3<  Ô7  tUã 34  Ô7  tUã 3¨  Ô7  tUã 3∞  Ô7  tUã 3¥  Ô7  tUã 3∏  Ô7  tUã 3º  Ô7  tUã 3¿  Ô7  tUã 3ƒ  Ô7  tUã 3»  Ô7  tUã 3Ã  Ô7  tUã 3\  Ô7  tUã MY  , íëã MÒ  , íëã MÌ  , íëã MÈ  , íëã MÂ  , íëã M¸  , íëã M   , íëã M  , íëã M  , íëã MX  , íëã M\  , íëã M8  , íëã M<  , íëã M=  Ö5 ΩΩã M9  Ö5 ΩΩã M]  Ö5 ΩΩã MY  Ö5 ΩΩã M	  Ö5 ΩΩã M  Ö5 ΩΩã M  Ö5 ΩΩã M\  Ö5 ΩΩã M`  Ö5 ΩΩã 3]  à9  .¿ã 3Õ  à9  .¿ã 3…  à9  .¿ã 3≈  à9  .¿ã 3¡  à9  .¿ã 3Ω  à9  .¿ã 3π  à9  .¿ã 3µ  à9  .¿ã 3±  à9  .¿ã 3≠  à9  .¿ã 35  à9  .¿ã 3=  à9  .¿ã 39  à9  .¿ã 35  à9  .¿ã 31  à9  .¿ã 3-  à9  .¿ã 3)  à9  .¿ã 3∞   à9  .¿ã 3¥   à9  .¿ã 3∏   à9  .¿ã 3º   à9  .¿ã Ma  |S ‰ã M]  |S ‰ã M˝  |S ‰ã M·  |S ‰ã M›  |S ‰ã Md  |S ‰ã Me  ın Wå MŸ  ın Wå MΩ  ın Wå M…  ın Wå M≈  ın Wå MΩ  ın Wå M…  ın Wå M’  ın Wå M—  ın Wå MÕ  ın Wå MΩ  ın Wå M…  ın Wå M≈  ın Wå M¡  ın Wå MΩ  ın Wå Mπ  ın Wå Mµ  ın Wå M,  ın Wå M0  ın Wå M4  ~ç $2å M8  ~ç $2å M<  ~ç $2å M@  ~ç $2å M0  ~ç $2å M4  ~ç $2å Ml  ~ç $2å Mp  ~ç $2å Mt  ~ç $2å M0  ~ç $2å M4  ~ç $2å M<  ~ç $2å M@  ~ç $2å M0  ~ç $2å M4  ~ç $2å Mx  ~ç $2å M0  ~ç $2å M4  ~ç $2å M|  ~ç $2å M0  ~ç $2å M4  ~ç $2å M|  ~ç $2å M0  ~ç $2å M4  ~ç $2å MÃ  ~ç $2å M–  ~ç $2å M‘  ~ç $2å M»  ~ç $2å Mº  ~ç $2å Mh  ~ç $2å Mi  e¨ îXå MΩ  e¨ îXå M…  e¨ îXå M’  e¨ îXå M—  e¨ îXå MÕ  e¨ îXå M5  e¨ îXå M1  e¨ îXå M}  e¨ îXå M5  e¨ îXå M1  e¨ îXå M}  e¨ îXå M5  e¨ îXå M1  e¨ îXå My  e¨ îXå M5  e¨ îXå M1  e¨ îXå MA  e¨ îXå M=  e¨ îXå M5  e¨ îXå M1  e¨ îXå Mu  e¨ îXå Mq  e¨ îXå Mm  e¨ îXå M5  e¨ îXå M1  e¨ îXå MA  e¨ îXå M=  e¨ îXå M9  e¨ îXå M5  e¨ îXå M1  e¨ îXå M-  e¨ îXå M`  e¨ îXå Md  e¨ îXå Md  e¨ îXå Md  e¨ îXå Md  e¨ îXå Md  e¨ îXå Md  e¨ îXå Md  e¨ îXå Md  e¨ îXå Md  e¨ îXå Md  e¨ îXå Md  e¨ îXå Mh  e¨ îXå Ml  e¨ îXå Mp  e¨ îXå Mq  TÃ .£å Mm  TÃ .£å Mi  TÃ .£å Me  TÃ .£å Me  TÃ .£å Me  TÃ .£å Me  TÃ .£å Me  TÃ .£å Me  TÃ .£å Me  TÃ .£å Me  TÃ .£å Me  TÃ .£å Me  TÃ .£å Me  TÃ .£å Ma  TÃ .£å MH  TÃ .£å ML  TÃ .£å MP  TÃ .£å MT  TÃ .£å MX  TÃ .£å M\  TÃ .£å M§  TÃ .£å M®  TÃ .£å M¨  TÃ .£å M∞  TÃ .£å M¥  TÃ .£å M\  TÃ .£å M¨  TÃ .£å M∞  TÃ .£å M¥  TÃ .£å M\  TÃ .£å M¨  TÃ .£å M∞  TÃ .£å M¥  TÃ .£å M\  TÃ .£å M®  TÃ .£å M∏  TÃ .£å M¨  TÃ .£å M∞  TÃ .£å M¥  TÃ .£å M\  TÃ .£å M¨  TÃ .£å M∞  TÃ .£å M¥  TÃ .£å M\  TÃ .£å M¨  TÃ .£å M∞  TÃ .£å M¥  TÃ .£å M\  TÃ .£å M¨  TÃ .£å M∞  TÃ .£å M¥  TÃ .£å M\  TÃ .£å M¨  TÃ .£å M∞  TÃ .£å M¥  TÃ .£å M\  TÃ .£å M¨  TÃ .£å M∞  TÃ .£å M¥  TÃ .£å M\  TÃ .£å M¨  TÃ .£å M∞  TÃ .£å M¥  TÃ .£å M\  TÃ .£å M®  TÃ .£å M¨  TÃ .£å Ml  TÃ .£å Mm  &Í ‚«å M≠  &Í ‚«å M©  &Í ‚«å M]  &Í ‚«å Mµ  &Í ‚«å M±  &Í ‚«å M≠  &Í ‚«å M]  &Í ‚«å Mµ  &Í ‚«å M±  &Í ‚«å M≠  &Í ‚«å M]  &Í ‚«å Mµ  &Í ‚«å M±  &Í ‚«å M≠  &Í ‚«å M]  &Í ‚«å Mµ  &Í ‚«å M±  &Í ‚«å M≠  &Í ‚«å M]  &Í ‚«å Mµ  &Í ‚«å M±  &Í ‚«å M≠  &Í ‚«å M]  &Í ‚«å Mµ  &Í ‚«å M±  &Í ‚«å M≠  &Í ‚«å M]  &Í ‚«å Mµ  &Í ‚«å M±  &Í ‚«å M≠  &Í ‚«å Mπ  &Í ‚«å M©  &Í ‚«å M]  &Í ‚«å Mµ  &Í ‚«å M±  &Í ‚«å M≠  &Í ‚«å M]  &Í ‚«å Mµ  &Í ‚«å M±  &Í ‚«å M≠  &Í ‚«å M]  &Í ‚«å Mµ  &Í ‚«å M±  &Í ‚«å M≠  &Í ‚«å M©  &Í ‚«å M•  &Í ‚«å M]  &Í ‚«å MY  &Í ‚«å MU  &Í ‚«å MË  &Í ‚«å MÈ  ®Ì 
+Aç MQ  ®Ì 
+Aç MM  ®Ì 
+Aç MI  ®Ì 
+Aç M±  ®Ì 
+Aç M≠  ®Ì 
+Aç M©  ®Ì 
+Aç M•  ®Ì 
+Aç M°  ®Ì 
+Aç Mù  ®Ì 
+Aç Mô  ®Ì 
+Aç Mu  ®Ì 
+Aç Mq  ®Ì 
+Aç M   ®Ì 
+Aç Mp  ®Ì 
+Aç Mq  ˘ GKí M   ˘ GKí Mp  ˘ GKí M8  ˘ GKí Mt  ˘ GKí Mx  ˘ GKí M  ˘ GKí MÙ  ˘ GKí M¯  ˘ GKí M¸  ˘ GKí M   ˘ GKí M  ˘ GKí M  ˘ GKí M  ˘ GKí M  ˘ GKí M  ˘ GKí M  ˘ GKí M  ˘ GKí M   ˘ GKí M$  ˘ GKí M%  ﬂ LSì M!  ﬂ LSì M  ﬂ LSì M  ﬂ LSì M  ﬂ LSì M  ﬂ LSì M  ﬂ LSì M	  ﬂ LSì M  ﬂ LSì M  ﬂ LSì M˝  ﬂ LSì M˘  ﬂ LSì Mı  ﬂ LSì MÒ  ﬂ LSì My  ﬂ LSì Mu  ﬂ LSì M9  ﬂ LSì Mq  ﬂ LSì M   ﬂ LSì M   ﬂ LSì -U  »*  Õú† -|  »*  Õú† -D  »*  Õú† -H  »*  Õú† -L  »*  Õú† -P  »*  Õú† M    ‘¥¢ M    ‘¥¢ Mp   ‘¥¢ M8   ‘¥¢ M$   ‘¥¢ Mx   ‘¥¢ M   ‘¥¢ MÙ   ‘¥¢ M¯   ‘¥¢ M¸   ‘¥¢ M    ‘¥¢ M   ‘¥¢ M   ‘¥¢ M   ‘¥¢ M   ‘¥¢ M   ‘¥¢ M   ‘¥¢ M   ‘¥¢ M    ‘¥¢ M$   ‘¥¢ 3Ω   GL  ∑¢ 3π   GL  ∑¢ 3µ   GL  ∑¢ 3±   GL  ∑¢ 3(  GL  ∑¢ 3,  GL  ∑¢ 30  GL  ∑¢ 34  GL  ∑¢ 38  GL  ∑¢ 3<  GL  ∑¢ 34  GL  ∑¢ 3¨  GL  ∑¢ 3∞  GL  ∑¢ 3¥  GL  ∑¢ 3∏  GL  ∑¢ 3º  GL  ∑¢ 3¿  GL  ∑¢ 3ƒ  GL  ∑¢ 3»  GL  ∑¢ 3Ã  GL  ∑¢ 3\  GL  ∑¢ M%  ) ≥+£ M!  ) ≥+£ M  ) ≥+£ M  ) ≥+£ M  ) ≥+£ M  ) ≥+£ M  ) ≥+£ M	  ) ≥+£ M  ) ≥+£ M  ) ≥+£ M˝  ) ≥+£ M˘  ) ≥+£ Mı  ) ≥+£ MÒ  ) ≥+£ My  ) ≥+£ M%  ) ≥+£ M9  ) ≥+£ Mq  ) ≥+£ M   ) ≥+£ M   ) ≥+£ 3]  ”M  ﬂ0£ 3Õ  ”M  ﬂ0£ 3…  ”M  ﬂ0£ 3≈  ”M  ﬂ0£ 3¡  ”M  ﬂ0£ 3Ω  ”M  ﬂ0£ 3π  ”M  ﬂ0£ 3µ  ”M  ﬂ0£ 3±  ”M  ﬂ0£ 3≠  ”M  ﬂ0£ 35  ”M  ﬂ0£ 3=  ”M  ﬂ0£ 39  ”M  ﬂ0£ 35  ”M  ﬂ0£ 31  ”M  ﬂ0£ 3-  ”M  ﬂ0£ 3)  ”M  ﬂ0£ 3∞   ”M  ﬂ0£ 3¥   ”M  ﬂ0£ 3∏   ”M  ﬂ0£ 3º   ”M  ﬂ0£ M   ∂< (Ü£ M   ∂< (Ü£ Mp  ∂< (Ü£ Mt  ∂< (Ü£ Mò  ∂< (Ü£ Mú  ∂< (Ü£ M†  ∂< (Ü£ M§  ∂< (Ü£ M®  ∂< (Ü£ M¨  ∂< (Ü£ M∞  ∂< (Ü£ MH  ∂< (Ü£ ML  ∂< (Ü£ MP  ∂< (Ü£ MË  ∂< (Ü£ MÈ  bC ¡£ MQ  bC ¡£ MM  bC ¡£ MI  bC ¡£ M±  bC ¡£ M≠  bC ¡£ M©  bC ¡£ M•  bC ¡£ M°  bC ¡£ Mù  bC ¡£ Mô  bC ¡£ Mu  bC ¡£ Mq  bC ¡£ M   bC ¡£ M   bC ¡£ -Q  ∞N  ¥ÏØ -M  ∞N  ¥ÏØ -I  ∞N  ¥ÏØ -E  ∞N  ¥ÏØ M   /N <sW}  >  ù<sWy  >  ù<sWu  >  ù<sWq  >  ù<sWm  >  ù<sW@   >  ù<sW$   >  ù<sYÄ  ≤  s=sYÑ  ≤  s=sYà  ≤  s=sYå  ≤  s=sYê  ≤  s=sYî  ≤  s=sYò  ≤  s=sYÃ   ≤  s=sY–   ≤  s=sY‘   ≤  s=sYÿ   ≤  s=sg9     ö>sg5     ö>sgƒ     ö>sg»     ö>sgÃ     ö>sg–     ö>sg‘     ö>sgÿ     ö>sg‹     ö>s89   ¿  z@s8u   ¿  z@s8q   ¿  z@s8}   ¿  z@s8y   ¿  z@s8â   ¿  z@s8]   ¿  z@s8Ï   ¿  z@s8   ¿  z@s8Ù   ¿  z@s8¯   ¿  z@s8¸   ¿  z@s8   ¿  z@s8  ¿  z@s8ú  ¿  z@s8∞  ¿  z@s8¥  ¿  z@s8∏  ¿  z@s8º  ¿  z@s8¿  ¿  z@s8ƒ  ¿  z@s8»  ¿  z@s8Ã  ¿  z@s8\  ¿  z@s
