@@ -1,38 +1,32 @@
-# InAndOn Android port experiment
+# InAndOn Music Sing for ARM64 Android
 
-This project investigates running InAndOn’s Music Sing (音乐唱) karaoke remote, package `com.ktv.phone.vod`, on a 64-bit-only Android device. The version 2.36 APK targets API 28 and bundles three 32-bit ARM libraries. The device’s original installation error has yet to be confirmed.
+An unofficial ARM64 port of Music Sing (音乐唱) 2.36, the Android remote for InAndOn karaoke players. Use a phone or tablet to browse songs and singers, search by Chinese handwriting, manage the queue, and control playback. The app sends search and playback commands to the player over your local network.
 
-## What works
+**[Download the latest ARM64 APK](https://github.com/samsonnguyen/inandon-android-port/releases/latest/download/InAndOn-arm64.apk)** · [Release notes and SHA-256 checksum](https://github.com/samsonnguyen/inandon-android-port/releases/latest)
 
-For installation on an ARM64 phone, open [GitHub Releases](https://github.com/samsonnguyen/inandon-android-port/releases) and download `InAndOn-arm64.apk` under **Assets**. Each release includes a SHA-256 checksum.
+## Install and connect
 
-[Download the ARM64 test APK](apks/InAndOn-2.36-arm64-test.apk). On an Android 17 API 37 emulator with ARM64 translation, the app paired with a physical InAndOn, listed songs and singers, queued and prioritized songs, skipped tracks and switched pause, mute and vocal modes. The queue popup displays pending and historical songs, including their singers and catalog IDs. The layout fix was tested with recorded player replies on the emulator. [Fixed queue screenshot](research/arm64-queue-fixed.png) Song search recognizes handwritten characters in Simplified and Traditional modes. The ARM64 engine reproduced the stock ranked candidates in all 224 comparisons. [Handwriting screenshot](research/arm64-handwriting.png) The APK uses the project's test signing key. [Build and test results](research/arm64-test-build.md) · [Player API reference](research/player-api.md) · [Command index](research/protocol-commands.tsv)
+1. On an ARM64 Android device, open the downloaded `InAndOn-arm64.apk` and follow the Android installer prompts.
+2. Connect the phone or tablet to the same local network as the InAndOn player. Open **Music Sing** and tap **扫一扫** (Scan) in the lower-right corner.
+3. Scan the pairing QR shown by your player, or use **手动输入连接码** (enter connection code). Tap **连接** (Connect) for manual entry. When the app shows **已连接** (Connected), tap **歌名** for songs or **歌星** for singers. [Pairing screen and tested manual code format](research/paired-arm-baseline.md#paired-catalog-test)
 
-## Startup implementation
+**If Android reports a package conflict**, the vendor app and this port both use `com.ktv.phone.vod` with different signing certificates. Android requires matching signatures for an in-place update. A device with no existing installation can install the port directly. [Android signing documentation](https://developer.android.com/studio/publish/app-signing#considerations)
 
-The test build starts `MyApplication` directly with the original support-library component factory. The recovered DEX at commit `2f6872a` contains all 33,327 stock method bodies and matches the stock runtime signature. The current build corrects the queue layout and handwriting panel width and includes a native ARM64 translation of the original recognition routines. [Stock startup sequence](research/emulator-startup.md) · [Original handwriting reference](arm64-handwriting/reference/README.md)
+![Music Sing home screen with song and singer search above the playback controls](research/arm64-home.png)
 
-## Repository contents
+## Tested compatibility
 
-| Directory | Contents |
+| Setup | What was verified |
 | --- | --- |
-| `apks/` | Original 2.36 APK from the user's machine QR download and the 2.32 APK linked by the V5 Max guide |
-| `arm64-handwriting/` | ARM64 translation, JNI bridge, binary, reference outputs and smoke test |
-| `inandon-re/` | JADX 1.5.7 output for version 2.36, including decoded resources and extracted native libraries |
-| `inandon-ghidra/` | REA 7.1.0 and Ghidra 12.2 reports, recovered startup pseudocode, and the small library’s import error |
-| `research/` | Download-page snapshots, the manual’s QR image, and the original WSL analysis script with its scratch-workspace paths |
-| `tools/include/` | Android Open Source Project JNI header used for the handwriting bridge |
+| Lenovo TB-8505F tablet, Android 11 | The release APK installed, launched, and used its ARM64 library. The owner reported it working. |
+| Android 17 (API 37) emulator with ARM64 translation and a physical InAndOn player | Pairing, catalog browsing, adding and prioritizing songs, skipping, and toggling pause, mute, and vocals. Volume commands were captured. |
+| Android 17 emulator with a local test server | The corrected queue displayed pending songs and history. Selecting a handwritten candidate sent the expected song-title search. |
 
-## Rebuild and test
+The port preserves the original Simplified and Traditional Chinese handwriting tables. Its candidate lists matched the stock recognizer in all 224 comparisons, including ranking. Physical Android 17 handset compatibility and audible volume changes remain unverified. [Handwriting results](arm64-handwriting/reference/README.md) · [Playback test details](research/player-api.md#queue-and-playback-controls)
 
-To publish a device build, commit the signed APK at `apks/InAndOn-2.36-arm64-test.apk` with the corresponding source and publish a GitHub release for that commit. The release workflow runs the regression tests, checks ZIP alignment and the project signing certificate, and attaches the APK and its checksum. It also runs for prereleases. Signing happens before the release so the uploaded APK is byte-identical to the tested build.
+## Development and device reports
 
-Build the recognizer on Linux or WSL with the Linux Android NDK and GNU ARM binutils (`binutils-arm-linux-gnueabi`). The optional `--smoke` check also needs `gcc-aarch64-linux-gnu`, its C development headers and `qemu-user`.
-
-```sh
-python3 arm64-handwriting/port/build.py --ndk "$ANDROID_NDK_HOME" --smoke
-```
-
-For the Linux cross-build used for the published library, pass `--android-libc /path/to/arm64/bionic/libc.so` with Clang, LLD and the AArch64 cross headers installed. The packager uses the resulting library. [APK build instructions](research/arm64-test-build.md) · [Handwriting verification](arm64-handwriting/reference/README.md)
-
-The original research used the [V5 Max setup guide](https://www.aceume.com/inandon_setup_english.html), [JADX](https://github.com/skylot/jadx), [REA](https://github.com/morluto/rea), and [Ghidra](https://github.com/NationalSecurityAgency/ghidra).
+- **Build or verify the APK** with the packaging instructions, regression tests, and release workflow. [Build guide](research/arm64-test-build.md)
+- **Explore the player protocol** with recorded request and response examples for catalog searches, queue edits, and playback. [Player API](research/player-api.md) · [Command index](research/protocol-commands.tsv)
+- **Trace the port** from the original ARM32 startup wrapper to the recovered application and native ARM64 handwriting engine. [Startup research](research/startup.md) · [Recognition implementation](arm64-handwriting/port/)
+- **Report a result** with the Android device model, Android version, release tag, player model if known, and the action you tried. Omit pairing codes and private device URLs from screenshots or logs. [GitHub Issues](https://github.com/samsonnguyen/inandon-android-port/issues)

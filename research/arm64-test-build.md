@@ -1,6 +1,8 @@
-# ARM64 test build for InAndOn 2.36
+# Building and verifying InAndOn 2.36 for ARM64
 
-The [signed APK](../apks/InAndOn-2.36-arm64-test.apk) preserves the stock package name, version, launcher and support-library component factory. It starts `MyApplication` directly and packages the translated ARM64 handwriting engine. The handwriting panel uses its parent’s design width so both views scale together. APK SHA-256 is `65dafa72391c60a9327642cf93736b692e5ad199c1e548208c96093cd2746db3`. APK Signature Schemes v2 and v3 verify.
+The [v2.36-arm64.1 release APK](https://github.com/samsonnguyen/inandon-android-port/releases/tag/v2.36-arm64.1) preserves the stock package name, version, launcher and support-library component factory. It starts `MyApplication` directly and packages the translated ARM64 handwriting engine. The handwriting panel uses its parent’s design width so both views scale together. APK SHA-256 is `65dafa72391c60a9327642cf93736b692e5ad199c1e548208c96093cd2746db3`. APK Signature Schemes v2 and v3 verify.
+
+## Application recovery
 
 The first port at commit `1307de0` contained 6,748 populated code items. Static analysis found 26,579 zero-filled bodies and 349 distinct explicit caller/callee pairs into missing code, including constructors reached by the queue popup and search. A 32-bit x86 Android 11 emulator running the original 2.36 x86 startup loader with a handwriting stub supplied the remaining bodies from the runtime DEX mapping. Existing populated instructions and DEX metadata agreed. Before the queue fix, the SHA-1 over bytes 32 through EOF matched the original runtime DEX header, `35463fe8cabdf97dced3ab2489102efb7d9c8729`. This comparison covers the application DEX, including previously unexercised paths. Native libraries and packaging are separate build inputs.
 
@@ -14,11 +16,25 @@ The first port at commit `1307de0` contained 6,748 populated code items. Static 
 
 The recovered baseline has 35,265 declarations across 4,551 classes. The queue correction adds one private method. Completeness of the bytecode leaves native implementations, UI rendering and firmware behavior to verify at runtime.
 
-## Tested on Android 17
+## Device verification
 
-The test guest ran Google APIs API 37 on x86-64 with ARM64 translation. Android selected `arm64-v8a` and ran the original `MainActivity`. The app paired with a physical InAndOn, displayed singer and song results, appended and prioritized songs, skipped tracks and toggled pause, mute and vocal mode. Volume up, volume down and replay were observed on the wire. Speaker loudness and a playback restart at time zero were unverified. With the queue fix, the emulator displayed pending and historical songs from recorded player replies. Priority and deletion updated the list through a local test server. The physical player refused connections during this verification. On the final APK, a two-stroke input displayed ranked characters. Selecting 人 issued the catalog requests through a local replay server. The installed JNI library matched the original ARM32 responses on 200 additional cases across both recognition modes. A physical Android 17 handset remains untested. [Handwriting results](../arm64-handwriting/reference/README.md) [Player protocol and action results](player-api.md) · [Catalog screenshot](arm64-catalog.png)
+On a physical Lenovo TB-8505F running Android 11, Android installed the release APK, selected `arm64-v8a` and launched the app through its first permission prompt. The tablet owner subsequently reported it working.
+
+### Android 17 emulator
+
+The test guest ran Google APIs API 37 on x86-64 with ARM64 translation. Android selected `arm64-v8a` and ran the original `MainActivity`. The app paired with a physical InAndOn, displayed singer and song results, appended and prioritized songs, skipped tracks and toggled pause, mute and vocal mode. Volume up, volume down and replay were observed on the wire. Speaker loudness and a playback restart at time zero were unverified. With the queue fix, the emulator displayed pending and historical songs from recorded player replies. Priority and deletion updated the list through a local test server. The physical player refused connections during this verification. On the final APK, a two-stroke input displayed ranked characters. Selecting 人 issued the catalog requests through a local replay server. The installed JNI library matched the original ARM32 responses on 200 additional cases across both recognition modes. A physical Android 17 handset remains untested. [Handwriting results](../arm64-handwriting/reference/README.md) · [Player protocol and action results](player-api.md) · [Catalog screenshot](arm64-catalog.png)
 
 ## Rebuild
+
+Run the commands below in Bash from the repository root on Linux or WSL. The packager reads the vendor APK for resources, the recovered DEX for the application and `arm64-handwriting/libScHw.so` for recognition. For an APK-only rebuild, use the committed native library. To rebuild the library as well, install the Linux Android NDK and GNU ARM binutils (`binutils-arm-linux-gnueabi`). The optional smoke test uses `gcc-aarch64-linux-gnu`, the ARM64 C development headers and `qemu-user`.
+
+```sh
+python3 arm64-handwriting/port/build.py --ndk "$ANDROID_NDK_HOME" --smoke
+```
+
+The alternative Linux cross-build accepts `--android-libc /path/to/arm64/bionic/libc.so` and uses Clang, LLD and the AArch64 cross headers. [Handwriting implementation and parity tests](../arm64-handwriting/reference/README.md)
+
+### Package and sign an APK
 
 Use Python 3, `zipalign`, `apksigner` and a signing keystore. The current APK contains the corrected application DEX. To regenerate the fix from the recovered stock DEX, use the APK at commit `2f6872a` as the extraction source and install smali/baksmali 2.5.2 (Debian/Ubuntu `libsmali-java`). The packager accepts either input. The corrected DEX header signature is `0865a463d41eab422702c5917ed1d948562cdd52`.
 
@@ -30,6 +46,12 @@ python3 tools/build_arm64.py --dex application-236.dex --keystore /path/to/test.
 unset INANDON_KS_PASS
 ```
 
+### Run the tests
+
+```sh
+python3 -m unittest discover -s tools -p 'test_*.py'
+```
+
 To repeat the inventory, install Java 17 or newer and the Debian/Ubuntu packages `libsmali-java` and `libguava-java`. The tool writes a method inventory and the explicit calls into zero bodies. Reflection, native resolution and runtime dispatch require separate analysis.
 
 ```sh
@@ -37,5 +59,8 @@ mkdir -p /tmp/inandon-audit
 deps=/usr/share/java/dexlib2.jar:/usr/share/java/guava.jar
 javac -cp "$deps" -d /tmp/inandon-audit tools/DexCoverage.java
 java -cp "/tmp/inandon-audit:$deps" DexCoverage apks/InAndOn-2.36-arm64-test.apk /tmp/inandon-audit
-python3 -m unittest discover -s tools -p 'test_*.py'
 ```
+
+## Publish a release
+
+Commit the signed, device-tested APK at `apks/InAndOn-2.36-arm64-test.apk` alongside the corresponding source. Publish a GitHub release or prerelease for that commit. GitHub Actions checks out the tagged code, runs the regression tests, and verifies APK alignment, the signature, and the project certificate fingerprint. It attaches the tested bytes as `InAndOn-arm64.apk` together with `InAndOn-arm64.apk.sha256`. To retry an existing release, run **Publish Android APK** from the Actions tab and enter its tag. [Release workflow](../.github/workflows/release-apk.yml)

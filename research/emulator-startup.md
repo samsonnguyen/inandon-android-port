@@ -20,42 +20,28 @@ On a separate first launch, logcat recorded ART referencing `MyApplication` and 
 
 ## ARM64 implication
 
-The wrapper prepares the class loader while Android is still attaching the application. The delegate's `onCreate` runs before the framework creates the launcher. An ARM64 replacement needs to make the delegate, launcher and dependencies visible by these points. The sampled Java frames identify the file-backed helper on API 25. They do not record its filename arguments, pinpoint the native function making the callback, or establish that a particular on-disk DEX supplied the activity. Android 17 ARM64 startup remains unverified.
+The wrapper prepares the class loader while Android is still attaching the application. The delegate's `onCreate` runs before the framework creates the launcher. An ARM64 replacement needs to make the delegate, launcher and dependencies visible by these points. The sampled Java frames identify the file-backed helper on API 25. They do not record its filename arguments, pinpoint the native function making the callback, or establish that a particular on-disk DEX supplied the activity. The ARM64 release subsequently launched on the Android 17 emulator using the recovered application DEX. [ARM64 verification](arm64-test-build.md#device-verification)
 
 The Android 11 x86 comparison guest installed the same APK with `primaryCpuAbi=armeabi`. It failed in `initProxyApplication` because the wrapper tried to load an x86 shell into the ARM process (`EM_386 (3) instead of EM_ARM (40)`).
 
-## Reproduce on the configured Windows host
+## Reproduce the trace
 
-The APK is `apks/Phone_VODSK_V2.36_20260402.apk`, SHA-256 `2cc923d1ecfde30a96dcf80038ddee10c265ef2e199e2f7657d62b1c05f71a5e`. The saved AVD is `inandon25arm`, using the API 25 Google APIs `armeabi-v7a` system image and emulator 30.0.26. Run in PowerShell from the repository root.
+Use the original `apks/Phone_VODSK_V2.36_20260402.apk`, SHA-256 `2cc923d1ecfde30a96dcf80038ddee10c265ef2e199e2f7657d62b1c05f71a5e`. The recorded run used emulator 30.0.26 with an API 25 Google APIs `armeabi-v7a` image. Start an equivalent ARM32 guest and wait for Android to boot. From the repository root in PowerShell, select its serial from `adb devices`.
 
 ```powershell
-$lab = Join-Path $env:LOCALAPPDATA InandonLab
-$env:ANDROID_HOME = Join-Path $lab arm-sdk
-$env:ANDROID_SDK_ROOT = $env:ANDROID_HOME
-$env:ANDROID_AVD_HOME = Join-Path $lab avds
-$sys = Join-Path $env:ANDROID_HOME 'system-images\android-25\google_apis\armeabi-v7a'
-$adb = Join-Path $env:ANDROID_HOME 'platform-tools\adb.exe'
-$guest = 'emulator-5586'
-Start-Process "$lab\legacy30\emulator\emulator.exe" -WindowStyle Hidden -ArgumentList @(
-    '-avd','inandon25arm','-sysdir',('"{0}"' -f $sys),'-port','5586',
-    '-no-window','-no-audio','-no-snapshot','-no-boot-anim','-accel','off',
-    '-gpu','swiftshader_indirect','-memory','1024','-cores','2'
-)
-& $adb -s $guest wait-for-device
-while ((& $adb -s $guest shell getprop sys.boot_completed | Out-String).Trim() -ne '1') {
-    Start-Sleep -Seconds 3
-}
+$adb = 'adb'
+& $adb devices
+$guest = Read-Host 'ARM32 emulator serial'
 & $adb -s $guest push apks/Phone_VODSK_V2.36_20260402.apk /data/local/tmp/inandon236.apk
 & $adb -s $guest shell pm install -r /data/local/tmp/inandon236.apk
 & $adb -s $guest shell am force-stop com.ktv.phone.vod
 & $adb -s $guest shell am start --start-profiler /data/local/tmp/inandon-sampled.trace --sampling 5000 -n com.ktv.phone.vod/.activity.MainActivity
 ```
 
-After the app requests permissions, finish the capture and stop this guest.
+After the app requests permissions, stop profiling and pull the trace.
 
 ```powershell
 & $adb -s $guest shell am profile stop com.ktv.phone.vod
 & $adb -s $guest shell ls -l /data/local/tmp/inandon-sampled.trace
 & $adb -s $guest pull /data/local/tmp/inandon-sampled.trace ./inandon-sampled.trace
-& $adb -s $guest emu kill
 ```
