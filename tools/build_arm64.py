@@ -13,6 +13,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 from inspect_startup import ACTIVITY, APPLICATION, defined_classes, word
 from inspect_runtime_dex import methods, uleb
 from queue_layout import fix_queue_layout
+from singer_photos import QUEUE_DEX_SIGNATURE, use_bundled_singers
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -96,6 +97,8 @@ def build(dex_path, output, keystore):
     dex, has_factory = application_dex(dex_path)
     if dex[12:32] == STOCK_DEX_SIGNATURE:
         dex = fix_queue_layout(dex)
+    if dex[12:32] == QUEUE_DEX_SIGNATURE:
+        dex = use_bundled_singers(dex)
     recognizer = (ROOT / "arm64-handwriting/libScHw.so").read_bytes()
     if recognizer[:6] != b"\x7fELF\x02\x01" or struct.unpack_from("<H", recognizer, 18)[0] != 183:
         raise ValueError("expected an AArch64 ELF shared library")

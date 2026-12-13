@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="lab.inandon.photos">
+    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="28"/>
+    <application android:label="Singer portrait test"/>
+    <instrumentation android:name=".PortraitProbe" android:targetPackage="com.ktv.phone.vod"/>
+</manifest>

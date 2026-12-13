@@ -1,0 +1,293 @@
+--- a/SingerBaseAdapter$LoadTask.smali
++++ b/SingerBaseAdapter$LoadTask.smali
+@@ -148,34 +148,9 @@
+ 
+     .line 146
+     :cond_31
+-    new-instance v5, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    const-string v6, "file:///android_asset/singers/"
+-
+-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
++    invoke-static {v3}, Lcom/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/BundledSingers;->bundledPhoto(Ljava/lang/String;)Ljava/lang/String;
+     move-result-object v5
+-
+-    invoke-virtual {v5, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    move-result-object v5
+-
+-    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v5
+-
+-    .line 147
+-    new-instance v6, Ljava/io/File;
+-
+-    invoke-direct {v6, v5}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+-
+-    invoke-virtual {v6}, Ljava/io/File;->exists()Z
+-
+-    move-result v6
+-
+-    if-nez v6, :cond_67
++    if-nez v5, :cond_67
+ 
+     .line 148
+     new-instance v5, Ljava/lang/StringBuilder;
+@@ -209,6 +184,8 @@
+ 
+     aput-object v5, v3, v1
+ 
++    goto :cond_fd
++
+     .line 155
+     :goto_6b
+     new-instance v3, Ljava/io/File;
+@@ -238,104 +215,17 @@
+ 
+     move-result-object v3
+ 
+-    const-string v5, "1"
+-
+-    .line 158
+-    invoke-virtual {v3, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+-
+-    move-result v5
+-
+-    if-nez v5, :cond_ce
+-
+-    const-string v5, "3"
+-
+-    .line 159
+-    invoke-virtual {v3, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+-
+-    move-result v5
+-
+-    if-nez v5, :cond_ce
+-
+-    const-string v5, "5"
+-
+-    .line 160
+-    invoke-virtual {v3, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+-
+-    move-result v5
+-
+-    if-eqz v5, :cond_9f
+-
+-    goto :goto_ce
+-
+-    :cond_9f
+-    const-string v5, "2"
+-
+-    .line 163
+-    invoke-virtual {v3, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+-
+-    move-result v5
+-
+-    if-nez v5, :cond_c6
+-
+-    const-string v5, "4"
+-
+-    .line 164
+-    invoke-virtual {v3, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+-
+-    move-result v5
+-
+-    if-nez v5, :cond_c6
+-
+-    const-string v5, "6"
+-
+-    .line 165
+-    invoke-virtual {v3, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+-
++    iget-object v5, p0, Lcom/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/SingerBaseAdapter$LoadTask;->this$0:Lcom/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/SingerBaseAdapter;
++    invoke-virtual {v5, v3}, Lcom/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/SingerBaseAdapter;->getErrorId(Ljava/lang/String;)I
+     move-result v3
+-
+-    if-eqz v3, :cond_b8
+-
+-    goto :goto_c6
+-
+-    .line 170
+-    :cond_b8
+-    iget-object v3, p0, Lcom/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/SingerBaseAdapter$LoadTask;->this$0:Lcom/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/SingerBaseAdapter;
+-
+-    const v5, 0x7f060263
+-
+-    iput v5, v3, Lcom/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/SingerBaseAdapter;->drawableId:I
+-
+-    .line 171
+-    iget-object v3, p0, Lcom/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/SingerBaseAdapter$LoadTask;->mPicPath:[Ljava/lang/String;
+-
+-    const-string v5, "android.resource://com.ktv.phone.vod/drawable/2131100259"
+-
+-    aput-object v5, v3, v1
+-
+-    goto :goto_d5
+-
+-    .line 167
+-    :cond_c6
+-    :goto_c6
+-    iget-object v3, p0, Lcom/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/SingerBaseAdapter$LoadTask;->this$0:Lcom/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/SingerBaseAdapter;
+-
+-    const v5, 0x7f060265
+-
+-    iput v5, v3, Lcom/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/SingerBaseAdapter;->drawableId:I
+-
+-    goto :goto_d5
+-
+-    .line 162
+-    :cond_ce
+-    :goto_ce
+-    iget-object v3, p0, Lcom/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/SingerBaseAdapter$LoadTask;->this$0:Lcom/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/SingerBaseAdapter;
+-
+-    const v5, 0x7f060264
+-
+-    iput v5, v3, Lcom/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/SingerBaseAdapter;->drawableId:I
+-
+-    .line 173
+-    :goto_d5
++    invoke-static {v3}, Ljava/lang/Integer;->toString(I)Ljava/lang/String;
++    move-result-object v3
++    const-string v5, "android.resource://com.ktv.phone.vod/"
++    invoke-virtual {v5, v3}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
++    move-result-object v3
++    iget-object v5, p0, Lcom/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/SingerBaseAdapter$LoadTask;->mPicPath:[Ljava/lang/String;
++    aput-object v3, v5, v1
++
+     sget-boolean v3, Lcom/ktv/phone/vod/MyApplication;->isDownloadRes:Z
+ 
+     if-eqz v3, :cond_fd
+@@ -525,23 +415,33 @@
+ 
+     move-result-object v2
+ 
++    iget-object v4, p0, Lcom/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/SingerBaseAdapter$LoadTask;->mPicPath:[Ljava/lang/String;
++
++    aget-object p1, p1, v1
++
++    invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
++
++    move-result p1
++
++    aget-object p1, v4, p1
++
++    const-string v3, "/"
++    invoke-virtual {p1, v3}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
++    move-result v3
++    if-nez v3, :disk_file
++    invoke-virtual {v2, p1}, Lcom/squareup/picasso/Picasso;->load(Ljava/lang/String;)Lcom/squareup/picasso/RequestCreator;
++    move-result-object p1
++    goto :set_placeholder
++
++    :disk_file
+     new-instance v3, Ljava/io/File;
+-
+-    iget-object v4, p0, Lcom/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/SingerBaseAdapter$LoadTask;->mPicPath:[Ljava/lang/String;
+-
+-    aget-object p1, p1, v1
+-
+-    invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
+-
+-    move-result p1
+-
+-    aget-object p1, v4, p1
+-
+     invoke-direct {v3, p1}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+ 
+     invoke-virtual {v2, v3}, Lcom/squareup/picasso/Picasso;->load(Ljava/io/File;)Lcom/squareup/picasso/RequestCreator;
+ 
+     move-result-object p1
++
++    :set_placeholder
+ 
+     iget-object v1, p0, Lcom/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/SingerBaseAdapter$LoadTask;->this$0:Lcom/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/SingerBaseAdapter;
+ 
+--- a/SingerBaseAdapter.smali
++++ b/SingerBaseAdapter.smali
+@@ -86,7 +86,7 @@
+     return-void
+ .end method
+ 
+-.method private getErrorId(Ljava/lang/String;)I
++.method final getErrorId(Ljava/lang/String;)I
+     .registers 3
+ 
+     const-string v0, "1"
+@@ -197,36 +197,25 @@
+     :cond_14
+     move-object v5, v0
+ 
+-    .line 261
+-    new-instance v0, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    const-string v1, "file:///android_asset/singers/"
+-
+-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    move-result-object v0
+-
+-    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    move-result-object v0
+-
+-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    .line 262
+-    new-instance v1, Ljava/io/File;
+-
+-    invoke-direct {v1, v0}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+-
+-    invoke-virtual {v1}, Ljava/io/File;->exists()Z
+-
+-    move-result v1
+-
+-    if-nez v1, :cond_46
+-
++    invoke-static {v5}, Lcom/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/BundledSingers;->bundledPhoto(Ljava/lang/String;)Ljava/lang/String;
++    move-result-object v0
++    if-eqz v0, :disk_lookup
++    invoke-virtual {p0, p2}, Lcom/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/SingerBaseAdapter;->getErrorId(Ljava/lang/String;)I
++    move-result v6
++    invoke-virtual {p1}, Landroid/widget/ImageView;->getContext()Landroid/content/Context;
++    move-result-object v1
++    invoke-static {v1}, Lcom/squareup/picasso/Picasso;->with(Landroid/content/Context;)Lcom/squareup/picasso/Picasso;
++    move-result-object v1
++    invoke-virtual {v1, v0}, Lcom/squareup/picasso/Picasso;->load(Ljava/lang/String;)Lcom/squareup/picasso/RequestCreator;
++    move-result-object v0
++    invoke-virtual {v0, v6}, Lcom/squareup/picasso/RequestCreator;->placeholder(I)Lcom/squareup/picasso/RequestCreator;
++    move-result-object v0
++    invoke-virtual {v0, v6}, Lcom/squareup/picasso/RequestCreator;->error(I)Lcom/squareup/picasso/RequestCreator;
++    move-result-object v0
++    invoke-virtual {v0, p1}, Lcom/squareup/picasso/RequestCreator;->into(Landroid/widget/ImageView;)V
++    return-void
++
++    :disk_lookup
+     .line 263
+     new-instance v0, Ljava/lang/StringBuilder;
+ 
+@@ -253,7 +242,7 @@
+     invoke-direct {v3, v0}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+ 
+     .line 266
+-    invoke-direct {p0, p2}, Lcom/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/SingerBaseAdapter;->getErrorId(Ljava/lang/String;)I
++    invoke-virtual {p0, p2}, Lcom/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/SingerBaseAdapter;->getErrorId(Ljava/lang/String;)I
+ 
+     move-result v6
+ 
+@@ -730,7 +719,7 @@
+     move-result-object v3
+ 
+     .line 102
+-    invoke-direct {p0, v3}, Lcom/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/SingerBaseAdapter;->getErrorId(Ljava/lang/String;)I
++    invoke-virtual {p0, v3}, Lcom/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter/SingerBaseAdapter;->getErrorId(Ljava/lang/String;)I
+ 
+     move-result v3
+ 

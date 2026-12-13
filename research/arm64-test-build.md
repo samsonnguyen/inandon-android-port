@@ -36,6 +36,8 @@ The alternative Linux cross-build accepts `--android-libc /path/to/arm64/bionic/
 
 ### Package and sign an APK
 
+The current packager also fixes bundled singer portrait loading when it sees the verified queue-corrected DEX. Install GNU `patch` and smali/baksmali 2.5.2 (`libsmali-java` on Debian/Ubuntu) for this step. An already patched DEX can be repackaged directly. To test a rebuilt APK, set `INANDON_TEST_APK` to its absolute path before running the regression suite. [Singer photo cache and verification](player-api.md#singer-photos)
+
 Use Python 3, `zipalign`, `apksigner` and a signing keystore. The current APK contains the corrected application DEX. To regenerate the fix from the recovered stock DEX, use the APK at commit `2f6872a` as the extraction source and install smali/baksmali 2.5.2 (Debian/Ubuntu `libsmali-java`). The packager accepts either input. The corrected DEX header signature is `0865a463d41eab422702c5917ed1d948562cdd52`.
 
 ```sh
