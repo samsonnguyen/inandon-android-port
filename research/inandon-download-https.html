@@ -1,0 +1,61 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no">
+<title>APP软件下载</title>
+<meta name="keywords" content="">
+<meta name="description" content="">
+<link href="zxstatic/css/demo.css" rel="stylesheet" type="text/css">
+<style type="text/css">
+#weixin-tip{display:none;position:fixed;left:0;top:0;background:rgba(0,0,0,0.8);filter:alpha(opacity=80);width:100%;height:100%;z-index:100;} 
+#weixin-tip p{text-align:center;margin-top:10%;padding:0 5%;position:relative;} 
+#weixin-tip .close{color:#fff;padding:5px;font:bold 20px/24px simsun;text-shadow:0 1px 0 #ddd;position:absolute;top:0;left:5%;}
+</style>
+</head>
+<body>
+
+<div class="mine">
+	<div class="content">
+			<h3>APP软件下载</h3>
+			<div class="andriod">
+
+                <a id="J_weixin" class="android-btn" href="http://android.978clouds.com/android-app/Phone_VODSK_V2.32_20250214.apk"><img src="./zxstatic/img/Andriod0.png" alt="安卓版下载" height="60px" /></a> <div id="weixin-tip"><p><img src="img/live_weixin.png" alt="微信打开"/>
+                <span id="close" title="关闭" class="close">
+                <img src="zx112.png" width="100%"> 
+                </span></p></div>
+
+				</div>
+		<div class="iso">
+				<a href=" https://apps.apple.com/cn/app/%E9%9F%B3%E4%B9%90%E5%94%B1/id1477592971" title="ios下载"><img src="./zxstatic/img/iso0.png" height="60px"></a>
+			</div>
+	</div>		
+</div>
+
+</body></html>
+
+<script type="text/javascript">
+
+var is_weixin = (function(){return navigator.userAgent.toLowerCase().indexOf('micromessenger') !== -1})();
+window.onload = function() {
+	var winHeight = typeof window.innerHeight != 'undefined' ? window.innerHeight : document.documentElement.clientHeight; //兼容IOS，不需要的可以去掉
+	var btn = document.getElementById('J_weixin');
+	var tip = document.getElementById('weixin-tip');
+	var close = document.getElementById('close');
+	if (is_weixin) {
+		btn.onclick = function(e) {
+			tip.style.height = winHeight + 'px'; //兼容IOS弹窗整屏
+			tip.style.display = 'block';
+			return false;
+		}
+		close.onclick = function() {
+			tip.style.display = 'none';
+		}
+	}
+}
+</script>
+
+
+
+
+

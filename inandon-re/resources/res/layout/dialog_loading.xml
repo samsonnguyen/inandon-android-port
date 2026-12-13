@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:background="@drawable/scan_bg"
+    android:layout_width="300px"
+    android:layout_height="153px">
+    <ProgressBar
+        android:id="@+id/progressBar1"
+        android:visibility="visible"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        style="@style/mProgress_circle"/>
+    <TextView
+        android:textSize="16px"
+        android:textColor="@color/white"
+        android:id="@+id/tipTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="7px"
+        android:text="@string/action_settings"/>
+</LinearLayout>

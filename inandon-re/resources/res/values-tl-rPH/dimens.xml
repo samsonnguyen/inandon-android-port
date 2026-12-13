@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="font_fragBack_size">20px</dimen>
+    <dimen name="font_lang_size">14px</dimen>
+    <dimen name="font_language_size">20px</dimen>
+    <dimen name="font_mainView_size">28px</dimen>
+    <dimen name="font_mainView_size2">11px</dimen>
+    <dimen name="font_main_bottom_size">20px</dimen>
+    <dimen name="font_main_size">16px</dimen>
+    <dimen name="font_page_title_size">24px</dimen>
+    <dimen name="font_songTitle_size">20px</dimen>
+    <dimen name="font_themeView_size">20px</dimen>
+    <dimen name="song_language_size">18px</dimen>
+</resources>

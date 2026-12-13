@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <com.ktv.phone.vod.view.ClickTextView
+        android:textSize="25px"
+        android:textColor="@color/white"
+        android:gravity="center"
+        android:id="@+id/collect_name"
+        android:background="@drawable/search_keyboard_type2"
+        android:layout_width="match_parent"
+        android:layout_height="80px"
+        android:layout_marginTop="20px"
+        android:layout_marginBottom="20px"
+        android:singleLine="true"
+        android:layout_centerHorizontal="true"/>
+</RelativeLayout>
