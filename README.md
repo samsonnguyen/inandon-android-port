@@ -4,6 +4,8 @@ An unofficial ARM64 port of Music Sing (音乐唱) 2.36, the Android remote for 
 
 **[Download the latest ARM64 APK](https://github.com/samsonnguyen/inandon-android-port/releases/latest/download/InAndOn-arm64.apk)** · [Release notes and SHA-256 checksum](https://github.com/samsonnguyen/inandon-android-port/releases/latest)
 
+![Music Sing landing page with tiles for singers, songs, rankings, and new releases above the playback controls](research/arm64-home.png)
+
 ## Install and connect
 
 1. On an ARM64 Android device, open the downloaded `InAndOn-arm64.apk` and follow the Android installer prompts.
@@ -11,8 +13,6 @@ An unofficial ARM64 port of Music Sing (音乐唱) 2.36, the Android remote for 
 3. Scan the pairing QR shown by your player, or use **手动输入连接码** (enter connection code). Tap **连接** (Connect) for manual entry. When the app shows **已连接** (Connected), tap **歌名** for songs or **歌星** for singers. [Pairing screen and tested manual code format](research/paired-arm-baseline.md#paired-catalog-test)
 
 **If Android reports a package conflict**, the vendor app and this port both use `com.ktv.phone.vod` with different signing certificates. Android requires matching signatures for an in-place update. A device with no existing installation can install the port directly. [Android signing documentation](https://developer.android.com/studio/publish/app-signing#considerations)
-
-![Music Sing home screen with song and singer search above the playback controls](research/arm64-home.png)
 
 ## Tested compatibility
 
