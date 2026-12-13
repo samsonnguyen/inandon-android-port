@@ -1,5 +1,7 @@
 # Building and verifying InAndOn 2.36 for ARM64
 
+The [v2.36-arm64.2 release](https://github.com/samsonnguyen/inandon-android-port/releases/tag/v2.36-arm64.2) adds concurrent singer photo loading and reuses downloaded portraits on later visits. The signed APK has SHA-256 `9c0ffd666c581c9d930196f9888bd7d8d3a45b611c0875b002947915c5b9d7a9`. [Portrait source and performance tests](player-api.md#singer-photos)
+
 The [v2.36-arm64.1 release APK](https://github.com/samsonnguyen/inandon-android-port/releases/tag/v2.36-arm64.1) preserves the stock package name, version, launcher and support-library component factory. It starts `MyApplication` directly and packages the translated ARM64 handwriting engine. The handwriting panel uses its parent’s design width so both views scale together. APK SHA-256 is `65dafa72391c60a9327642cf93736b692e5ad199c1e548208c96093cd2746db3`. APK Signature Schemes v2 and v3 verify.
 
 ## Application recovery
