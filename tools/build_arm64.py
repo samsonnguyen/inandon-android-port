@@ -1,0 +1,110 @@
+"""Package the 2.36 resources, application DEX, and ARM64 handwriting stub."""
+import argparse
+import hashlib
+import os
+import re
+import struct
+import subprocess
+import tempfile
+import zlib
+from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile
+
+from inspect_startup import ACTIVITY, APPLICATION, defined_classes, word
+from inspect_runtime_dex import methods, uleb
+
+
+ROOT = Path(__file__).resolve().parents[1]
+STOCK = ROOT / "apks/Phone_VODSK_V2.36_20260402.apk"
+STOCK_SHA256 = "2cc923d1ecfde30a96dcf80038ddee10c265ef2e199e2f7657d62b1c05f71a5e"
+SHELL_ASSETS = {
+    "assets/t86", "assets/t86_64", "assets/tosversion",
+    "assets/o0oooOO0ooOo.dat", "assets/0OO00l111l1l",
+}
+
+
+def application_manifest(manifest):
+    # This stock AXML uses a UTF-16 string pool. Keep all pool offsets and
+    # resource IDs intact by replacing just the shorter application name.
+    def entry(name):
+        return struct.pack("<H", len(name)) + name.encode("utf-16le") + b"\0\0"
+
+    for original, replacement in [
+        ("MyWrapperProxyApplication", "MyApplication"),
+        ("android.support.v4.app.CoreComponentFactory", "android.app.AppComponentFactory"),
+    ]:
+        old = entry(original)
+        new = entry(replacement)
+        if manifest.count(old) != 1:
+            raise ValueError(f"unexpected stock manifest entry: {original}")
+        manifest = manifest.replace(old, new.ljust(len(old), b"\0"))
+    return manifest
+
+
+def application_dex(path):
+    dex = bytearray(path.read_bytes())
+    if dex[:8] != b"dex\n037\0" or word(dex, 32) != len(dex):
+        raise ValueError("expected a standalone 2.36 application DEX")
+    verified = set()
+    for index, name in enumerate(defined_classes(bytes(dex))):
+        if name not in (ACTIVITY, APPLICATION):
+            continue
+        offset = word(dex, word(dex, 100) + 32 * index + 24)
+        for method, _, code in methods(dex, offset):
+            name_index = word(dex, word(dex, 92) + 8 * method + 4)
+            _, start = uleb(dex, word(dex, word(dex, 60) + 4 * name_index))
+            if dex[start:start + 9] == b"onCreate\0" and code:
+                size = 2 * word(dex, code + 12)
+                if any(dex[code + 16:code + 16 + size]):
+                    verified.add(name)
+    if verified != {ACTIVITY, APPLICATION}:
+        raise ValueError("both startup classes need an executable onCreate body")
+    dex[12:32] = hashlib.sha1(dex[32:]).digest()
+    struct.pack_into("<I", dex, 8, zlib.adler32(dex[12:]))
+    return dex
+
+
+def build(dex_path, output, keystore):
+    if hashlib.sha256(STOCK.read_bytes()).hexdigest() != STOCK_SHA256:
+        raise ValueError("unexpected stock APK")
+    if output.resolve() in {STOCK.resolve(), dex_path.resolve(), keystore.resolve()}:
+        raise ValueError("output must be separate from the build inputs")
+    dex = application_dex(dex_path)
+    stub = (ROOT / "arm64-handwriting/libScHw.so").read_bytes()
+    if stub[:6] != b"\x7fELF\x02\x01" or struct.unpack_from("<H", stub, 18)[0] != 183:
+        raise ValueError("expected an AArch64 ELF shared library")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=output.parent) as directory:
+        temp = Path(directory)
+        raw = temp / "unsigned.apk"
+        with ZipFile(STOCK) as source, ZipFile(raw, "w") as target:
+            for item in source.infolist():
+                name = item.filename
+                if name == "classes.dex" or name.startswith("lib/") or name in SHELL_ASSETS:
+                    continue
+                if re.fullmatch(r"META-INF/(MANIFEST\.MF|[^/]+\.(SF|RSA|DSA|EC))", name, re.I):
+                    continue
+                data = source.read(item)
+                if name == "AndroidManifest.xml":
+                    data = application_manifest(data)
+                target.writestr(item, data)
+            target.writestr("classes.dex", dex, ZIP_DEFLATED)
+            # The stock manifest requests extraction. Compression ensures the
+            # dynamic linker uses an extracted ELF on both 4K and 16K devices.
+            target.writestr("lib/arm64-v8a/libScHw.so", stub, ZIP_DEFLATED)
+        aligned = temp / "aligned.apk"
+        signed = temp / "signed.apk"
+        subprocess.run(["zipalign", "4", raw, aligned], check=True)
+        subprocess.run(["apksigner", "sign", "--ks", keystore, "--ks-pass",
+                        "env:INANDON_KS_PASS", "--out", signed, aligned], check=True)
+        subprocess.run(["apksigner", "verify", "--verbose", signed], check=True)
+        os.replace(signed, output)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dex", required=True, type=Path)
+    parser.add_argument("--keystore", required=True, type=Path)
+    parser.add_argument("--out", required=True, type=Path)
+    args = parser.parse_args()
+    build(args.dex, args.out, args.keystore)

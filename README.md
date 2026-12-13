@@ -4,11 +4,11 @@ This project investigates running InAndOn’s Music Sing (音乐唱) karaoke rem
 
 ## What works
 
-`arm64-handwriting/libScHw.so` is an experimental ARM64 replacement for the handwriting JNI interface. Initialization and touch events do nothing. Recognition returns an empty Java string. The seven JNI exports passed an ARM64 QEMU smoke test with a simulated JNI environment. Android runtime and karaoke machine integration remain untested.
+[Download the ARM64 test APK](apks/InAndOn-2.36-arm64-test.apk). On an Android 17 API 37 x86-64 emulator with ARM64 translation, Android selected `arm64-v8a`, the original home screen opened, pairing succeeded, and the singer catalog populated from a physical InAndOn. Handwriting currently returns an empty string. The APK is signed with the port project's test key. [Build inputs and test results](research/arm64-test-build.md) · [Singer catalog screenshot](research/arm64-catalog.png)
 
-## Startup blocker
+## Startup implementation
 
-The original application loads `libshell-super.com.ktv.phone.vod.so` during startup. Its JNI entry point registers native methods. The exposed DEX contains the wrapper, while the launcher activity declared in the manifest is absent from the recovered Java sources. The payload and its runtime loading sequence remain unresolved. The small `libshella-4.6.2.2.so` has ELF table offsets beyond the file length in both APKs. There is no installable ARM64 port yet.
+The test build starts `MyApplication` directly using application bytecode present during a stock ARM32 run. Many method bodies are still missing. The original recognizer's ARM64 port is in progress. [Stock startup sequence](research/emulator-startup.md) · [Original handwriting reference](arm64-handwriting/reference/README.md)
 
 ## Repository contents
 
