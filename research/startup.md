@@ -1,6 +1,6 @@
 # How version 2.36 starts
 
-The manifest designates `com.ktv.phone.vod.activity.MainActivity` as the launcher. Android asks the application's class loader to resolve that name when creating the activity. The APK first runs a wrapper Application whose job includes preparing additional code for the loader. The exact native handoff that supplies MainActivity remains unverified. [Android component instantiation](https://developer.android.com/reference/android/app/AppComponentFactory#instantiateActivity(java.lang.ClassLoader,%20java.lang.String,%20android.content.Intent))
+The manifest designates `com.ktv.phone.vod.activity.MainActivity` as the launcher. Android asks the application's class loader to resolve that name when creating the activity. The APK first runs a wrapper Application whose job includes preparing additional code for the loader. On Android 7.1.1 ARM, the startup method trace shows the native library load calling the file-backed MultiDex helper before Android constructs MainActivity. [Android component instantiation](https://developer.android.com/reference/android/app/AppComponentFactory#instantiateActivity(java.lang.ClassLoader,%20java.lang.String,%20android.content.Intent))
 
 ## Evidence from the shipped APK
 
@@ -11,6 +11,6 @@ The manifest designates `com.ktv.phone.vod.activity.MainActivity` as the launche
 5. The packaged bytecode supports two mechanisms for making additional classes visible. The file-backed helpers open DEX files and update a loader or use `CustomerClassLoader.findClass`. The memory-backed helper accepts `ByteBuffer[]`, constructs DEX elements and adds them to the loader's search path. There are Tinker variants as well. Static presence alone does not identify which branch runs on a specific Android release. [File-backed helper](../inandon-re/sources/com/wrapper/proxyapplication/MultiDex.java) · [Custom loader](../inandon-re/sources/com/wrapper/proxyapplication/CustomerClassLoader.java) · [Memory-backed helper](../inandon-re/sources/com/wrapper/proxyapplication/MultiDexForMemoryDex.java)
 6. The 2.36 payload contains the four bytes `dex\n` at offset 35, followed by `ff 30 33 37 00`. A standard DEX 037 header would have `30 33 37 00` immediately after the prefix. This strengthens the association with DEX data. The marker does not establish a complete DEX image or prove that MainActivity is in that asset.
 
-## Runtime verification still needed
+## Runtime verification
 
-A working 32-bit installation provides the baseline. Record whether the stock APK reaches the launcher and what loader or linker messages ordinary Android startup logs actually expose. A successful launch confirms class resolution on that device. It may still leave the choice between the file-backed and memory-backed helpers unknown. For an ARM64 build, the concrete missing input is a compatible implementation of the shell or the app bytecode containing the delegate, activity and dependencies. A no-op JNI shell cannot supply those classes.
+The stock app reached MainActivity.onStart on Android 7.1.1 ARM. The sampled call stacks show when the file-backed loader and delegate run. Filename arguments and the ARM64 implementation remain unresolved. [Emulator results and reproduction steps](emulator-startup.md)
