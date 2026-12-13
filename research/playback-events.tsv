@@ -1,0 +1,398 @@
+seconds	direction	verb	details
+0.000	client	0	-
+0.069	server	select_change	pending=0 played=0 current= pending_ids=
+0.149	server	yc_bc	flag=0
+1.306	server	pause	flag=1
+1.653	server	yc_bc	flag=0
+13.293	server	pause	flag=1
+13.625	server	yc_bc	flag=0
+14.683	server	pause	flag=1
+15.029	server	yc_bc	flag=0
+28.941	server	pause	flag=1
+29.258	server	yc_bc	flag=0
+30.403	server	pause	flag=1
+30.728	server	yc_bc	flag=0
+41.226	server	pause	flag=1
+41.552	server	yc_bc	flag=0
+42.701	server	pause	flag=1
+43.033	server	yc_bc	flag=0
+50.997	client	pause	-
+51.018	server	pause	flag=0
+62.487	client	select_add	song=00016487 mode=0
+62.586	server	select_change	pending=1 played=0 current= pending_ids=00016487
+62.767	server	select_change	pending=0 played=0 current=00016487 pending_ids=
+63.515	client	select_add	song=00008507 mode=0
+63.654	server	select_change	pending=1 played=0 current=00016487 pending_ids=00008507
+64.454	client	select_add	song=34013649 mode=0
+67.682	server	pause	flag=1
+67.990	server	yc_bc	flag=1
+69.075	server	pause	flag=1
+69.474	server	yc_bc	flag=1
+74.757	server	select_change	pending=2 played=0 current=00016487 pending_ids=00008507,34013649
+111.083	client	0	-
+111.162	server	select_change	pending=3 played=0 current= pending_ids=00016487,00008507,34013649
+112.830	client	replay	-
+115.765	server	select_change	pending=2 played=0 current=00016487 pending_ids=00008507,34013649
+117.281	server	pause	flag=1
+117.621	server	yc_bc	flag=1
+118.757	server	pause	flag=1
+119.102	server	yc_bc	flag=1
+138.394	server	pause	flag=1
+138.721	server	yc_bc	flag=1
+139.896	server	pause	flag=1
+140.242	server	yc_bc	flag=1
+150.446	server	pause	flag=1
+150.769	server	yc_bc	flag=1
+151.945	server	pause	flag=1
+152.466	server	yc_bc	flag=1
+162.542	server	pause	flag=1
+162.855	server	yc_bc	flag=1
+163.965	server	pause	flag=1
+164.309	server	yc_bc	flag=1
+195.911	client	pause	-
+195.958	server	pause	flag=0
+197.766	client	pause	-
+197.815	server	pause	flag=1
+198.289	server	pause	flag=1
+198.617	server	yc_bc	flag=1
+199.572	client	vol_dn	-
+199.829	server	pause	flag=1
+200.240	server	yc_bc	flag=1
+201.625	client	vol_up	-
+203.677	client	mute	-
+203.866	server	mute	flag=0
+203.888	server	mute	flag=0
+205.692	client	mute	-
+205.833	server	mute	flag=1
+205.873	server	mute	flag=1
+207.558	client	yc_bc	-
+207.598	server	yc_bc	flag=0
+209.377	client	yc_bc	-
+209.415	server	yc_bc	flag=1
+210.399	server	pause	flag=1
+210.727	server	yc_bc	flag=1
+211.824	server	pause	flag=1
+212.143	server	yc_bc	flag=1
+231.179	server	pause	flag=1
+231.495	server	yc_bc	flag=1
+232.635	server	pause	flag=1
+232.979	server	yc_bc	flag=1
+243.405	server	pause	flag=1
+243.732	server	yc_bc	flag=1
+247.113	client	0	-
+247.204	server	select_change	pending=2 played=0 current=00016487 pending_ids=00008507,34013649
+272.318	server	pause	flag=1
+272.641	server	yc_bc	flag=1
+273.665	server	pause	flag=1
+274.178	server	yc_bc	flag=1
+289.904	client	replay	-
+290.187	server	pause	flag=1
+290.551	server	yc_bc	flag=1
+295.737	client	next	-
+295.751	server	select_change	pending=2 played=1 current= pending_ids=00008507,34013649
+295.802	server	select_change	pending=1 played=1 current=00008507 pending_ids=34013649
+296.411	server	pause	flag=1
+296.757	server	yc_bc	flag=1
+300.534	server	pause	flag=1
+300.865	server	yc_bc	flag=1
+302.151	server	pause	flag=1
+302.527	server	yc_bc	flag=1
+312.638	server	pause	flag=1
+312.975	server	yc_bc	flag=1
+314.162	server	pause	flag=1
+314.506	server	yc_bc	flag=1
+324.755	server	pause	flag=1
+325.082	server	yc_bc	flag=1
+326.376	server	pause	flag=1
+326.712	server	yc_bc	flag=1
+337.010	server	pause	flag=1
+337.331	server	yc_bc	flag=1
+338.222	client	next	-
+338.247	server	select_change	pending=1 played=2 current= pending_ids=34013649
+338.288	server	select_change	pending=0 played=2 current=34013649 pending_ids=
+338.446	server	pause	flag=1
+342.789	server	yc_bc	flag=1
+366.537	server	pause	flag=1
+366.867	server	yc_bc	flag=1
+368.040	server	pause	flag=1
+368.615	server	yc_bc	flag=1
+379.186	client	select_add	song=00015952 mode=0
+379.650	server	select_change	pending=1 played=2 current=34013649 pending_ids=00015952
+379.966	client	select_add	song=00035962 mode=0
+380.054	server	select_change	pending=2 played=2 current=34013649 pending_ids=00015952,00035962
+380.754	client	select_add	song=00008507 mode=1
+380.834	server	select_change	pending=3 played=2 current=34013649 pending_ids=00008507,00015952,00035962
+385.947	server	pause	flag=1
+386.261	server	yc_bc	flag=1
+387.355	server	pause	flag=1
+387.688	server	yc_bc	flag=1
+464.632	server	pause	flag=1
+464.957	server	yc_bc	flag=1
+465.981	server	pause	flag=1
+466.312	server	yc_bc	flag=1
+505.709	client	0	-
+505.803	server	select_change	pending=4 played=0 current= pending_ids=00008507,34013649,00015952,00035962
+510.209	server	select_change	pending=3 played=0 current=00008507 pending_ids=34013649,00015952,00035962
+510.731	server	pause	flag=1
+511.446	server	yc_bc	flag=1
+511.801	server	pause	flag=1
+512.169	server	yc_bc	flag=1
+522.721	server	pause	flag=1
+523.045	server	yc_bc	flag=1
+524.174	server	pause	flag=1
+524.503	server	yc_bc	flag=1
+558.806	client	pause	-
+558.837	server	pause	flag=0
+559.756	client	pause	-
+559.803	server	pause	flag=1
+560.787	client	vol_dn	-
+561.705	client	vol_up	-
+562.639	client	mute	-
+562.821	server	mute	flag=0
+562.877	server	mute	flag=0
+563.579	client	mute	-
+563.692	server	mute	flag=1
+563.744	server	mute	flag=1
+564.534	client	yc_bc	-
+564.565	server	yc_bc	flag=0
+565.520	client	yc_bc	-
+565.545	server	yc_bc	flag=1
+568.645	server	pause	flag=1
+568.970	server	yc_bc	flag=1
+570.097	server	pause	flag=1
+570.433	server	yc_bc	flag=1
+589.785	server	pause	flag=1
+590.104	server	yc_bc	flag=1
+591.201	server	pause	flag=1
+591.540	server	yc_bc	flag=1
+614.091	client	next	-
+614.114	server	select_change	pending=3 played=1 current= pending_ids=34013649,00015952,00035962
+614.176	server	select_change	pending=2 played=1 current=34013649 pending_ids=00015952,00035962
+614.379	server	pause	flag=1
+614.745	server	yc_bc	flag=1
+616.292	server	pause	flag=1
+616.627	server	yc_bc	flag=1
+617.305	client	next	-
+617.597	server	select_change	pending=2 played=2 current= pending_ids=00015952,00035962
+617.652	server	select_change	pending=1 played=2 current=00015952 pending_ids=00035962
+617.772	server	pause	flag=1
+620.406	client	next	-
+620.432	server	select_change	pending=1 played=3 current= pending_ids=00035962
+620.481	server	select_change	pending=0 played=3 current=00035962 pending_ids=
+622.196	server	pause	flag=1
+622.557	server	yc_bc	flag=1
+623.539	client	next	-
+623.559	server	select_change	pending=0 played=4 current= pending_ids=
+623.897	server	pause	flag=1
+624.227	server	yc_bc	flag=0
+628.947	server	pause	flag=1
+629.276	server	yc_bc	flag=0
+630.503	server	pause	flag=1
+630.840	server	yc_bc	flag=0
+642.218	server	pause	flag=1
+642.549	server	yc_bc	flag=0
+643.674	server	pause	flag=1
+644.021	server	yc_bc	flag=0
+698.250	server	pause	flag=1
+698.575	server	yc_bc	flag=0
+699.813	server	pause	flag=1
+700.201	server	yc_bc	flag=0
+710.280	server	pause	flag=1
+710.609	server	yc_bc	flag=0
+711.679	server	pause	flag=1
+711.998	server	yc_bc	flag=0
+723.953	server	pause	flag=1
+724.281	server	yc_bc	flag=0
+725.347	server	pause	flag=1
+725.724	server	yc_bc	flag=0
+736.041	server	pause	flag=1
+736.368	server	yc_bc	flag=0
+737.511	server	pause	flag=1
+737.880	server	yc_bc	flag=0
+749.080	server	pause	flag=1
+749.420	server	yc_bc	flag=0
+750.506	server	pause	flag=1
+750.849	server	yc_bc	flag=0
+761.193	server	pause	flag=1
+761.518	server	yc_bc	flag=0
+762.621	server	pause	flag=1
+762.973	server	yc_bc	flag=0
+774.263	server	pause	flag=1
+774.593	server	yc_bc	flag=0
+775.757	server	pause	flag=1
+776.109	server	yc_bc	flag=0
+815.175	server	pause	flag=1
+815.508	server	yc_bc	flag=0
+816.495	server	pause	flag=1
+816.851	server	yc_bc	flag=0
+832.009	server	pause	flag=1
+832.333	server	yc_bc	flag=0
+833.512	server	pause	flag=1
+833.851	server	yc_bc	flag=0
+845.279	server	pause	flag=1
+845.598	server	yc_bc	flag=0
+846.746	server	pause	flag=1
+847.107	server	yc_bc	flag=0
+857.561	server	pause	flag=1
+857.891	server	yc_bc	flag=0
+858.987	server	pause	flag=1
+859.334	server	yc_bc	flag=0
+869.735	server	pause	flag=1
+870.056	server	yc_bc	flag=0
+871.174	server	pause	flag=1
+871.525	server	yc_bc	flag=0
+915.549	server	pause	flag=1
+915.862	server	yc_bc	flag=0
+917.010	server	pause	flag=1
+917.353	server	yc_bc	flag=0
+945.068	server	pause	flag=1
+945.405	server	yc_bc	flag=0
+946.479	server	pause	flag=1
+946.830	server	yc_bc	flag=0
+959.197	server	pause	flag=1
+959.516	server	yc_bc	flag=0
+960.728	server	pause	flag=1
+961.086	server	yc_bc	flag=0
+989.365	server	pause	flag=1
+989.697	server	yc_bc	flag=0
+990.742	server	pause	flag=1
+991.109	server	yc_bc	flag=0
+1002.891	server	pause	flag=1
+1003.215	server	yc_bc	flag=0
+1004.358	server	pause	flag=1
+1004.692	server	yc_bc	flag=0
+1019.213	server	pause	flag=1
+1019.538	server	yc_bc	flag=0
+1020.607	server	pause	flag=1
+1020.941	server	yc_bc	flag=0
+1054.511	client	select_add	song=00016487 mode=0
+1054.692	server	select_change	pending=1 played=4 current= pending_ids=00016487
+1054.853	server	select_change	pending=0 played=4 current=00016487 pending_ids=
+1055.129	server	pause	flag=1
+1055.475	server	yc_bc	flag=1
+1057.454	client	select_add	song=00008507 mode=0
+1057.551	server	select_change	pending=1 played=4 current=00016487 pending_ids=00008507
+1086.434	server	pause	flag=1
+1086.760	server	yc_bc	flag=1
+1091.475	server	pause	flag=1
+1091.478	server	yc_bc	flag=1
+1098.549	server	pause	flag=1
+1098.876	server	yc_bc	flag=1
+1099.945	server	pause	flag=1
+1100.295	server	yc_bc	flag=1
+1110.956	server	pause	flag=1
+1111.282	server	yc_bc	flag=1
+1112.483	server	pause	flag=1
+1112.827	server	yc_bc	flag=1
+1152.315	client	0	-
+1152.439	server	select_change	pending=2 played=0 current= pending_ids=00016487,00008507
+1157.496	server	select_change	pending=1 played=0 current=00016487 pending_ids=00008507
+1158.421	server	pause	flag=1
+1158.829	server	yc_bc	flag=1
+1162.752	server	pause	flag=1
+1163.098	server	yc_bc	flag=1
+1164.386	server	pause	flag=1
+1164.711	server	yc_bc	flag=1
+1200.461	server	pause	flag=1
+1200.784	server	yc_bc	flag=1
+1201.946	server	pause	flag=1
+1202.282	server	yc_bc	flag=1
+1212.967	server	pause	flag=1
+1213.304	server	yc_bc	flag=1
+1214.386	server	pause	flag=1
+1214.749	server	yc_bc	flag=1
+1229.347	server	pause	flag=1
+1229.667	server	yc_bc	flag=1
+1230.714	server	pause	flag=1
+1231.057	server	yc_bc	flag=1
+1241.598	server	pause	flag=1
+1269.248	client	0	-
+1269.347	server	select_change	pending=2 played=0 current= pending_ids=00016487,00008507
+1274.360	server	select_change	pending=1 played=0 current=00016487 pending_ids=00008507
+1275.138	server	pause	flag=1
+1275.618	server	yc_bc	flag=1
+1290.245	server	pause	flag=1
+1290.564	server	yc_bc	flag=1
+1291.721	server	pause	flag=1
+1292.070	server	yc_bc	flag=1
+1303.095	server	pause	flag=1
+1303.419	server	yc_bc	flag=1
+1304.538	server	pause	flag=1
+1304.903	server	yc_bc	flag=1
+1316.277	server	pause	flag=1
+1316.609	server	yc_bc	flag=1
+1317.796	server	pause	flag=1
+1318.136	server	yc_bc	flag=1
+1328.619	server	pause	flag=1
+1328.943	server	yc_bc	flag=1
+1330.179	server	pause	flag=1
+1330.530	server	yc_bc	flag=1
+1341.754	server	pause	flag=1
+1342.075	server	yc_bc	flag=1
+1343.183	server	pause	flag=1
+1343.519	server	yc_bc	flag=1
+1355.607	server	pause	flag=1
+1355.934	server	yc_bc	flag=1
+1357.009	server	pause	flag=1
+1357.348	server	yc_bc	flag=1
+1392.435	server	pause	flag=1
+1392.779	server	yc_bc	flag=1
+1393.876	server	pause	flag=1
+1394.211	server	yc_bc	flag=1
+1405.974	server	pause	flag=1
+1406.300	server	yc_bc	flag=1
+1407.557	server	pause	flag=1
+1407.907	server	yc_bc	flag=1
+1425.389	server	pause	flag=1
+1425.713	server	yc_bc	flag=1
+1426.773	server	pause	flag=1
+1427.121	server	yc_bc	flag=1
+1455.125	server	pause	flag=1
+1455.448	server	yc_bc	flag=1
+1456.487	server	pause	flag=1
+1456.834	server	yc_bc	flag=1
+1495.028	server	pause	flag=1
+1495.343	server	yc_bc	flag=1
+1496.471	server	pause	flag=1
+1496.813	server	yc_bc	flag=1
+1507.221	server	pause	flag=1
+1507.533	server	yc_bc	flag=1
+1508.693	server	pause	flag=1
+1509.025	server	yc_bc	flag=1
+1521.788	server	pause	flag=1
+1522.098	server	yc_bc	flag=1
+1523.197	server	pause	flag=1
+1523.544	server	yc_bc	flag=1
+1533.983	server	pause	flag=1
+1534.317	server	yc_bc	flag=1
+1535.475	server	pause	flag=1
+1535.818	server	yc_bc	flag=1
+1552.212	server	pause	flag=1
+1552.541	server	yc_bc	flag=1
+1553.688	server	pause	flag=1
+1554.028	server	yc_bc	flag=1
+1598.077	server	pause	flag=1
+1598.393	server	yc_bc	flag=1
+1599.534	server	pause	flag=1
+1599.886	server	yc_bc	flag=1
+1610.190	server	pause	flag=1
+1610.521	server	yc_bc	flag=1
+1611.698	server	pause	flag=1
+1612.041	server	yc_bc	flag=1
+1624.416	server	pause	flag=1
+1624.732	server	yc_bc	flag=1
+1625.899	server	pause	flag=1
+1626.247	server	yc_bc	flag=1
+1642.971	client	next	-
+1642.991	server	select_change	pending=1 played=1 current= pending_ids=00008507
+1643.037	server	select_change	pending=0 played=1 current=00008507 pending_ids=
+1643.259	server	pause	flag=1
+1643.591	server	yc_bc	flag=1
+1645.339	server	pause	flag=1
+1645.652	server	yc_bc	flag=1
+1646.813	server	pause	flag=1
+1647.172	server	yc_bc	flag=1
+1659.488	server	pause	flag=1
+1659.814	server	yc_bc	flag=1
+1660.038	client	next	-
+1660.060	server	select_change	pending=0 played=2 current= pending_ids=

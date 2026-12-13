@@ -17,22 +17,24 @@ from inspect_runtime_dex import methods, uleb
 ROOT = Path(__file__).resolve().parents[1]
 STOCK = ROOT / "apks/Phone_VODSK_V2.36_20260402.apk"
 STOCK_SHA256 = "2cc923d1ecfde30a96dcf80038ddee10c265ef2e199e2f7657d62b1c05f71a5e"
+# Signature from the stock runtime DEX header, covering bytes from offset 32.
+STOCK_DEX_SIGNATURE = bytes.fromhex("35463fe8cabdf97dced3ab2489102efb7d9c8729")
 SHELL_ASSETS = {
     "assets/t86", "assets/t86_64", "assets/tosversion",
     "assets/o0oooOO0ooOo.dat", "assets/0OO00l111l1l",
 }
 
 
-def application_manifest(manifest):
+def application_manifest(manifest, complete):
     # This stock AXML uses a UTF-16 string pool. Keep all pool offsets and
     # resource IDs intact by replacing just the shorter application name.
     def entry(name):
         return struct.pack("<H", len(name)) + name.encode("utf-16le") + b"\0\0"
 
-    for original, replacement in [
-        ("MyWrapperProxyApplication", "MyApplication"),
-        ("android.support.v4.app.CoreComponentFactory", "android.app.AppComponentFactory"),
-    ]:
+    replacements = [("MyWrapperProxyApplication", "MyApplication")]
+    if not complete:
+        replacements.append(("android.support.v4.app.CoreComponentFactory", "android.app.AppComponentFactory"))
+    for original, replacement in replacements:
         old = entry(original)
         new = entry(replacement)
         if manifest.count(old) != 1:
@@ -86,7 +88,7 @@ def build(dex_path, output, keystore):
                     continue
                 data = source.read(item)
                 if name == "AndroidManifest.xml":
-                    data = application_manifest(data)
+                    data = application_manifest(data, dex[12:32] == STOCK_DEX_SIGNATURE)
                 target.writestr(item, data)
             target.writestr("classes.dex", dex, ZIP_DEFLATED)
             # The stock manifest requests extraction. Compression ensures the

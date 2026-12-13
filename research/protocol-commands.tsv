@@ -1,0 +1,147 @@
+direction	verb	static_reference	app_log	captured_ws_ports
+client	0	WebSend	yes	8765
+client	99	-	yes	8765
+client	back	Command.Client.KEY_BACK	-	-
+client	cloud_del	Command.Client.CLOUD_DEL, WebSend	-	-
+client	cloud_first	Command.Client.CLOUD_FIRST, WebSend	-	-
+client	cloud_list	Command.Client.CLOUD_LIST, WebSend	yes	8765
+client	cloud_redownload	Command.Client.CLOUD_REDOWNLOAD, WebSend	-	-
+client	collect_add	Command.Client.COLLECT_ADD, WebSend	-	-
+client	collect_addsong_qm	WebSend	-	-
+client	collect_albums	Command.Client.COLLECT_ALBUMS, WebSend	-	-
+client	collect_category_qm	WebSend	-	-
+client	collect_count	Command.Client.COLLECT_COUNT	-	-
+client	collect_del	Command.Client.COLLECT_DEL, WebSend	-	-
+client	collect_get_allsong_qm	WebSend	yes	8765
+client	collect_list	Command.Client.COLLECT_LIST, WebSend	-	-
+client	collect_list_page_qm	WebSend	-	-
+client	collect_login	Command.Client.COLLECT_LOGIN, WebSend	-	-
+client	collect_name	Command.Client.COLLECT_NAME	-	-
+client	collect_query	Command.Client.COLLECT_QUERY	-	-
+client	collect_songs	Command.Client.COLLECT_SONGS, WebSend	-	-
+client	collect_spell	Command.Client.COLLECT_SPELL	-	-
+client	collect_tw_pell	Command.Client.COLLECT_TWSPELL	-	-
+client	device_qm	WebSend	yes	8765
+client	down	Command.Client.KEY_DOWN	-	-
+client	drink_call_address	Command.Client.DRINK_CALL_ADDRESS, WebSend	-	-
+client	get_config	Command.Client.GET_CONFIG, WebSend	yes	8765
+client	get_logo	Command.Client.GET_LOGO, WebSend	yes	8765
+client	home	Command.Client.KEY_HOME	-	-
+client	lang	Command.Client.LANG, WebSend	-	-
+client	left	Command.Client.KEY_LEFT	-	-
+client	menu	Command.Client.KEY_MENU	-	-
+client	mic_add	Command.Client.KEY_MIC_ADD	-	-
+client	mic_remove	Command.Client.KEY_MIC_REMOVE	-	-
+client	mute	Command.Client.KEY_MUTE, Command.Client.Mute, WebSend	yes	8765
+client	new_song_month	Command.Client.NEW_SONG_MONTH, WebSend	-	-
+client	next	Command.Client.Next, WebSend	yes	8765
+client	ok	Command.Client.KEY_OK	-	-
+client	pause	Command.Client.Pause, WebSend	yes	8765
+client	playlist_song	Command.Client.PLAYLIST_SONG, WebSend	-	-
+client	qf_biaoqing	Command.Client.QF_BIAOQING, WebSend	-	-
+client	qf_changjing	Command.Client.QF_CHANGJING, WebSend	-	-
+client	qf_danmu	Command.Client.QF_DANMU, WebSend	-	-
+client	qf_dengkong	Command.Client.QF_DENGKONG, WebSend	-	-
+client	qf_tuya	Command.Client.QF_TUYA, WebSend	-	-
+client	qf_xianhua	Command.Client.QF_XIANHUA, WebSend	-	-
+client	qf_yinxiao	Command.Client.QF_YINXIAO, Command.Client.VOL_TONE, WebSend	-	-
+client	record_del	Command.Client.RECORD_DEL, WebSend	-	-
+client	record_end	Command.Client.RECORD_END, WebSend	-	-
+client	record_list	Command.Client.RECORD_LIST, WebSend	yes	8765
+client	record_play	Command.Client.RECORD_PLAY, WebSend	-	-
+client	record_restart	Command.Client.RECORD_RESTART, WebSend	-	-
+client	record_start	Command.Client.RECORD_START, WebSend	-	-
+client	replay	Command.Client.Replay, WebSend	yes	8765
+client	right	Command.Client.KEY_RIGHT	-	-
+client	select_add	Command.Client.SELECT_ADD, WebSend	yes	8765
+client	select_add_qm_free	WebSend	-	-
+client	select_delete	Command.Client.SELECT_DELETE, WebSend	-	-
+client	select_query	Command.Client.SELECT_QUERY, WebSend	yes	8765
+client	select_replay	Command.Client.SELECT_REPLAY, WebSend	-	-
+client	select_update_xh	Command.Client.SELECT_UPDATE_XH, WebSend	-	-
+client	setting_info	Command.Client.SETTING_INFO, WebSend	yes	8765
+client	shutdown	Command.Client.MESSAGE_SHUTDOWN	-	-
+client	singer_clean_query_qm	Command.Client.SINGER_CLEAN_QUERY_QM, WebSend	-	-
+client	singer_count	Command.Client.SINGER_COUNT	yes	8765
+client	singer_name	Command.Client.SINGER_NAME	-	-
+client	singer_query	Command.Client.SINGER_QUERY	yes	8765
+client	singer_spell	Command.Client.SINGER_SPELL	-	-
+client	singer_twspell	Command.Client.SINGER_TWSPELL	-	-
+client	song_clean_query_qm	Command.Client.SONG_CLEAN_QUERY_QM, WebSend	-	-
+client	song_count	Command.Client.SONG_COUNT	yes	8765
+client	song_name	Command.Client.SONG_NAME	-	-
+client	song_query	Command.Client.SONG_QUERY	yes	8765
+client	song_search_hint_qm	WebSend	-	-
+client	song_spell	Command.Client.SONG_SPELL	-	-
+client	song_twspell	Command.Client.SONG_TWSPELL	-	-
+client	sync_data	Command.Client.SYNC_DATA, WebSend	yes	8765
+client	tone_dn	Command.Client.MESSAGE_TUNING_DOWN, Command.Client.ToneDn	-	-
+client	tone_reset	Command.Client.MESSAGE_TUNING_RESET, Command.Client.ToneReset	-	-
+client	tone_up	Command.Client.MESSAGE_TUNING_UP, Command.Client.ToneUp	-	-
+client	top_song_json	Command.Client.TOP_SONG_JSON, WebSend	-	-
+client	up	Command.Client.KEY_UP	-	-
+client	usbsong_get	Command.Client.USBSONG_GET, WebSend	yes	8765
+client	usbsong_play	Command.Client.USBSONG_PLAY, WebSend	-	-
+client	video_scale	Command.Client.VideoScale, WebSend	-	-
+client	voice	Command.Client.Voice, WebSend	-	-
+client	vol_dn	Command.Client.VolDn, WebSend	yes	8765
+client	vol_up	Command.Client.VolUp, WebSend	yes	8765
+client	volume_add	Command.Client.KEY_VOLUME_ADD	-	-
+client	volume_remove	Command.Client.KEY_VOLUME_REMOVE	-	-
+client	yc_bc	Command.Client.YcBc, WebSend	yes	8765
+client	youtube_play	Command.Client.YOUTUBE_PLAY, WebSend	-	-
+client	youtube_query	Command.Client.YOUTUBE_QUERY, WebSend	-	-
+client	zk_gongfang	Command.Client.ZK_GONGFANG, WebSend	-	-
+server	cloud_change	Command.Server.CLOUD_CHANGE, WebRecv.handlerMsg	yes	-
+server	cloud_list	WebSend.handlerMsg	yes	8765
+server	cloud_progress	Command.Server.CLOUD_PROGRESS, WebRecv.handlerMsg	yes	-
+server	collect_addsong_qm	Command.Server.COLLECT_ADDSONG_QM, WebSend.handlerMsg	-	-
+server	collect_albums	WebSend.handlerMsg	-	-
+server	collect_category_qm	Command.Server.COLLECT_CATEGORY_QM, WebSend.handlerMsg	-	-
+server	collect_change	Command.Server.COLLECT_CHANGE, WebRecv.handlerMsg	-	-
+server	collect_count	WebSend.handlerMsg	-	-
+server	collect_get_allsong_qm	Command.Server.COLLECT_GET_ALLSONG_QM, WebSend.handlerMsg	-	-
+server	collect_list	WebSend.handlerMsg	-	-
+server	collect_list_page_qm	Command.Server.COLLECT_LIST_PAGE_QM, WebSend.handlerMsg	-	-
+server	collect_login	WebSend.handlerMsg	-	-
+server	collect_query	WebSend.handlerMsg	-	-
+server	collect_songs	WebSend.handlerMsg	-	-
+server	device_qm	Command.Server.DEVICE_QM, WebRecv.handlerMsg	-	-
+server	drink_call_address	WebSend.handlerMsg	-	-
+server	get_config	WebSend.handlerMsg	yes	8765
+server	get_config_qm	Command.Server.GET_CONFIG_QM, WebSend.handlerMsg	-	-
+server	get_logo	WebSend.handlerMsg	-	-
+server	mute	Command.Server.Mute, WebRecv.handlerMsg	yes	8765
+server	new_song_month	WebSend.handlerMsg	-	-
+server	pause	Command.Server.Pause, WebRecv.handlerMsg	yes	8765
+server	phone_url	-	yes	8765
+server	record_change	Command.Server.RECORD_CHANGE, WebRecv.handlerMsg	-	-
+server	record_list	WebSend.handlerMsg	yes	8765
+server	record_start	WebSend.handlerMsg	-	-
+server	record_status	Command.Server.RECORD_STATUE, WebRecv.handlerMsg	-	-
+server	remote	WebManager2.onMessage	-	-
+server	select_add_qm_free	Command.Server.SELECT_ADD_QM_FREE	-	-
+server	select_change	Command.Server.SELECT_CHANGE, WebRecv.handlerMsg	yes	8765
+server	select_query	WebSend.handlerMsg	yes	8765
+server	setting_info	WebRecv.handlerMsg	yes	8765
+server	singer_count	WebSend.handlerMsg	yes	8765
+server	singer_name	WebSend.handlerMsg	-	-
+server	singer_query	WebSend.handlerMsg	yes	8765
+server	singer_query_qm	Command.Server.SINGER_QUERY_QM, WebSend.handlerMsg	-	-
+server	singer_spell	WebSend.handlerMsg	-	-
+server	singer_twspell	WebSend.handlerMsg	-	-
+server	song_count	WebSend.handlerMsg	yes	8765
+server	song_name	WebSend.handlerMsg	-	-
+server	song_query	WebSend.handlerMsg	yes	8765
+server	song_query_qm	Command.Server.SONG_QUERY_QM, WebSend.handlerMsg	-	-
+server	song_search_hint_qm	Command.Server.SONG_SEARCH_HINT_QM, WebSend.handlerMsg	-	-
+server	song_spell	WebSend.handlerMsg	-	-
+server	song_twspell	WebSend.handlerMsg	-	-
+server	top_song_json	WebSend.handlerMsg	-	-
+server	usbsong_change	Command.Server.USBSONG_CHANGE, WebRecv.handlerMsg	-	-
+server	usbsong_get	WebSend.handlerMsg	yes	8765
+server	video_scale	Command.Server.VideoScale, WebRecv.handlerMsg	-	-
+server	vol_dn	Command.Server.VolDn	-	-
+server	vol_up	Command.Server.VolUp	-	-
+server	yc_bc	Command.Server.YcBc, WebRecv.handlerMsg	yes	8765
+server	youtube_query	WebSend.handlerMsg	-	-

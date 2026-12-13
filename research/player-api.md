@@ -1,0 +1,98 @@
+# InAndOn 2.36 player API
+
+This reference describes the local connection between Music Sing 2.36 on an Android 17 emulator and one physical InAndOn player. The [command index](protocol-commands.tsv) has one row per direction and verb. Of 146 entries, 41 appeared in the app log and 39 of those were also decoded from packets. Two cloud notifications preceded the packet capture. The remaining entries come from the recovered application code. Firmware support for those entries is open. External services, including the destination advertised by `phone_url`, were outside the player-filtered capture.
+
+## Connection and framing
+
+| Connection | Evidence and purpose |
+| --- | --- |
+| `ws://<player>:8765/ws` | The phone sent HTTP `GET /ws`, received `101 Switching Protocols`, then exchanged WebSocket text frames for session setup, catalog queries, queue updates and playback controls. |
+| `ws://<player>:1100/ws` | The same upgrade succeeded. No application text payload was decoded on this port during these actions. In the code, `WebManager2` connects to the remote-control URL, sends keyboard-style commands and recognizes `server:remote`. A keypress/reply exchange on this socket remains unverified. |
+
+The envelope is `client:<verb>[:<arg>...]` or `server:<verb>[:<arg>...]`. A colon delimits outer arguments and often separates successive result rows. A vertical bar separates fields inside a row. Preserve leading zeros in catalog IDs, Unicode titles, and empty fields including the final one. An empty current-song field is valid during a transition. The app's Java split drops trailing empty strings, so a compatible reader should accept both absent and empty optional tails.
+
+In `CommandUtil`, the generic outbound outer-field builder strips colons from individual arguments. The nested builder encodes a literal vertical bar as U+001F and its reader decodes it after splitting. Individual schemas can add escaping. For example, YouTube metadata encodes a literal colon as U+001E. QM catalog code can join filter groups with `&&`. The ordinary catalog traffic below used one filter group.
+
+`WebManager.handlerMsg` gives the incoming message to `WebSend.handlerMsg` first. The latter matches a pending callback by verb. `WebRecv.handlerMsg` processes unsolicited messages such as `select_change`. No request ID appeared in these ordinary queries. A single tap can produce multiple asynchronous updates, and a reconnect can republish state. For toggles, use the reported state when updating the control.
+
+## Session and background messages
+
+| Exchange | Observed shape and interpretation |
+| --- | --- |
+| Hello and keepalive | `client:0_<connection-key>` at sync and `client:99\|<connection-key>` about every 10 seconds during steady state. Connection keys are omitted here. |
+| Initialization | The app issued `sync_data`, `get_config`, `get_logo`, `setting_info`, `device_qm`, `collect_get_allsong_qm`, `cloud_list`, `record_list` and `usbsong_get` without arguments. Independent requests can arrive in different orders. |
+| `get_config` | Response contained two pipe-delimited groups (20 and 18 fields in this capture). The client parser also accepts an optional third outer argument. |
+| `setting_info` | Captured layout was `server:setting_info:<play>:<sound>:<vocal>:<private QR data>:<number>:<capabilities>`. The ordinary firmware branch reads the last field here as a bitmask. Declared bits are 1 shutdown, 2 remote control, 4 speech, 16 Taiwan spelling, and 32 microphone control. Other layouts exist. The stock parser reads optional indexes 7 and 8 with off-by-one length checks. One short response produced a caught bounds error during testing. |
+| `phone_url` | Unsolicited `server:phone_url:0:<private URL>`. The capture establishes advertisement only. |
+| Cloud list and progress | `server:cloud_list:` or repeated rows of `songId\|title\|singer\|playFlag[\|language]`. The app also logged `server:cloud_progress` with positional fields and `server:cloud_change` without arguments. The receive handler forwards fields three and four of the full frame (zero-based) to its progress event. |
+| Recordings and USB | Empty `server:record_list:` and `server:usbsong_get:` were observed. The static recording parser expects nonempty rows of `instanceId\|songId\|title\|singer`. |
+| Requests with no matched reply in this run | The client sent `get_logo`, `device_qm`, `collect_get_allsong_qm` and `sync_data`. No same-verb response appeared in the observed traffic. Startup also yielded separate state pushes. |
+
+## Catalog
+
+`song_count` and `song_query` carry one nested filter. The ordinary 19 fields in order are offset, limit, song ID, spelling, character count (`zs`), title, singer, type, language, new-song filter, cloud filter, dance type, score filter, HD filter, sort type, three rank flags, and Taiwan spelling. The `isKjb` branch inserts an additional time filter. Singer requests use ten fields in order: offset, limit, singer ID, name, type, nationality, pinyin, character count, cloud filter and Taiwan spelling.
+
+```text
+client:song_count:0|8|||0|||||-1|-1|-1|-1|-1|1|0|0|0|
+client:song_query:0|56|||0|||||-1|-1|-1|-1|-1|4|0|0|0|
+client:singer_query:0|56|-1|||||0|-1|
+```
+
+Both song and singer count replies contain the total. Their query replies start with the total, followed by colon-separated result rows. Eight song entries appeared on the first screen. The app requested batches of 56, including a request starting at offset 8. The machine reported 680,025 songs and 58,984 singers during testing. These counts describe this player's catalog at the time.
+
+| Row | Fields in wire order |
+| --- | --- |
+| Song result | `songId\|title\|singer\|language\|type\|cloud\|new\|danceType\|score[\|filename]` |
+| Singer result | `singerId\|name\|type\|picture\|nationality\|cloud` |
+| Selected song | `instanceId\|songId\|title\|singer\|language\|type[\|playFlag]` |
+
+## Queue and playback controls
+
+| Action | Request and player response |
+| --- | --- |
+| Append or priority add | `client:select_add:<songId>:0` appends. Mode `1` inserted the new song at the head of the pending queue while the current song stayed the same. The player pushed `select_change`. |
+| Read current state | `server:select_change:<pendingCount>:<playedCount>:<currentRow>:<pendingIds>`. Pending IDs are pipe-delimited catalog IDs. The instance ID in the current row identifies a queue entry and differs from its catalog ID. An idle example is `server:select_change:0:4::`. |
+| List pending songs or history | `client:select_query:<offset>:<limit>:<kind>`. The popup requested `0:7:1` for pending songs and `0:7:3` for history. The response is `server:select_query:<selectedRow>:...`, with no total before the rows. The player returned records even when the phone popup drew blank rows. Its now-playing label did update. Row deletion and row-level reordering remain unverified. |
+| Skip | `client:next` was followed by a transitional empty current song, an incremented played count, and a new current song. One change reached the new current row in about 66 ms. |
+| Pause and resume | Each press sent `client:pause`. The player reported `server:pause:0` for pause and `server:pause:1` for resume. It can also report `1` while idle. Use the current row for song identity. |
+| Mute and unmute | Each press sent `client:mute`. Responses included `server:mute:0:0` and `server:mute:1:50`. The stock handler uses the first value as the sound-enabled flag. |
+| Vocal mode | Each press sent `client:yc_bc`. The player reported both `server:yc_bc:0` and `server:yc_bc:1`, and the original/accompaniment control updated. |
+| Volume | Both `client:vol_dn` and `client:vol_up` appeared on the wire. The capture had no same-verb response or measured loudness for either action. The trailing value on a mute response does not establish the effect of a volume press. |
+| Replay | `client:replay` appeared on the wire and the player subsequently reported the same song. A restart at time zero requires playhead or audio evidence. |
+
+These selected frames show the difference between the queue snapshot and a row query. The current song was 大海 and two other catalog IDs were pending.
+
+```text
+server:select_change:2:0:1073741824|00016487|大海|张雨生|1|65|2:00008507|34013649
+client:next
+server:select_change:2:1::00008507|34013649
+server:select_change:1:1:1073741825|00008507|西海情歌-HD|刀郎|1|1|2:34013649
+```
+
+A queue row for 朋友别哭-HD contained the text `其他` in the type field. Treating the type or catalog ID as an integer would lose valid data. The stock selected-song parser accepts both.
+
+### Reproducing the blank queue rows
+
+Start with a current song and at least one pending selection. Open 已点 (selected songs), then switch between pending and history. Compare the now-playing label with `select_change`, and compare the rows with the response to `select_query:0:7:1` or `select_query:0:7:3`. The label matched, while rows remained blank with populated replies. The static path is `PopupWindowSelect` → `SelectPageAdapter_SK` → `SelectedDao.getAllSelected` → `WebSend.selectQuery`. On the way back, `CommandUtil.strToSelect` constructs the list and the adapter posts `updateData` to the list view. Which step loses the visible rows remains open.
+
+During the repeat run, the player returned `1073741836|00008507|西海情歌-HD|刀郎|1|1|1` for the single pending row. At the same time the popup showed 大海 playing, a 1/1 page indicator and blank rows. [Queue popup screenshot](arm64-queue-popup.png)
+
+### Unattended playback
+
+In the first run, a `client:next` preceded each of the first two song changes. In the repeat run, 大海 was current and 西海情歌-HD was pending. The app sent no skip, pause or replay for 9 minutes 48 seconds. During that interval two new session handshakes each produced an empty current song and then restored the same 大海 queue entry. The history count reset on the first resync. A later queue read still returned 西海情歌-HD as pending. Automatic advance and uninterrupted audio playback remain unverified. Manual Skip then selected 西海情歌-HD in 66 ms. A final Skip left no current song and zero pending entries.
+
+## Updating the reference
+
+For each new path, record the UI action, request arguments, reply or unsolicited update, resulting player state, and which parts were observable. Keep packet captures, connection keys, QR values and returned device URLs local. Add redacted frame examples here when a field or behavior becomes established. The index includes all verb constants from the two command namespaces, explicit outgoing calls and reply comparisons recognized by the extractor, and verbs observed in the supplied logs and packet data. Dynamic and firmware-specific verbs may extend it.
+
+Extract the current APK's `classes.dex`, decompile the five websocket classes `Command`, `WebSend`, `WebRecv`, `WebManager` and `WebManager2` with JADX, and use their containing directory below. Use a local capture filtered to the player. The PDML and logs contain private data. Supply all retained evidence files for cumulative results or merge new corroboration into the committed table.
+
+```sh
+tshark -r player.pcap -d tcp.port==8765,http -d tcp.port==1100,http \
+  -Y websocket -T pdml > player.private.pdml
+python3 tools/protocol_inventory.py /path/to/decompiled/websocket /tmp/commands.tsv \
+  --log session.private.log --pdml player.private.pdml --ledger /tmp/session-frames.tsv
+python3 tools/playback_timeline.py session.private.log > /tmp/playback-events.tsv
+```
+
+A dash in the index means the corresponding input did not establish that observation. The indexed port refers to decoded WebSocket text. The [session frame ledger](session-frames.tsv) preserves the order, direction and relative timestamp of each recognized app-log message. The [playback timeline](playback-events.tsv) adds catalog IDs, queue counts and control-state changes for the same session. Both omit private session arguments. [Emulator home screen](arm64-home.png)

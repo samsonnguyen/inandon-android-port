@@ -4,11 +4,11 @@ This project investigates running InAndOn’s Music Sing (音乐唱) karaoke rem
 
 ## What works
 
-[Download the ARM64 test APK](apks/InAndOn-2.36-arm64-test.apk). On an Android 17 API 37 x86-64 emulator with ARM64 translation, Android selected `arm64-v8a`, the original home screen opened, pairing succeeded, and the singer catalog populated from a physical InAndOn. Handwriting currently returns an empty string. The APK is signed with the port project's test key. [Build inputs and test results](research/arm64-test-build.md) · [Singer catalog screenshot](research/arm64-catalog.png)
+[Download the ARM64 test APK](apks/InAndOn-2.36-arm64-test.apk). On an Android 17 API 37 emulator with ARM64 translation, the app paired with a physical InAndOn, listed songs and singers, queued and prioritized songs, skipped tracks and switched pause, mute and vocal modes. The queue popup displayed blank rows even though the player supplied their titles. Handwriting returns an empty string. The APK uses the project's test signing key. [Build and test results](research/arm64-test-build.md) · [Player API reference](research/player-api.md) · [Command index](research/protocol-commands.tsv)
 
 ## Startup implementation
 
-The test build starts `MyApplication` directly using application bytecode present during a stock ARM32 run. Many method bodies are still missing. The original recognizer's ARM64 port is in progress. [Stock startup sequence](research/emulator-startup.md) · [Original handwriting reference](arm64-handwriting/reference/README.md)
+The test build starts `MyApplication` directly with the original support-library component factory. The recovered application DEX contains all 33,327 method bodies and matches the signature stored in the stock runtime DEX header. Native handwriting recognition remains open. [Stock startup sequence](research/emulator-startup.md) · [Original handwriting reference](arm64-handwriting/reference/README.md)
 
 ## Repository contents
 
