@@ -23,4 +23,18 @@ Compile the harness with `javac --release 8`, convert its class to a DEX jar wit
 adb -s emulator-5586 shell dalvikvm -cp /data/local/tmp/inandon-handwriting-ref.jar sc.common.lib.ScHw /data/local/tmp/inandon-original-ScHw.so
 ```
 
-The input wrapper allocates 4,096 16-bit values. Each movement appends the low 16 bits of x and y while the current index is less than 4,093. Pen-up uses the same bound and appends `ffff 0000`. Reset sets the index to zero. Recognition works on a copy terminated with `ffff ffff`. These observations and the exact tables provide a starting point for porting the scoring code. The ARM64 stub still returns an empty string.
+The input wrapper allocates 4,096 16-bit values. Each movement appends the low 16 bits of x and y while the current index is less than 4,093. Pen-up uses the same bound and appends `ffff 0000`. Reset sets the index to zero. Recognition works on a copy terminated with `ffff ffff`.
+
+## ARM64 implementation and verification
+
+The port translates the shipped Thumb recognition routines at `0x6688` through `0x924f` to AArch64 instructions during the build. The entry points cover initialization, teardown and recognition, including feature scoring and candidate ranking. The translator verifies the complete input ELF hash before using any code or data. Register arithmetic, flags and table offsets keep their 32-bit meaning. The bridge bounds-checks image accesses and supplies the time and memory functions used by the original code. Both model tables are included byte for byte. [Translator and build](../port/) · [JNI bridge](../ScHw.c)
+
+The AArch64 core under QEMU matched all 24 recorded reference outputs, including candidate order. For the two strokes shaped like 人, requesting five candidates in either mode returned `人个会全今`. A separate Android comparison matched all 200 cases from the stock ARM32 library against the final APK installed on an Android 17 API 37 emulator with ARM64 translation. The suite alternates modes, draws one to twelve strokes, repeats recognition, requests up to 32 candidates, and exercises pen-up and buffer limits. The recorded outputs support parity on these inputs. [Vectors](HandwritingVectors.java) · [Stock outputs](extended-stock.tsv)
+
+To repeat the Android comparison, compile the Java files in this directory against the Android SDK with `javac --release 8`. For the stock guest, use D8 to package `ScHw.class` and `HandwritingVectors.class` together, then run `sc.common.lib.HandwritingVectors` with the original shared library path as its argument in the ARM32 VM. For the ARM64 guest, put only `HandwritingProbe.class` and `HandwritingVectors.class` in the probe DEX so calls resolve to the app’s own JNI class. Package the DEX using the [instrumentation manifest](AndroidManifest.xml), sign it with the same key as the target app and install both APKs. Run the command below and compare its tab-separated rows to `extended-stock.tsv` in order.
+
+```sh
+adb shell am instrument -w lab.inandon.hwprobe/sc.common.lib.HandwritingProbe
+```
+
+The original song-search skin on the 800 × 480 emulator scaled the handwriting panel’s match-parent sentinel to zero pixels. Giving the panel the same design width as its parent restored the writing surface and candidate buttons. Drawing two strokes and tapping 人 exercised the path from the Android touch view through native recognition to the catalog protocol. [Screenshot](../../research/arm64-handwriting.png) · [Catalog messages](../../research/player-api.md#handwritten-title-search)

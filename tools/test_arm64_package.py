@@ -4,7 +4,7 @@ import unittest
 import zlib
 from zipfile import ZipFile
 
-from build_arm64 import ROOT, STOCK, application_manifest
+from build_arm64 import ROOT, STOCK, application_manifest, handwriting_panel
 
 
 QUEUE_DEX_SIGNATURE = bytes.fromhex("0865a463d41eab422702c5917ed1d948562cdd52")
@@ -26,3 +26,21 @@ class PublishedBuildTests(unittest.TestCase):
             native = [name for name in built.namelist() if name.startswith("lib/")]
             self.assertEqual(native, ["lib/arm64-v8a/libScHw.so"])
             self.assertEqual(built.read(native[0]), (ROOT / "arm64-handwriting/libScHw.so").read_bytes())
+
+    def test_original_handwriting_tables_are_packaged_intact(self):
+        with ZipFile(STOCK) as stock, ZipFile(ROOT / "apks/InAndOn-2.36-arm64-test.apk") as built:
+            old = stock.read("lib/armeabi/libScHw.so")
+            new = built.read("lib/arm64-v8a/libScHw.so")
+        for start, size in [(0x101B48, 0xB01E4), (0x16DA8, 0xEADA0)]:
+            with self.subTest(start=start):
+                self.assertGreaterEqual(new.find(old[start:start + size]), 0)
+
+    def test_handwriting_panel_uses_search_root_width(self):
+        with ZipFile(STOCK) as stock, ZipFile(ROOT / "apks/InAndOn-2.36-arm64-test.apk") as built:
+            original = stock.read("res/tA.xml")
+            published = built.read("res/tA.xml")
+        self.assertNotEqual(original, published)
+        self.assertEqual(handwriting_panel(original), published)
+        # The typed width follows the pad ID by two attributes in this resource.
+        pad_width = published.index(bytes.fromhex("08000001f500077f")) + 40
+        self.assertEqual(published[pad_width:pad_width + 8], bytes.fromhex("0800000500d10100"))

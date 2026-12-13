@@ -46,6 +46,20 @@ Both song and singer count replies contain the total. Their query replies start 
 | Singer result | `singerId\|name\|type\|picture\|nationality\|cloud` |
 | Selected song | `instanceId\|songId\|title\|singer\|language\|type[\|playFlag]` |
 
+### Handwritten title search
+
+The final ARM64 APK recognized pen strokes locally. In a session with a local WebSocket replay server, the app used its first candidate 丶 as a title filter for a count and a query. Tapping the displayed candidate 人 produced these frames. The pen coordinates did not appear in the captured requests.
+
+```text
+client:song_count:0|8|||0|*丶||||-1|-1|-1|-1|-1|1|0|0|0|
+client:song_query:0|56|||0|*丶||||-1|-1|-1|-1|-1|3|0|0|0|
+client:song_name:0|8|||0|*人||||-1|-1|-1|-1|-1|4|0|0|0|
+client:song_count:0|8|||0|*人||||-1|-1|-1|-1|-1|1|0|0|0|
+client:song_query:0|56|||0|*人||||-1|-1|-1|-1|-1|3|0|0|0|
+```
+
+The replay server supplied `server:song_name:人`, `server:song_count:1` and the fixed example row `server:song_query:1:00016487|大海|张雨生|1|65|0|0|0|0`. Actual catalog matches for handwritten filters remain unverified on the physical player, which refused the connection during this session.
+
 ## Queue and playback controls
 
 | Action | Request and player response |

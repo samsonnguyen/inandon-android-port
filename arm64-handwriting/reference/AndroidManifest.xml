@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="lab.inandon.hwprobe">
+<uses-sdk android:minSdkVersion="24" android:targetSdkVersion="28"/>
+<application android:label="Handwriting parity probe"/>
+<instrumentation android:name="sc.common.lib.HandwritingProbe" android:targetPackage="com.ktv.phone.vod"/>
+</manifest>

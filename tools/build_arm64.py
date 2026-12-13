@@ -1,4 +1,4 @@
-"""Package the 2.36 resources, application DEX, and ARM64 handwriting stub."""
+"""Package the 2.36 resources, application DEX, and ARM64 handwriting engine."""
 import argparse
 import hashlib
 import os
@@ -44,6 +44,25 @@ def application_manifest(manifest, complete):
     return manifest
 
 
+def handwriting_panel(layout):
+    # In the pinned include_search AXML, width is two 20-byte attributes
+    # after android:id on both search_root and hw_ll. Their width must agree
+    # before the stock skin scaler runs (scaling MATCH_PARENT can produce 0).
+    def width_offset(view_id):
+        typed_id = struct.pack("<HBBI", 8, 0, 1, view_id)
+        if layout.count(typed_id) != 1:
+            raise ValueError("unexpected search layout ID")
+        return layout.index(typed_id) + 40
+
+    parent = width_offset(0x7F07035D)
+    pad = width_offset(0x7F0700F5)
+    if (layout[parent-8:parent] != layout[pad-8:pad]
+            or layout[parent:parent+8] != struct.pack("<HBBI", 8, 0, 5, 465 << 8)
+            or layout[pad:pad+8] != struct.pack("<HBBI", 8, 0, 16, 0xffffffff)):
+        raise ValueError("unexpected handwriting panel width")
+    return layout[:pad] + layout[parent:parent+8] + layout[pad+8:]
+
+
 def application_dex(path):
     dex = bytearray(path.read_bytes())
     if dex[:8] != b"dex\n037\0" or word(dex, 32) != len(dex):
@@ -77,8 +96,8 @@ def build(dex_path, output, keystore):
     dex, has_factory = application_dex(dex_path)
     if dex[12:32] == STOCK_DEX_SIGNATURE:
         dex = fix_queue_layout(dex)
-    stub = (ROOT / "arm64-handwriting/libScHw.so").read_bytes()
-    if stub[:6] != b"\x7fELF\x02\x01" or struct.unpack_from("<H", stub, 18)[0] != 183:
+    recognizer = (ROOT / "arm64-handwriting/libScHw.so").read_bytes()
+    if recognizer[:6] != b"\x7fELF\x02\x01" or struct.unpack_from("<H", recognizer, 18)[0] != 183:
         raise ValueError("expected an AArch64 ELF shared library")
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent) as directory:
@@ -94,11 +113,13 @@ def build(dex_path, output, keystore):
                 data = source.read(item)
                 if name == "AndroidManifest.xml":
                     data = application_manifest(data, has_factory)
+                if name == "res/tA.xml":
+                    data = handwriting_panel(data)
                 target.writestr(item, data)
             target.writestr("classes.dex", dex, ZIP_DEFLATED)
             # The stock manifest requests extraction. Compression ensures the
             # dynamic linker uses an extracted ELF on both 4K and 16K devices.
-            target.writestr("lib/arm64-v8a/libScHw.so", stub, ZIP_DEFLATED)
+            target.writestr("lib/arm64-v8a/libScHw.so", recognizer, ZIP_DEFLATED)
         aligned = temp / "aligned.apk"
         signed = temp / "signed.apk"
         subprocess.run(["zipalign", "4", raw, aligned], check=True)
