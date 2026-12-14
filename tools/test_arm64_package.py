@@ -7,6 +7,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from build_arm64 import ROOT, STOCK, application_manifest, handwriting_panel
+from connection_toasts import ENGLISH_TOAST_DEX_SIGNATURE
 from singer_photos import CATALOG_PHOTO_DEX_SIGNATURE, QUEUE_DEX_SIGNATURE, PORTRAIT_DEX_SIGNATURE
 
 
@@ -18,7 +19,8 @@ class PublishedBuildTests(unittest.TestCase):
         with ZipFile(APK) as archive:
             dex = archive.read("classes.dex")
         self.assertEqual(hashlib.sha1(dex[32:]).digest(), dex[12:32])
-        self.assertIn(dex[12:32], (QUEUE_DEX_SIGNATURE, PORTRAIT_DEX_SIGNATURE, CATALOG_PHOTO_DEX_SIGNATURE))
+        self.assertIn(dex[12:32], (QUEUE_DEX_SIGNATURE, PORTRAIT_DEX_SIGNATURE,
+                                  CATALOG_PHOTO_DEX_SIGNATURE, ENGLISH_TOAST_DEX_SIGNATURE))
         self.assertEqual(int.from_bytes(dex[8:12], "little"), zlib.adler32(dex[12:]))
 
     def test_published_manifest_and_handwriting_library(self):

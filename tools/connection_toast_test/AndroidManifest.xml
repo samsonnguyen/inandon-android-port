@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="lab.inandon.toasts">
+    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="28"/>
+    <application android:label="Connection toast test"/>
+    <instrumentation android:name=".ConnectionToastProbe" android:targetPackage="com.ktv.phone.vod"/>
+</manifest>
