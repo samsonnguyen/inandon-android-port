@@ -1,5 +1,7 @@
 # Building and verifying InAndOn 2.36 for ARM64
 
+With English selected, the development APK also translates the microphone permission prompt and both QR scanner instructions. The voice panel pairs four English actions with Mandarin pronunciation. The stock recognizer selects Mandarin independently of the interface language. The Android 17 instrumentation check exercises the scanner's drawing method, microphone message, voice panel and pairing buttons while switching between English and Simplified Chinese. Pass `-e prompts true` to the [instrumentation test](../tools/connection_toast_test/ConnectionToastProbe.java) to include these checks.
+
 The development APK fixes two pairing messages that appeared in Chinese when the app language was English. On Android 17, the pairing-window test reproduced both messages on `v2.36-arm64.2` by tapping Sync while disconnected and Connect with an empty code. The same test verified the corrected English text, the original Simplified Chinese text, and a switch back to English in one session. [Android instrumentation test](../tools/connection_toast_test/ConnectionToastProbe.java)
 
 The [v2.36-arm64.2 release](https://github.com/samsonnguyen/inandon-android-port/releases/tag/v2.36-arm64.2) adds concurrent singer photo loading and reuses downloaded portraits on later visits. The signed APK has SHA-256 `9c0ffd666c581c9d930196f9888bd7d8d3a45b611c0875b002947915c5b9d7a9`. [Portrait source and performance tests](player-api.md#singer-photos)
