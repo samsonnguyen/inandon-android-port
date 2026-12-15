@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="lab.inandon.voice">
+    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="28"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <application android:label="Offline voice test" android:extractNativeLibs="true">
+        <activity android:name=".TestActivity" android:exported="false"/>
+    </application>
+    <instrumentation android:name=".VoiceProbe" android:targetPackage="lab.inandon.voice"/>
+</manifest>

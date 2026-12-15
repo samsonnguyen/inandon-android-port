@@ -123,6 +123,12 @@ The regression test used a local WebSocket server and recorded player rows on an
 
 In the first run, a `client:next` preceded each of the first two song changes. In the repeat run, 大海 was current and 西海情歌-HD was pending. The app sent no skip, pause or replay for 9 minutes 48 seconds. During that interval two new session handshakes each produced an empty current song and then restored the same 大海 queue entry. The history count reset on the first resync. A later queue read still returned 西海情歌-HD as pending. Automatic advance and uninterrupted audio playback remain unverified. Manual Skip then selected 西海情歌-HD in 66 ms. A final Skip left no current song and zero pending entries.
 
+## Voice search
+
+Static analysis of 2.36 shows that the speech callback passes recognized text to `WebSend.sendVoiceMessage("0", text)`. The player WebSocket message is `client:voice:0:<text>`. The formatter removes embedded colons from arguments. The meaning of the `0` field and the player's response remain unverified on hardware.
+
+The stock 2.36 APK lacks the native libraries for voice startup. The earlier vendor downloads [2.2](https://android.978clouds.com/android-app/Phone_VODSK_V2.2.apk), [2.8](https://android.978clouds.com/android-app/Phone_VODSK_V2.8.apk), [2.8.1](https://android.978clouds.com/android-app/Phone_VODSK_V2.8.1.apk) and [2.23](https://android.978clouds.com/android-app/Phone_VODSK_V2.23.apk) all contain the same ARM64 iFLYTEK binary under `lib/armeabi/libmsc.so`. Its ELF header identifies AArch64 and its SHA-256 is `48c63d04b2250d54fad75adc96fb993b87ac03e97fc6610f5fcd9612364804a0`. Its exported JNI names match the 32-bit MSC library in [2.32](https://android.978clouds.com/android-app/Phone_VODSK_V2.32_20250214.apk). Runtime compatibility with 2.36 remains unverified. All five older downloads contain only 32-bit versions of `libsclib.so`, which the speech configuration uses at startup.
+
 ## Updating the reference
 
 For each new path, record the UI action, request arguments, reply or unsolicited update, resulting player state, and which parts were observable. Keep packet captures, connection keys, QR values and returned device URLs local. Add redacted frame examples here when a field or behavior becomes established. The index includes all verb constants from the two command namespaces, explicit outgoing calls and reply comparisons recognized by the extractor, and verbs observed in the supplied logs and packet data. Dynamic and firmware-specific verbs may extend it.
