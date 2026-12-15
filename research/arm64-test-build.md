@@ -1,6 +1,14 @@
 # Building and verifying InAndOn 2.36 for ARM64
 
-With English selected, the development APK also translates the microphone permission prompt and both QR scanner instructions. The voice panel pairs four English actions with Mandarin pronunciation. The stock recognizer selects Mandarin independently of the interface language. The Android 17 instrumentation check exercises the scanner's drawing method, microphone message, voice panel and pairing buttons while switching between English and Simplified Chinese. Pass `-e prompts true` to the [instrumentation test](../tools/connection_toast_test/ConnectionToastProbe.java) to include these checks.
+## Microphone startup
+
+On a Lenovo tablet running `v2.36-arm64.3`, touching the microphone triggered an `UnsatisfiedLinkError` in `sc.common.lib.Enc` while `SpeechCfg` initialized. Both the stock 2.36 APK and this port lack `libsclib.so`. The development build checks the player connection and speech capability first. If the speech SDK fails to load, the microphone shows an availability message and the other controls stay usable. Voice recognition still requires the missing vendor components.
+
+Run the signed instrumentation probe on a test emulator with `adb shell am instrument -w -e prompts true -e microphone true lab.inandon.toasts/.ConnectionToastProbe`. It dispatches touches to the main microphone view with simulated connection and capability states, including repeated presses and cancellation, then restores those states. It also checks that pairing controls still work.
+
+## Release history
+
+The [v2.36-arm64.3 release](https://github.com/samsonnguyen/inandon-android-port/releases/tag/v2.36-arm64.3) translated the microphone permission prompt and both QR scanner instructions. The voice panel pairs four English actions with Mandarin pronunciation. The stock recognizer selects Mandarin independently of the interface language. The Android 17 instrumentation check exercises the scanner's drawing method, microphone message, voice panel and pairing buttons while switching between English and Simplified Chinese. Pass `-e prompts true` to the [instrumentation test](../tools/connection_toast_test/ConnectionToastProbe.java) to include these checks.
 
 The development APK fixes two pairing messages that appeared in Chinese when the app language was English. On Android 17, the pairing-window test reproduced both messages on `v2.36-arm64.2` by tapping Sync while disconnected and Connect with an empty code. The same test verified the corrected English text, the original Simplified Chinese text, and a switch back to English in one session. [Android instrumentation test](../tools/connection_toast_test/ConnectionToastProbe.java)
 

@@ -15,7 +15,7 @@ from inspect_runtime_dex import methods, uleb
 from queue_layout import fix_queue_layout
 from singer_photos import CATALOG_PHOTO_DEX_SIGNATURE, PORTRAIT_DEX_SIGNATURE, QUEUE_DEX_SIGNATURE, patch_singer_photos
 from connection_toasts import ENGLISH_TOAST_DEX_SIGNATURE, fix_connection_toasts
-from voice_scanner_text import fix_voice_scanner_text
+from voice_scanner_text import VOICE_SCANNER_DEX_SIGNATURE, fix_voice_scanner_text, fix_voice_startup
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -105,6 +105,8 @@ def build(dex_path, output, keystore):
         dex = fix_connection_toasts(dex)
     if dex[12:32] == ENGLISH_TOAST_DEX_SIGNATURE:
         dex = fix_voice_scanner_text(dex)
+    if dex[12:32] == VOICE_SCANNER_DEX_SIGNATURE:
+        dex = fix_voice_startup(dex)
     recognizer = (ROOT / "arm64-handwriting/libScHw.so").read_bytes()
     if recognizer[:6] != b"\x7fELF\x02\x01" or struct.unpack_from("<H", recognizer, 18)[0] != 183:
         raise ValueError("expected an AArch64 ELF shared library")

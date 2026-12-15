@@ -6,6 +6,7 @@ import tempfile
 from connection_toasts import ENGLISH_TOAST_DEX_SIGNATURE, LOG, VOD
 
 VOICE_SCANNER_DEX_SIGNATURE = bytes.fromhex("1a40a47a03539cc5ac4d537ef7db7de0d972e124")
+VOICE_GUARD_DEX_SIGNATURE = bytes.fromhex("c839990ee2506c3f4c916863977f74b4981997b8")
 VIEWFINDER = "Lcom/ktv/phone/vod/zxing/view/ViewfinderView;"
 SPEECH = "Lcom/ktv/phone/vod/activity/mainActivityView/MainSpeechViewManager;"
 VOICE = "Lcom/ktv/phone/vod/view/voice/VoiceButtonView;"
@@ -98,23 +99,78 @@ def patch_voice_examples(text):
 {marker}""")
 
 
-def fix_voice_scanner_text(dex):
-    if dex[12:32] != ENGLISH_TOAST_DEX_SIGNATURE:
-        raise ValueError("expected the verified pairing-toast DEX")
+def patch_voice_startup(text):
+    # Only ACTION_DOWN needs the optional SDK. The stock code loads it even on
+    # ACTION_UP, before checking whether a connected player supports speech.
+    start = text.index("    .line 49\n")
+    end = text.index("    .line 53\n", start)
+    init = text[start:end]
+    text = text[:start] + text[end:]
+    text = replace_once(text, "    :cond_e\n", "")
+    text = replace_once(text, "# instance fields", "# instance fields\n.field private speechUnavailable:Z")
+    sdk_check = text[text.index("    sget p1, Landroid/os/Build$VERSION;->SDK_INT:I"):text.index("    .line 57\n")]
+    text = replace_once(text, sdk_check, "")
+    # A failed static initializer can throw NoClassDefFoundError on later
+    # accesses. Cache the failure and guard only the SDK initialization.
+    init = replace_once(init, "if-nez v0, :cond_e", "if-nez v0, :speech_ready")
+    init = init.replace("v0", "v4")
+    marker = "    :cond_96\n"
+    return replace_once(text, marker, marker + f"""    iget-boolean v4, p0, {VOICE}->speechUnavailable:Z
+    if-nez v4, :speech_missing
+    :try_speech
+{init}    :end_speech
+    .catch Ljava/lang/LinkageError; {{:try_speech .. :end_speech}} :speech_failed
+    goto :speech_ready
+    :speech_failed
+    move-exception v4
+    iput-boolean v2, p0, {VOICE}->speechUnavailable:Z
+    :speech_missing
+    invoke-virtual {{p0}}, Landroid/view/View;->getContext()Landroid/content/Context;
+    move-result-object p1
+    invoke-static {{p1}}, {USES_ENGLISH}
+    move-result v4
+    if-eqz v4, :speech_missing_zh
+    const-string v4, "Voice search is unavailable in this version."
+    goto :speech_message
+    :speech_missing_zh
+    const-string v4, "此版本暂不支持语音搜索"
+    :speech_message
+    invoke-static {{p1, v4}}, {LOG}->Toast(Landroid/content/Context;Ljava/lang/String;)V
+    return v2
+    :speech_ready
+{sdk_check}""")
+
+
+def patch_widgets(dex, patches):
     with tempfile.TemporaryDirectory() as directory:
         temp = Path(directory)
         source = temp / "app.dex"
         source.write_bytes(dex)
         smali = temp / "smali"
         subprocess.run(["baksmali", "d", "-j", "1", "-o", smali, source], check=True)
-        for path, patch in (("view/voice/VoiceButtonView.smali", patch_microphone),
-                            ("zxing/view/ViewfinderView.smali", patch_scanner),
-                            ("activity/mainActivityView/MainSpeechViewManager.smali", patch_voice_examples)):
+        for path, patch in patches:
             file = smali / VOD / path
             file.write_text(patch(file.read_text(encoding="utf-8")), encoding="utf-8")
         output = temp / "localized.dex"
         subprocess.run(["smali", "a", "--api", "25", "-j", "1", "-o", output, smali], check=True)
-        patched = output.read_bytes()
-        if patched[12:32] != VOICE_SCANNER_DEX_SIGNATURE:
-            raise ValueError("voice and scanner localization produced an unexpected DEX")
-        return patched
+        return output.read_bytes()
+
+
+def fix_voice_scanner_text(dex):
+    if dex[12:32] != ENGLISH_TOAST_DEX_SIGNATURE:
+        raise ValueError("expected the verified pairing-toast DEX")
+    patched = patch_widgets(dex, [("view/voice/VoiceButtonView.smali", patch_microphone),
+                                  ("zxing/view/ViewfinderView.smali", patch_scanner),
+                                  ("activity/mainActivityView/MainSpeechViewManager.smali", patch_voice_examples)])
+    if patched[12:32] != VOICE_SCANNER_DEX_SIGNATURE:
+        raise ValueError("voice and scanner localization produced an unexpected DEX")
+    return patched
+
+
+def fix_voice_startup(dex):
+    if dex[12:32] != VOICE_SCANNER_DEX_SIGNATURE:
+        raise ValueError("expected the verified v2.36-arm64.3 DEX")
+    patched = patch_widgets(dex, [("view/voice/VoiceButtonView.smali", patch_voice_startup)])
+    if patched[12:32] != VOICE_GUARD_DEX_SIGNATURE:
+        raise ValueError("voice startup patch produced an unexpected DEX")
+    return patched

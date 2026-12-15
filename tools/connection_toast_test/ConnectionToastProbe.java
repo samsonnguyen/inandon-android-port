@@ -8,7 +8,9 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Rect;
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.util.AttributeSet;
+import android.view.MotionEvent;
 import android.view.View;
 import android.widget.PopupWindow;
 import android.widget.TextView;
@@ -23,11 +25,13 @@ import java.util.List;
 public final class ConnectionToastProbe extends Instrumentation {
     private boolean baseline;
     private boolean prompts;
+    private boolean microphone;
     private static final String APP = "com.ktv.phone.vod";
 
     @Override public void onCreate(Bundle args) {
         baseline = args != null && "true".equals(args.getString("baseline"));
         prompts = args != null && "true".equals(args.getString("prompts"));
+        microphone = args != null && "true".equals(args.getString("microphone"));
         start();
     }
 
@@ -39,12 +43,62 @@ public final class ConnectionToastProbe extends Instrumentation {
         int id = getTargetContext().getResources().getIdentifier(button, "id", APP);
         View view = popup.getContentView().findViewById(id);
         if (!view.performClick()) throw new AssertionError("Missing click listener for " + button);
+        checkToast(button, expected);
+    }
+
+    private void checkToast(String button, String expected) throws Exception {
         Field toast = target("util.LogUtil").getDeclaredField("toast");
         toast.setAccessible(true);
         View toastView = ((Toast) toast.get(null)).getView();
         TextView message = toastView.findViewById(android.R.id.message);
         if (!expected.contentEquals(message.getText()))
             throw new AssertionError(button + " displayed " + message.getText());
+    }
+
+    private static void touch(View view, long downTime, int action) {
+        MotionEvent event = MotionEvent.obtain(downTime, SystemClock.uptimeMillis(), action, 1, 1, 0);
+        try {
+            if (!view.dispatchTouchEvent(event)) throw new AssertionError("Unhandled mic touch " + action);
+        } finally {
+            event.recycle();
+        }
+    }
+
+    private void checkMicrophone(Activity activity, boolean english) throws Exception {
+        int id = activity.getResources().getIdentifier("main_voice", "id", APP);
+        View mic = activity.findViewById(id);
+        Class<?> sender = target("websocket.WebSend");
+        Field web = sender.getDeclaredField("mWeb");
+        web.setAccessible(true);
+        Object manager = web.get(sender.getMethod("getInstance").invoke(null));
+        Field state = target("websocket.WebManager").getDeclaredField("mState");
+        state.setAccessible(true);
+        Field support = target("MyApplication").getField("SUPPORT_SPEECH");
+        Object originalState = state.get(manager);
+        boolean originalSupport = support.getBoolean(null);
+        try {
+            state.set(manager, target("websocket.Status").getField("INIT").get(null));
+            support.setBoolean(null, false);
+            long first = SystemClock.uptimeMillis();
+            touch(mic, first, MotionEvent.ACTION_DOWN);
+            touch(mic, first, MotionEvent.ACTION_UP);
+            state.set(manager, target("websocket.Status").getField("CONNECTED").get(null));
+            long second = SystemClock.uptimeMillis();
+            touch(mic, second, MotionEvent.ACTION_DOWN);
+            touch(mic, second, MotionEvent.ACTION_UP);
+            support.setBoolean(null, true);
+            for (int end : new int[]{MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL, MotionEvent.ACTION_UP}) {
+                long down = SystemClock.uptimeMillis();
+                touch(mic, down, MotionEvent.ACTION_DOWN);
+                touch(mic, down, MotionEvent.ACTION_MOVE);
+                touch(mic, down, end);
+                checkToast("main_voice", english ? "Voice search is unavailable in this version."
+                        : "此版本暂不支持语音搜索");
+            }
+        } finally {
+            state.set(manager, originalState);
+            support.setBoolean(null, originalSupport);
+        }
     }
 
     private void checkPrompts(Activity activity, boolean english) throws Exception {
@@ -98,6 +152,7 @@ public final class ConnectionToastProbe extends Instrumentation {
             for (String language : new String[]{"en_us", "zh_cn", "en_us"}) {
                 set.invoke(null, activity, language);
                 boolean english = !baseline && "en_us".equals(language);
+                if (microphone) checkMicrophone(activity, english);
                 if (prompts) checkPrompts(activity, english);
                 checkClick(popup, "scan_syncData", english
                         ? "Scan the QR code on your karaoke machine to connect." : "请扫码连接点歌机");
@@ -118,6 +173,7 @@ public final class ConnectionToastProbe extends Instrumentation {
             runOnMainSync(() -> {
                 try {
                     checkLanguages(activity);
+                    report.putBoolean("microphoneTouches", microphone);
                     report.putString("result", (prompts ? "Pairing, microphone, scanner and voice prompts" :
                             "Pairing buttons") + " passed for en_us, zh_cn, en_us");
                 } catch (Throwable e) {
