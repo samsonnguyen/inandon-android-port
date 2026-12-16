@@ -13,9 +13,13 @@ from zipfile import ZIP_DEFLATED, ZipFile
 from inspect_startup import ACTIVITY, APPLICATION, defined_classes, word
 from inspect_runtime_dex import methods, uleb
 from queue_layout import fix_queue_layout
-from singer_photos import CATALOG_PHOTO_DEX_SIGNATURE, PORTRAIT_DEX_SIGNATURE, QUEUE_DEX_SIGNATURE, patch_singer_photos
+from singer_photos import (CATALOG_PHOTO_DEX_SIGNATURE, PORTRAIT_DEX_SIGNATURE, QUEUE_DEX_SIGNATURE,
+                           LRU_DEX_SIGNATURE, install_portrait_cache, patch_singer_photos)
 from connection_toasts import ENGLISH_TOAST_DEX_SIGNATURE, fix_connection_toasts
-from voice_scanner_text import VOICE_SCANNER_DEX_SIGNATURE, fix_voice_scanner_text, fix_voice_startup
+from voice_scanner_text import (VOICE_GUARD_DEX_SIGNATURE, VOICE_SCANNER_DEX_SIGNATURE,
+                                fix_voice_scanner_text, fix_voice_startup, patch_widgets)
+from activity_restore import MAIN_ACTIVITY, RESTORE_DEX_SIGNATURE, patch_activity_restore
+from panels import install_panels, PANEL_DEX_SIGNATURE
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -107,6 +111,15 @@ def build(dex_path, output, keystore):
         dex = fix_voice_scanner_text(dex)
     if dex[12:32] == VOICE_SCANNER_DEX_SIGNATURE:
         dex = fix_voice_startup(dex)
+    if dex[12:32] in (VOICE_GUARD_DEX_SIGNATURE, RESTORE_DEX_SIGNATURE):
+        patches = [] if dex[12:32] == RESTORE_DEX_SIGNATURE else [(MAIN_ACTIVITY, patch_activity_restore)]
+        dex = patch_widgets(dex, patches, patch_tree=install_portrait_cache)
+        if dex[12:32] != LRU_DEX_SIGNATURE:
+            raise ValueError("MainActivity and portrait cache patches produced an unexpected DEX")
+    if dex[12:32] == LRU_DEX_SIGNATURE:
+        dex = patch_widgets(dex, [], patch_tree=install_panels)
+        if dex[12:32] != PANEL_DEX_SIGNATURE:
+            raise ValueError("unexpected Service and Control layout DEX")
     recognizer = (ROOT / "arm64-handwriting/libScHw.so").read_bytes()
     if recognizer[:6] != b"\x7fELF\x02\x01" or struct.unpack_from("<H", recognizer, 18)[0] != 183:
         raise ValueError("expected an AArch64 ELF shared library")

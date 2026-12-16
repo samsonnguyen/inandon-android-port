@@ -1,5 +1,7 @@
 # ARM64 voice startup experiment
 
+For on-device Whisper or a user-configured transcription server, see the [release voice settings](preview/README.md). The experiment below covers the vendor SDK only.
+
 The standalone `lab.inandon.voice` probe uses the microphone button, speech manager and iFLYTEK Java classes from the ARM64.4 DEX. It supplies a synthetic application ID and a simulated connected player. It has no Internet or audio recording permission. It runs through Android instrumentation and has no launcher icon.
 
 ## Scope and results

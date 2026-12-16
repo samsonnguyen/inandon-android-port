@@ -1,8 +1,42 @@
 # Building and verifying InAndOn 2.36 for ARM64
 
+For v2.36-arm64.5, use the [voice and standby build instructions](../arm64-voice/preview/README.md#build-locally). This build starts with the verified .4 APK. The base packager below remains available for builds without Whisper.
+
+## Service and Control
+
+The Control panel uses a 1380 × 700 pixel layout including the close button. The development build centers the panel and scales its contents and touch targets together. To verify, open **Service → Control**, check that all eight lighting options and the bottom pitch row fit, then close the panel. The [voice preview](../arm64-voice/preview/README.md) also adds **Voice settings** and **Display settings** to the Service grid.
+
+To regenerate the panel helper with the same Java and D8 tools as the portrait handler, run these commands from the project root with `ANDROID_JAR` and `R8_JAR` set.
+
+```sh
+work=$(mktemp -d)
+javac --release 8 -g:none -cp "$ANDROID_JAR" -d "$work" tools/panels/PanelLayout.java
+java -cp "$R8_JAR" com.android.tools.r8.D8 --min-api 24 --lib "$ANDROID_JAR" --output "$work" "$work/org/inandon/ui/PanelLayout.class"
+baksmali d -o "$work/smali" "$work/classes.dex"
+cp "$work/smali/org/inandon/ui/PanelLayout.smali" tools/panels/
+```
+
+## Testing the portrait cache
+
+The host checks exercise replacement, restart ordering, multiple evictions, oversized entries and concurrent writers.
+
+```sh
+work=$(mktemp -d)
+javac -d "$work" tools/singer_photos/PortraitCache.java tools/singer_photos/test/PortraitCacheTest.java
+java -cp "$work" com.ktv.phone.vod.adapter.myPageAdapter.singer.baseAdapter.PortraitCacheTest
+```
+
+With the signed Android portrait probe installed, run `tools/singer_photos/test/remote_fixture.py` with Python and forward port 18766 using `adb reverse tcp:18766 tcp:18766`. Run `adb shell am instrument -w -e remote lru lab.inandon.photos/.PortraitProbe`. The probe fills an isolated directory to the 512 MiB boundary using a sparse file and checks eviction and memory hits.
+
+## Restoring MainActivity
+
+In v2.36-arm64.4 the support library tries to recreate `FragMain` with a no-argument constructor when Android restores a saved task. The vendor fragments require a `MainCallback`. Both builders now remove only `android:support:fragments` before calling the parent `onCreate`. The existing `initFragment()` creates a fresh set bound to the current activity. A recreated activity returns to the home screen and can lose navigation within a tab.
+
+To test a new build, open the home screen on an unlocked test device, then run `python3 tools/check_activity_restore.py SERIAL`. This backgrounds the app, asks Android to kill its process, then checks that the same task resumes in a new process. It leaves app storage intact.
+
 ## Microphone startup
 
-On a Lenovo tablet running `v2.36-arm64.3`, touching the microphone triggered an `UnsatisfiedLinkError` in `sc.common.lib.Enc` while `SpeechCfg` initialized. Both the stock 2.36 APK and this port lack `libsclib.so`. The development build checks the player connection and speech capability first. If the speech SDK fails to load, the microphone shows an availability message and the other controls stay usable. Voice recognition still requires the missing vendor components.
+On a Lenovo tablet running `v2.36-arm64.3`, touching the microphone triggered an `UnsatisfiedLinkError` in `sc.common.lib.Enc` while `SpeechCfg` initialized. Version .4 guarded the missing vendor library. Version .5 handles microphone presses with the bundled Whisper engine or a user-configured HTTPS transcription server.
 
 Run the signed instrumentation probe on a test emulator with `adb shell am instrument -w -e prompts true -e microphone true lab.inandon.toasts/.ConnectionToastProbe`. It dispatches touches to the main microphone view with simulated connection and capability states, including repeated presses and cancellation, then restores those states. It also checks that pairing controls still work.
 

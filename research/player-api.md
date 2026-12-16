@@ -59,6 +59,8 @@ The filename-based grid can display one of 347 bundled portraits or a JPEG the a
 
 The released `v2.36-arm64.1` downloader fetches one image at a time into private storage. A tile showing a placeholder can stay that way until the app binds the page again. Version `v2.36-arm64.2` binds each ordinary tile directly to Picasso, which coalesces identical in-flight requests and reassigns the target when the tile is reused. Its workers check the existing filename and ID-based caches, fetch missing portraits concurrently, and display each as soon as it is ready. Downloads are decoded and renamed into place in the portrait directory. The cache stores the original JPEG bytes.
 
+The development builds cap the ordinary singer grid's downloaded portraits at **512 MiB** of image data. The first disk lookup indexes existing JPEG, PNG and WebP files in the private singer directory. The app trims excess entries in least-recently-used order and checks the byte total after each completed download. Reads and Picasso memory hits refresh modification times so the ordering survives restarts. Temporary downloads can use additional space. Bundled portraits, playback data, settings and other directories are outside this limit. The app allocates storage as it downloads photos.
+
 | Android 17 emulator test with eight initially uncached portraits | v2.36-arm64.1 | v2.36-arm64.2 |
 | --- | --- | --- |
 | Local HTTP fixture, 350 ms delay per image | Eight downloads finished in 3.04 s, zero portraits visible until the grid rebound | First portrait in 0.71 s, all eight in 1.10 s, four concurrent requests observed |
@@ -128,6 +130,41 @@ In the first run, a `client:next` preceded each of the first two song changes. I
 Static analysis of 2.36 shows that the speech callback passes recognized text to `WebSend.sendVoiceMessage("0", text)`. The player WebSocket message is `client:voice:0:<text>`. The formatter removes embedded colons from arguments. The meaning of the `0` field and the player's response remain unverified on hardware.
 
 The stock 2.36 APK lacks the native libraries for voice startup. The earlier vendor downloads [2.2](https://android.978clouds.com/android-app/Phone_VODSK_V2.2.apk), [2.8](https://android.978clouds.com/android-app/Phone_VODSK_V2.8.apk), [2.8.1](https://android.978clouds.com/android-app/Phone_VODSK_V2.8.1.apk) and [2.23](https://android.978clouds.com/android-app/Phone_VODSK_V2.23.apk) all contain the same ARM64 iFLYTEK binary under `lib/armeabi/libmsc.so`. Its ELF header identifies AArch64 and its SHA-256 is `48c63d04b2250d54fad75adc96fb993b87ac03e97fc6610f5fcd9612364804a0`. Its exported JNI names match the 32-bit MSC library in [2.32](https://android.978clouds.com/android-app/Phone_VODSK_V2.32_20250214.apk). Runtime compatibility with 2.36 remains unverified. All five older downloads contain only 32-bit versions of `libsclib.so`, which the speech configuration uses at startup.
+
+### Live recognition with stock 2.32
+
+The vendor-signed 2.32 APK ran on a 32-bit ARM Android 7.1.1 emulator. Its installed APK matched the vendor download by SHA-256 (`ffa4367384857e48b49d115e49045f2547b128b5e20f7f3b866bd43e56389d75`). A test audio driver supplied generated speech to Android's built-in microphone input. The host microphone stayed off. The app used its original online recognition settings.
+
+1. The app connected to a simulated player on WebSocket ports 8765 and 1100. The simulator answered `sync_data` and `setting_info` with `server:setting_info:1:1:0:<test code>:0:4:0`. The capability mask was 4.
+2. Holding the microphone button started 16 kHz PCM recording. iFLYTEK reported `QISRSessionBegin` status 0. Releasing the button stopped recording and the app received a recognition response.
+3. The simulated player received `client:voice:0:<text>` on port 8765. The app kept the final Chinese full stop and forwarded even incorrect transcripts. The recognizer's separate conversational answer was absent from the player message.
+
+The first press after launch captured about 0.7 seconds and produced no player message. Six subsequent presses of about two seconds each produced these results with two alternating synthesized Mandarin samples.
+
+| Spoken command | WebSocket messages |
+| --- | --- |
+| 下一首 (next song) | `client:voice:0:下一首。` three times |
+| 切歌 (skip) | `client:voice:0:切歌。` once and `client:voice:0:天哥。` twice |
+
+The simulator did not execute commands or send a voice acknowledgment. This test does not establish the behavior of physical players, tablet microphones or the ARM64 port.
+
+### What a spoken request can do
+
+In 2.36, `VoiceButtonView` uses `SpeechManager` and `SpeechServiceManager2`. The callback in `SpeechManager$2.notifySpeechFinish` reads the recognizer's `text` field and sends it to the player. It does not issue a separate `singer_query`, `song_query` or queue command. The player decides how to interpret the words.
+
+A separate path through `SpeechServiceManager` contains a command parser. `Music.Parser` reads `artist` and `song` into `QUERY_SONG`. The `sendQuerySong` callback accepts title, singer, type, language and speech text. `SongRecognize` has routines for a singer, a title and both together. A singer request may therefore mean a list of that singer's songs. Opening a singer profile is unverified.
+
+| Intended action | Mandarin examples to test on the player | Evidence |
+| --- | --- | --- |
+| Request a singer's songs | 周杰伦的歌 | Singer suffix in `User` |
+| Request a title or a specific recording | 我要唱晴天 / 帮我点周杰伦的晴天 | Separate artist and title fields and the 的 separator |
+| Navigate results | 上一页 / 下一页 / 选一 | `ParserM` selection phrases |
+| Control playback | 暂停 / 播放 / 重唱 / 快进 / 快退 / 下一首 | `Ktv` playback phrases |
+| Adjust sound | 大声 / 小声 / 静音 / 取消静音 | `Ktv` volume phrases |
+
+These are candidates for a hardware test. Check the player screen and queue before and after each request to distinguish a search from immediate selection.
+
+The [ARM64 voice plan](voice-plan.md) describes how on-device and self-hosted transcription could use the existing catalog and playback commands.
 
 ## Updating the reference
 

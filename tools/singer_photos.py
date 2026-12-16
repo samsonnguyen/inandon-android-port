@@ -7,8 +7,14 @@ from pathlib import Path
 QUEUE_DEX_SIGNATURE = bytes.fromhex("0865a463d41eab422702c5917ed1d948562cdd52")
 PORTRAIT_DEX_SIGNATURE = bytes.fromhex("5d4e44ecd42269858c36f2943612e31fd18fddcb")
 CATALOG_PHOTO_DEX_SIGNATURE = bytes.fromhex("4e5569fd511b0eaf428a54a994fd15c3ad90d211")
+LRU_DEX_SIGNATURE = bytes.fromhex("cd4176d036b4e482bfe7458514c54decd1d82eab")
 GRID = Path("com/ktv/phone/vod/adapter/myPageAdapter/singer/baseAdapter")
 PATCHES = Path(__file__).with_suffix("")
+
+
+def install_portrait_cache(smali):
+    for name in ("CatalogPortrait.smali", "PortraitCache.smali", "PortraitTouch.smali"):
+        shutil.copyfile(PATCHES / "lru" / name, smali / GRID / name)
 
 
 def patch_singer_photos(dex):

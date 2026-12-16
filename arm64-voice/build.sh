@@ -17,8 +17,9 @@ clang --target=aarch64-linux-android24 -ffreestanding -fPIC -fvisibility=hidden 
     -c "$src/sclib.c" -o "$out/sclib.o"
 ld.lld -shared -soname libsclib.so -z max-page-size=16384 -z relro -z now --no-undefined \
     "$out/sclib.o" "$libc" -o "$out/lib/arm64-v8a/libsclib.so"
-if [[ ! -f "$out/classes2.dex" || "$src/fixture.py" -nt "$out/classes2.dex" || "$repo/apks/InAndOn-2.36-arm64-test.apk" -nt "$out/classes2.dex" ]]; then
-    python3 "$src/fixture.py" "$repo/apks/InAndOn-2.36-arm64-test.apk" "$out"
+apk=$(bash "$src/base-apk.sh" "$out")
+if [[ ! -f "$out/classes2.dex" || "$src/fixture.py" -nt "$out/classes2.dex" || "$apk" -nt "$out/classes2.dex" ]]; then
+    python3 "$src/fixture.py" "$apk" "$out"
 fi
 javac --release 8 -encoding UTF-8 -cp "$api" -d "$out/classes" "$src"/*.java
 jar cf "$out/probe.jar" -C "$out/classes" .

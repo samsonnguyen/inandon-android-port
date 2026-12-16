@@ -14,6 +14,7 @@ import android.widget.ImageView;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
+import java.io.RandomAccessFile;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -114,6 +115,24 @@ public final class PortraitProbe extends Instrumentation {
         if (!"vendor".equals(remoteCase)) app.getField("DATA_URL").set(null, "http://127.0.0.1:18766/");
         app.getField("isDownloadRes").setBoolean(null, !offline);
         if (!offline && directory.list().length != 0) throw new AssertionError("expected empty test cache");
+        boolean lru = "lru".equals(remoteCase);
+        File recent = new File(directory, "probe-0.jpg");
+        File cold = new File(directory, "old.jpg");
+        long limit = 512L * 1024 * 1024;
+        if (lru) {
+            // Fill a private fixture directory with two entries exactly at the cap.
+            // Loading tile zero should save the older entry from eviction.
+            try (InputStream in = getTargetContext().getAssets().open("singers/" + IDS[0] + ".jpg");
+                 FileOutputStream out = new FileOutputStream(recent)) {
+                byte[] buf = new byte[8192];
+                for (int n; (n = in.read(buf)) != -1;) out.write(buf, 0, n);
+            }
+            try (RandomAccessFile sparse = new RandomAccessFile(cold, "rw")) {
+                sparse.setLength(limit - recent.length());
+            }
+            if (!recent.setLastModified(1000000) || !cold.setLastModified(2000000))
+                throw new AssertionError("could not seed access order");
+        }
         long start = startPage(false);
         long first = -1;
         int[] shown = {0};
@@ -128,7 +147,21 @@ public final class PortraitProbe extends Instrumentation {
             runOnMainSync(() -> shown[0] = visible());
             long elapsed = SystemClock.elapsedRealtime() - start;
             if (shown[0] > 0 && first < 0) first = elapsed;
-            if (shown[0] == 8 && !baseline) return "first " + first + " ms, all eight " + elapsed + " ms";
+            if (shown[0] == 8 && !baseline) {
+                String times = "first " + first + " ms, all eight " + elapsed + " ms";
+                if (!lru) return times;
+                long total = 0;
+                for (File file : directory.listFiles()) total += file.length();
+                if (cold.exists() || !recent.isFile() || total > limit || directory.list().length != 8)
+                    throw new AssertionError("LRU eviction failed");
+                long before = recent.lastModified();
+                startPage(false);
+                long deadline = SystemClock.elapsedRealtime() + 3000;
+                while (recent.lastModified() <= before && SystemClock.elapsedRealtime() < deadline)
+                    SystemClock.sleep(30);
+                if (recent.lastModified() <= before) throw new AssertionError("memory hit did not touch disk");
+                return times + ", LRU eviction and memory hit OK, " + total + " bytes";
+            }
             if (baseline && directory.listFiles((dir, name) -> name.endsWith(".jpg")).length == 8) {
                 return "all downloaded " + elapsed + " ms; visible before rebind " + shown[0] + "; rebind " + check(false, 8);
             }
@@ -200,6 +233,7 @@ public final class PortraitProbe extends Instrumentation {
         } finally {
             if (directory != null && !("cold".equals(remoteCase) && status == -1)) {
                 for (int i = 0; i < IDS.length; i++) new File(directory, "probe-" + i + ".jpg").delete();
+                if ("lru".equals(remoteCase)) new File(directory, "old.jpg").delete();
                 if ("vendor".equals(remoteCase))
                     for (String id : LIVE_IDS) new File(directory, id + ".jpg").delete();
                 new File(directory, IDS[6] + ".jpg").delete();

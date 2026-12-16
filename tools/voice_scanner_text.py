@@ -141,7 +141,7 @@ def patch_voice_startup(text):
 {sdk_check}""")
 
 
-def patch_widgets(dex, patches):
+def patch_widgets(dex, patches, patch_tree=None):
     with tempfile.TemporaryDirectory() as directory:
         temp = Path(directory)
         source = temp / "app.dex"
@@ -151,6 +151,8 @@ def patch_widgets(dex, patches):
         for path, patch in patches:
             file = smali / VOD / path
             file.write_text(patch(file.read_text(encoding="utf-8")), encoding="utf-8")
+        if patch_tree is not None:
+            patch_tree(smali)
         output = temp / "localized.dex"
         subprocess.run(["smali", "a", "--api", "25", "-j", "1", "-o", output, smali], check=True)
         return output.read_bytes()

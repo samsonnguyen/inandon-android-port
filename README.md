@@ -14,6 +14,12 @@ An unofficial ARM64 port of Music Sing (音乐唱) 2.36, the Android remote for 
 
 **If Android reports a package conflict**, the vendor app and this port both use `com.ktv.phone.vod` with different signing certificates. Android requires matching signatures for an in-place update. A device with no existing installation can install the port directly. [Android signing documentation](https://developer.android.com/studio/publish/app-signing#considerations)
 
+## Voice and display settings
+
+Open **Service → Voice settings** (服务 → 语音设置) or double-tap the red microphone. Voice starts off. Choose **On device · Whisper Tiny** to keep microphone audio on your device, or **My HTTPS server** to send recordings to a transcription endpoint you configure. Hold the mic to speak and release to search for songs or singers. Playback changes require confirmation. [Voice setup, commands and privacy](arm64-voice/preview/README.md)
+
+**Service → Display settings** controls standby. The main player screen goes black after one minute of inactivity. The first tap restores it without pressing the control underneath. This keeps the screen powered and uses more battery than sleep. Select **Off** for Android’s normal screen timeout.
+
 ## Tested compatibility
 
 | Setup | What was verified |

@@ -1,2 +1,4 @@
 research/*.trace binary
+*.sh text eol=lf
+*.apk binary
 tools/singer_photos/*.patch text eol=lf whitespace=-blank-at-eol,-blank-at-eof

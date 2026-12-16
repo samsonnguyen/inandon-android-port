@@ -25,7 +25,10 @@ jobs:
           persist-credentials: false
 
       - name: Run port regression tests
-        run: python3 -m unittest discover -s tools -p 'test_*.py'
+        run: |
+          python3 -m unittest discover -s tools -p 'test_*.py'
+          javac -d "$RUNNER_TEMP" tools/singer_photos/PortraitCache.java tools/singer_photos/test/PortraitCacheTest.java
+          java -cp "$RUNNER_TEMP" com.ktv.phone.vod.adapter.myPageAdapter.singer.baseAdapter.PortraitCacheTest
 
       - name: Verify and stage the signed device build
         shell: bash
