@@ -28,34 +28,41 @@ public final class ServiceTiles {
         int height = record.getLayoutParams().height;
         if (width <= 0 || height <= 0) return;
         if (cloud == null) {
-            // QM has a single row. Make space below it for both settings.
+            // QM has a single row. Make space below it for the additional tiles.
             int extra = height * 2;
             menu.setHeight(menu.getHeight() + extra);
             View bg = grid.findViewById(0x7f0701b7);
             if (bg != null && bg.getLayoutParams().height > 0) bg.getLayoutParams().height += extra;
         }
         boolean en = LogUtil.usesEnglish(activity);
-        for (int i = 0; i < 2; i++) {
-            boolean voice = i == 0;
-            String title = voice ? (en ? "Voice settings" : "语音设置") : (en ? "Display settings" : "显示设置");
+        String[] titles = en ? new String[]{"Voice settings", "Display settings", "Exit"}
+                : new String[]{"语音设置", "显示设置", "退出"};
+        String[] tags = {"voice.settings", "display.settings", "app.exit"};
+        Runnable[] actions = {() -> Voice.settings(activity), () -> Standby.settings(activity), () -> {
+            Voice.endSession();
+            activity.finishAndRemoveTask();
+        }};
+        for (int i = 0; i < titles.length; i++) {
+            String title = titles[i];
+            Runnable action = actions[i];
             LinearLayout tile = new LinearLayout(activity);
             tile.setOrientation(LinearLayout.VERTICAL);
-            tile.setTag(voice ? "voice.settings" : "display.settings");
+            tile.setTag(tags[i]);
             tile.setContentDescription(title);
             tile.setFocusable(true);
             tile.setOnClickListener(v -> {
                 menu.dismiss();
-                if (voice) Voice.settings(activity);
-                else Standby.settings(activity);
+                action.run();
             });
-            ImageView icon = voice ? new ImageView(activity) : new DisplayIcon(activity);
-            if (voice) {
+            ImageView icon;
+            if (i == 0) {
+                icon = new ImageView(activity);
                 Drawable source = record.getDrawable();
                 if (source != null && source.getConstantState() != null)
                     icon.setImageDrawable(source.getConstantState().newDrawable(activity.getResources()));
                 else icon.setImageResource(0x7f0600be);
                 icon.setScaleType(record.getScaleType());
-            }
+            } else icon = new ServiceIcon(activity, i == 2);
             tile.addView(icon, width, height);
             TextView text = new TextView(activity);
             text.setText(title);
@@ -84,11 +91,13 @@ public final class ServiceTiles {
         }
     }
 
-    /** White monitor outline in the same style as the adjacent Service icons. */
-    private static final class DisplayIcon extends ImageView {
+    /** White outlines in the same style as the adjacent Service icons. */
+    private static final class ServiceIcon extends ImageView {
         private final Paint pen = new Paint(Paint.ANTI_ALIAS_FLAG);
-        DisplayIcon(Activity host) {
+        private final boolean exit;
+        ServiceIcon(Activity host, boolean exit) {
             super(host);
+            this.exit = exit;
             pen.setColor(Color.WHITE);
             pen.setStyle(Paint.Style.STROKE);
             pen.setStrokeJoin(Paint.Join.ROUND);
@@ -100,9 +109,18 @@ public final class ServiceTiles {
             canvas.save();
             canvas.translate(getWidth() / 2f, getHeight() / 2f);
             canvas.scale(scale, scale);
-            canvas.drawRoundRect(-12, -9, 12, 6, 1.5f, 1.5f, pen);
-            canvas.drawLine(0, 6, 0, 10, pen);
-            canvas.drawLine(-5, 10, 5, 10, pen);
+            if (exit) {
+                canvas.drawLine(1, -10, -9, -10, pen);
+                canvas.drawLine(-9, -10, -9, 10, pen);
+                canvas.drawLine(-9, 10, 1, 10, pen);
+                canvas.drawLine(-2, 0, 11, 0, pen);
+                canvas.drawLine(6, -5, 11, 0, pen);
+                canvas.drawLine(6, 5, 11, 0, pen);
+            } else {
+                canvas.drawRoundRect(-12, -9, 12, 6, 1.5f, 1.5f, pen);
+                canvas.drawLine(0, 6, 0, 10, pen);
+                canvas.drawLine(-5, 10, 5, 10, pen);
+            }
             canvas.restore();
         }
     }

@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
 from activity_restore import MAIN_ACTIVITY, patch_activity_restore
 from singer_photos import install_portrait_cache
 from panels import install_panels
+import song_loading
 
 VOD = "com.ktv.phone.vod"
 WS = VOD + ".websocket.WebSend"
@@ -91,6 +92,7 @@ def patch(apk, out):
              "    invoke-virtual {p1, v0}, Lcom/ktv/phone/vod/pop/popService/"
              + menu + ";->show(Landroid/view/View;)V",
              "    invoke-static {p1, p0}, Lorg/inandon/voice/ServiceTiles;->add(Landroid/widget/PopupWindow;Landroid/app/Activity;)V\n")
+    song_loading.install(hook)
     button = vod / "view/voice/VoiceButtonView.smali"
     text = button.read_text()
     start = text.index(".method public onTouchEvent(Landroid/view/MotionEvent;)Z")

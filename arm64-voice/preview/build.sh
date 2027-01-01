@@ -10,7 +10,7 @@ api="$sdk/platforms/android-30/android.jar"
 mkdir -p "$out"/{classes,stubs,dex,api}
 apk=$(bash "$src/../base-apk.sh" "$out")
 tools="$src/../../tools"
-for input in "$src/bridge.py" "$tools/activity_restore.py" "$tools/singer_photos.py" "$tools"/singer_photos/lru/*.smali \
+for input in "$src/bridge.py" "$src/song_loading.py" "$tools/activity_restore.py" "$tools/singer_photos.py" "$tools"/singer_photos/lru/*.smali \
              "$tools/panels.py" "$tools/panels/PanelLayout.smali" "$apk"; do
     if [[ ! -s "$out/classes.dex" || "$input" -nt "$out/classes.dex" ]]; then
         python3 "$src/bridge.py" patch "$apk" "$out"

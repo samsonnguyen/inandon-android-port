@@ -54,6 +54,14 @@ public final class Voice {
     private static long lastUp;
     private boolean secondTap;
 
+    static void endSession() {
+        // Android may keep the process cached after the task is removed.
+        if (current != null) current.cancel();
+        lastMic.clear();
+        authHost = "";
+        authToken = "";
+    }
+
     private static void settings(Activity activity, View mic) {
         lastMic.clear();
         if (current != null) current.cancel();

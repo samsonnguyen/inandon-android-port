@@ -16,6 +16,11 @@ from singer_photos import CATALOG_PHOTO_DEX_SIGNATURE, QUEUE_DEX_SIGNATURE, PORT
 
 APK = Path(os.environ.get("INANDON_TEST_APK", ROOT / "apks/InAndOn-2.36-arm64-test.apk"))
 VOICE_DEX_SIGNATURE = bytes.fromhex("2005fcfca6008cd2db055734cb95e01dc674505d")
+SONG_LOADING_SIGNATURE = bytes.fromhex("c0ce39c69b3bc29f1ea360f9bb505a444562857d")
+VOICE_CLIENTS = {
+    VOICE_DEX_SIGNATURE: "2afba7eb41f54ec5042e12a8444d803dca920d0f73f31ff534cf8bece7e624c9",
+    SONG_LOADING_SIGNATURE: "9e35fc82da2a7356424d41f6347ee2db2a219fe9bf8b5676676e112a1b87281d",
+}
 VOICE_LIB = "lib/arm64-v8a/libinandon_voice.so"
 
 
@@ -28,7 +33,7 @@ class PublishedBuildTests(unittest.TestCase):
                                   CATALOG_PHOTO_DEX_SIGNATURE, ENGLISH_TOAST_DEX_SIGNATURE,
                                   VOICE_SCANNER_DEX_SIGNATURE, VOICE_GUARD_DEX_SIGNATURE,
                                   RESTORE_DEX_SIGNATURE, LRU_DEX_SIGNATURE, PANEL_DEX_SIGNATURE,
-                                  VOICE_DEX_SIGNATURE))
+                                  *VOICE_CLIENTS))
         self.assertEqual(int.from_bytes(dex[8:12], "little"), zlib.adler32(dex[12:]))
 
     def test_published_manifest_and_handwriting_library(self):
@@ -39,21 +44,22 @@ class PublishedBuildTests(unittest.TestCase):
             native = [name for name in built.namelist() if name.startswith("lib/")]
             handwriting = "lib/arm64-v8a/libScHw.so"
             expected = [handwriting]
-            if built.read("classes.dex")[12:32] == VOICE_DEX_SIGNATURE:
+            if built.read("classes.dex")[12:32] in VOICE_CLIENTS:
                 expected.append(VOICE_LIB)
             self.assertCountEqual(native, expected)
             self.assertEqual(built.read(handwriting), (ROOT / "arm64-handwriting/libScHw.so").read_bytes())
 
     def test_public_voice_package(self):
         with ZipFile(APK) as built:
-            if built.read("classes.dex")[12:32] != VOICE_DEX_SIGNATURE:
+            signature = built.read("classes.dex")[12:32]
+            if signature not in VOICE_CLIENTS:
                 if "INANDON_TEST_APK" in os.environ:
                     self.skipTest("Testing a pre-voice build")
                 self.fail("The release requires the voice and standby hooks")
             # Pin the tested public client. The temporary USB test variant has
             # a different secondary DEX with a local certificate.
             for name, digest in {
-                "classes2.dex": "2afba7eb41f54ec5042e12a8444d803dca920d0f73f31ff534cf8bece7e624c9",
+                "classes2.dex": VOICE_CLIENTS[signature],
                 VOICE_LIB: "8acbd677b7fad82c174d6dd2e90c2dec7ac8d5d0dae1b38579ddb9d383284ae4",
                 "assets/voice/tiny.bin": "818710568da3ca15689e31a743197b520007872ff9576237bda97bd1b469c3d7",
                 "assets/voice/test.pcm": "21005bad0b1d8e70e4045b779781f8c7effbb0c3c566e8d59e7a4a03965d2117",

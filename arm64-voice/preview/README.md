@@ -2,6 +2,10 @@
 
 These features ship in v2.36-arm64.5. The [vendor SDK experiment](../README.md) is separate. The signed release updates earlier versions of the ARM64 port in place.
 
+## Exit the app
+
+In v2.36-arm64.6, open **Service → Exit** (服务 → 退出). The last tile after **Display settings** closes Music Sing and removes it from Android's recent apps. Your saved preferences stay in place. If you use an HTTPS speech server with a session token, enter the token again when you reopen the app.
+
 ## Display and standby
 
 Open **Service → Display settings** (服务 → 显示设置). Choose 30 seconds, 1 minute (default), 2 minutes, 5 minutes or **Off** to use Android's own timeout. Tap **Save**. The setting is local to this app.
